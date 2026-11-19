@@ -25,6 +25,14 @@
         <label class="campo">Senha<input id="senha" type="password" required autocomplete="current-password"></label>
         <button class="btn btn--bloco">Entrar no painel</button>
         <p class="login__erro" id="login-erro" role="alert"></p>
+        <p class="dica"><button type="button" class="btn-link" id="esqueci-senha">Esqueci minha senha</button></p>
+      </form>
+      <form id="form-recuperar" hidden>
+        <p class="dica">Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>
+        <label class="campo">E-mail<input id="recuperar-email" type="email" required autocomplete="email"></label>
+        <p class="retorno" id="recuperar-retorno" role="status"></p>
+        <button type="submit" class="btn btn--bloco">Enviar link</button>
+        <p class="dica"><button type="button" class="btn-link" id="recuperar-voltar">Voltar ao login</button></p>
       </form>
     </div>
   </div>
@@ -65,6 +73,7 @@
   <script src="js/admin/graficos.js"></script>
   <script src="js/admin/stats.js"></script>
   <script src="js/admin/exercicios.js"></script>
+  <script src="js/recuperar-senha.js"></script>
   <script src="js/admin/app.js"></script>
 </body>
 </html>

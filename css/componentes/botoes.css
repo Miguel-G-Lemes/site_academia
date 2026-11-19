@@ -15,3 +15,6 @@
 .btn--grande { min-height: 56px; padding-inline: 2.25rem; font-size: 1.05rem; }
 .btn--bloco { width: 100%; }
 .btn--pequeno { min-height: 40px; padding: .5rem 1.1rem; font-size: .9rem; }
+.btn--desativado { opacity: .45; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+.btn-link { padding: 0; border: 0; background: none; color: var(--cor-texto-suave); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color var(--rapido); }
+.btn-link:hover { color: var(--cor-vermelho-vivo); }

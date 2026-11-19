@@ -1,0 +1,15 @@
+/* Minha ficha de treino */
+.ficha__topo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-4); margin-bottom: var(--esp-5); }
+.ficha__topo .campo { margin: 0; min-width: 200px; }
+.ficha__nova { display: flex; align-items: flex-end; gap: var(--esp-3); }
+.ficha__nova .btn { min-height: 48px; }
+.ficha__lista { display: grid; gap: var(--esp-4); margin: 0 0 var(--esp-5); padding: 0; list-style: none; }
+.ficha__item { padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-fundo); }
+.ficha__item h3 { margin-bottom: var(--esp-3); font-size: 1.7rem; }
+.ficha__campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-3); }
+.ficha__campos .campo { margin: 0; }
+.ficha__nota { grid-column: 1 / -1; }
+.ficha__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-4); }
+.ficha__adicionar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
+.ficha__adicionar .campo { flex: 1; min-width: 220px; margin: 0; }
+.ficha__adicionar .btn { min-height: 48px; }

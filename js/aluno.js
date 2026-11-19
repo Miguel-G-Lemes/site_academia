@@ -56,7 +56,7 @@ async function carregarDados() {
   await sb.rpc('link_student'); // liga a conta ao cadastro feito pela recepção, se houver, pelo e-mail
 
   const { data: aluno, error } = await sb.from('students')
-    .select('name, student_plans(kind,start_date,end_date,status), attendance(check_in,check_out), absences(absence_date,reason)')
+    .select('name, student_plans(id,kind,start_date,end_date,status), attendance(check_in,check_out), absences(absence_date,reason)')
     .eq('user_id', user.id)
     .maybeSingle();
 
@@ -96,6 +96,7 @@ function mostrarAluno(aluno) {
   const faltas = (aluno.absences || []).sort((a, b) => b.absence_date.localeCompare(a.absence_date));
   const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
+  const podeCancelar = ['ativo', 'prox'].includes(situacao.classe);
   $('#meus-dados').innerHTML = `
     <div class="caixa">
       <h1>Olá, ${esc(aluno.name.split(' ')[0])}</h1>
@@ -103,6 +104,8 @@ function mostrarAluno(aluno) {
       ${plano
         ? `<p class="plano-destaque">Plano ${plano.kind}</p><p>Início: ${formatarData(plano.start_date)} · Vencimento: ${formatarData(plano.end_date)}</p>`
         : '<p>Você ainda não tem plano registrado.</p>'}
+      ${podeCancelar ? '<button class="btn btn--ghost btn--pequeno" id="cancelar-plano" type="button">Cancelar plano</button>' : ''}
+      <p class="retorno" id="plano-retorno" role="status"></p>
     </div>
     ${['ativo', 'prox'].includes(situacao.classe) ? '<div class="caixa"><h2>Área do assinante</h2><p>Registre presença, veja seu tempo de treino, use o timer e consulte os exercícios.</p><a class="btn" href="assinante.html">Abrir a área do assinante</a></div>' : ''}
     <div class="caixa"><h2>Últimas presenças</h2>
@@ -117,8 +120,25 @@ function mostrarAluno(aluno) {
     </div>
     <button class="btn btn--ghost" id="sair">Sair</button>`;
   ligarBotaoSair();
+  if (podeCancelar) ligarCancelamento(plano);
 }
 
+// Cancelar o plano: pede confirmação e o banco encerra o plano na hora
+function ligarCancelamento(plano) {
+  $('#cancelar-plano').addEventListener('click', async () => {
+    const confirmado = await confirmarAcao({ titulo: 'Cancelar plano?', texto: 'Você perde o acesso à área do assinante assim que cancelar.', confirmar: 'Cancelar plano', cancelar: 'Manter plano' });
+    if (!confirmado) return;
+    const { error } = await sb.rpc('cancel_my_plan', { p_plan: plano.id });
+    if (error) {
+      $('#plano-retorno').textContent = error.message;
+      $('#plano-retorno').className = 'retorno retorno--erro';
+      return;
+    }
+    carregarDados();
+  });
+}
+
+iniciarRecuperacaoDeSenha('formulario');
 $('#aba-entrar').onclick = () => trocarAba(false);
 $('#aba-primeiro').onclick = () => trocarAba(true);
 $('#formulario').addEventListener('submit', enviarFormulario);

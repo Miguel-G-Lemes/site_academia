@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nova senha | Academia Marte</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aluno.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="aluno">
+  <a class="voltar" href="index.html" aria-label="Voltar ao site"><svg aria-hidden="true"><use href="#i-voltar"/></svg></a>
+  <main class="aluno__pagina">
+    <div class="aluno__marca"><svg aria-hidden="true"><use href="#logo"/></svg>Academia Marte</div>
+    <div class="caixa">
+      <h1>Nova senha</h1>
+      <form id="formulario" hidden>
+        <label class="campo">Nova senha<input id="senha" type="password" minlength="6" required autocomplete="new-password"></label>
+        <label class="campo">Repita a senha<input id="confirmacao" type="password" minlength="6" required autocomplete="new-password"></label>
+        <button class="btn btn--bloco">Salvar nova senha</button>
+      </form>
+      <p class="retorno" id="retorno" role="status"></p>
+      <p id="depois" hidden><a class="btn btn--bloco" href="aluno.html">Entrar na área do aluno</a></p>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/redefinir-senha.js"></script>
+</body>
+</html>

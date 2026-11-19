@@ -118,4 +118,21 @@ function iniciar() {
   campo('formulario-assinatura').addEventListener('submit', assinar);
 }
 
+// Plano que a pessoa já tem fica apagado e não pode ser escolhido de novo
+async function aplicarPlanosAtivosNaPagina() {
+  const ativos = await tiposDePlanoAtivos();
+  if (!ativos.size) return;
+  ativos.forEach((tipo) => {
+    const radio = campo(`plano-${tipo}`);
+    const cartao = radio.closest('.opcao-plano');
+    radio.disabled = true;
+    cartao.classList.add('opcao-plano--indisponivel');
+    cartao.querySelector('span').insertAdjacentHTML('beforeend', '<small>Você já tem este plano</small>');
+  });
+  const livre = Object.keys(PLANOS).find((id) => !ativos.has(id));
+  if (!livre) { campo('pagar').disabled = true; return mostrarRetorno('Você já tem todos os planos ativos.', 'info'); }
+  if (ativos.has(estado.plano)) { estado.plano = livre; campo(`plano-${livre}`).checked = true; atualizarResumo(); }
+}
+
 iniciar();
+aplicarPlanosAtivosNaPagina();

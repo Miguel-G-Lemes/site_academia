@@ -13,6 +13,7 @@
 .opcao-plano small { color: var(--cor-texto-suave); }
 .opcao-plano input:checked + span { border-color: var(--cor-vermelho); background: rgba(229, 32, 43, .16); }
 .opcao-plano input:focus-visible + span { outline: 3px solid var(--cor-vermelho-vivo); outline-offset: 2px; }
+.opcao-plano--indisponivel span { opacity: .45; filter: grayscale(1); cursor: not-allowed; }
 .demo { margin: 0 0 var(--esp-4); padding: var(--esp-3) var(--esp-4); border-left: 4px solid var(--cor-aviso); border-radius: var(--raio-pequeno); background: rgba(251, 191, 36, .1); color: #fde68a; }
 .assinatura__pagar { width: 100%; margin-top: var(--esp-2); }
 .resumo { padding: var(--esp-6); border: 1px solid var(--cor-vermelho); border-radius: var(--raio); background: linear-gradient(180deg, rgba(229, 32, 43, .16), var(--cor-cartao)); box-shadow: var(--brilho); }

@@ -56,6 +56,7 @@ async function entrar(usuario) {
   iniciarTempoReal();
 }
 
+iniciarRecuperacaoDeSenha('login');
 el('login').onsubmit = async (e) => {
   e.preventDefault();
   el('login-erro').textContent = '';

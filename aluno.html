@@ -6,8 +6,8 @@
   <title>Área do aluno | Academia Marte</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/aluno.css?v=hotbar2">
-  <link rel="stylesheet" href="css/hover.css?v=hotbar2">
+  <link rel="stylesheet" href="css/aluno.css">
+  <link rel="stylesheet" href="css/hover.css">
 </head>
 <body class="aluno">
   <a class="voltar" href="index.html" aria-label="Voltar ao site"><svg aria-hidden="true"><use href="#i-voltar"/></svg></a>
@@ -17,7 +17,7 @@
 
     <div class="caixa" id="acesso">
       <h1>Área do aluno</h1>
-      <div class="abas">
+      <div class="abas" id="abas">
         <button class="ativa" id="aba-entrar" type="button">Entrar</button>
         <button id="aba-primeiro" type="button">Primeiro acesso</button>
       </div>
@@ -27,6 +27,14 @@
         <label class="campo">Senha<input id="senha" type="password" minlength="6" required autocomplete="current-password"></label>
         <p class="retorno" id="retorno" role="status"></p>
         <button class="btn btn--bloco" id="enviar">Entrar</button>
+        <p class="dica"><button type="button" class="btn-link" id="esqueci-senha">Esqueci minha senha</button></p>
+      </form>
+      <form id="form-recuperar" hidden>
+        <p class="dica">Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>
+        <label class="campo">E-mail<input id="recuperar-email" type="email" required autocomplete="email"></label>
+        <p class="retorno" id="recuperar-retorno" role="status"></p>
+        <button type="submit" class="btn btn--bloco">Enviar link</button>
+        <p class="dica"><button type="button" class="btn-link" id="recuperar-voltar">Voltar ao login</button></p>
       </form>
       <p class="dica" id="dica-primeiro" hidden>Crie sua conta com nome, e-mail e senha (mínimo de 6 caracteres). Não precisa ser aluno para criar. Se você já for aluno, use o mesmo e-mail da matrícula para ver seu plano.</p>
     </div>
@@ -40,6 +48,7 @@
   <script src="js/modal.js"></script>
   <script src="js/confirmar.js"></script>
   <script src="js/layout/icones.js"></script>
+  <script src="js/recuperar-senha.js"></script>
   <script src="js/aluno.js"></script>
 </body>
 </html>

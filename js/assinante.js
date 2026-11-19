@@ -31,7 +31,8 @@ async function iniciarAssinante() {
 
   iniciarPresenca(atualizarVisitas);
   iniciarTimer();
-  await Promise.all([atualizarVisitas(), iniciarExercicios()]);
+  await Promise.all([atualizarVisitas(), iniciarExercicios(acesso.modalidades)]);
+  await iniciarFicha();
   setInterval(desenharPresencaETempo, 30000);       // mantém o tempo "até agora" em dia sem recarregar
 }
 

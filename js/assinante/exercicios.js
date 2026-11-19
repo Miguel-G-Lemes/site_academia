@@ -1,6 +1,6 @@
 /* Biblioteca de exercícios: fotos e vídeos, todos com nome. Só assinantes ativos conseguem ler (regra no banco). */
 const BUCKET_EXERCICIOS = 'exercicios';
-const exercicios = { lista: [], urls: {} };
+const exercicios = { lista: [], urls: {}, permitidas: [] };
 
 // Extrai o código de um link do YouTube (watch, youtu.be, embed ou shorts)
 function idYoutube(link) {
@@ -64,7 +64,7 @@ function abrirExercicio(ex) {
 function desenharExercicios() {
   const modalidade = campo('ex-modalidade').value;
   const tipo = campo('ex-tipo').value;
-  const lista = exercicios.lista.filter((ex) => (!modalidade || ex.modality_id === modalidade) && (!tipo || ex.kind === tipo));
+  const lista = exercicios.lista.filter((ex) => (!ex.modality_id || exercicios.permitidas.includes(ex.modality_id)) && (!modalidade || ex.modality_id === modalidade) && (!tipo || ex.kind === tipo));
   campo('lista-exercicios').innerHTML = lista.length ? lista.map(cartaoExercicioHtml).join('') : vazioHtml('Nenhum exercício por aqui ainda. Volte em breve: a equipe está montando a biblioteca.');
 }
 
@@ -82,8 +82,9 @@ async function carregarExercicios() {
   desenharExercicios();
 }
 
-function iniciarExercicios() {
-  campo('ex-modalidade').innerHTML = '<option value="">Todas as modalidades</option>' + Object.entries(MODALIDADES).map(([id, nome]) => `<option value="${id}">${nome}</option>`).join('');
+function iniciarExercicios(permitidas) {
+  exercicios.permitidas = permitidas;
+  campo('ex-modalidade').innerHTML = '<option value="">Todas as minhas modalidades</option>' + permitidas.map((id) => `<option value="${id}">${MODALIDADES[id]}</option>`).join('');
   campo('ex-modalidade').addEventListener('change', desenharExercicios);
   campo('ex-tipo').addEventListener('change', desenharExercicios);
   campo('lista-exercicios').addEventListener('click', (e) => {

@@ -2,7 +2,7 @@
 
 ## Estrutura
 ```
-index.html  nos-conheca.html  assinar.html  assinante.html  404.html  aluno.html  admin.html  config.js
+index.html  nos-conheca.html  assinar.html  assinante.html  redefinir-senha.html  404.html  aluno.html  admin.html  config.js
 css/
   tokens.css            variáveis: cores, fontes, espaçamentos, raios, sombras, movimento
   base.css              reset e tipografia (importa tokens, botões e modal)
@@ -22,7 +22,8 @@ js/
   conta.js              cabeçalho conforme quem está logado
   modalidades.js  agendamento.js  assinatura.js  aluno.js  splash.js  revelar.js
   home/                 numeros, depoimentos, faq, contato, cartoes-planos
-  assinante.js + assinante/   área do assinante: acesso, presenca, tempo, timer, exercicios
+  assinante.js + assinante/   área do assinante: acesso, presenca, tempo, timer, exercicios, ficha
+  recuperar-senha.js  redefinir-senha.js  planos-ativos.js
   admin/                painel da equipe (inclui exercicios.js)
 supabase/  schema.sql  horarios_exemplo.sql  recuperar_acesso.sql
 assets/    logo.svg  astronauta.svg  hero.jpg  carafeliz.jpg  fotos das modalidades
@@ -43,3 +44,6 @@ assets/    logo.svg  astronauta.svg  hero.jpg  carafeliz.jpg  fotos das modalida
 - Cabeçalho fixo ou não: `--topo-posicao` em `css/tokens.css` (`sticky` ou `relative`).
 - Textos de exemplo (números, depoimentos, perguntas, contatos): `js/dados-site.js`.
 - Valores e benefícios dos planos: `js/planos.js`.
+
+## Esqueci minha senha
+No Supabase, em Authentication > URL Configuration, adicione a página `redefinir-senha.html` do seu site em Redirect URLs. O e-mail com o link é enviado pelo próprio Supabase.

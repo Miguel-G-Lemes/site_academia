@@ -32,6 +32,7 @@
         <a class="atalho" href="#tempo">Meu tempo</a>
         <a class="atalho" href="#timer">Timer</a>
         <a class="atalho" href="#exercicios">Exercícios</a>
+        <a class="atalho" href="#ficha">Minha ficha</a>
       </nav>
 
       <section class="bloco" id="presenca">
@@ -106,6 +107,25 @@
         </div>
         <div class="exercicios" id="lista-exercicios" aria-live="polite"></div>
       </section>
+
+      <section class="bloco" id="ficha">
+        <h2>Minha ficha de treino</h2>
+        <p class="bloco__intro">Monte o seu treino escolhendo exercícios da biblioteca. As mudanças são salvas na hora.</p>
+        <div class="ficha__topo">
+          <label class="campo">Ficha<select id="ficha-escolha"></select></label>
+          <form class="ficha__nova" id="ficha-nova">
+            <label class="campo">Nova ficha<input id="ficha-nome" placeholder="Ex.: Treino A" maxlength="40"></label>
+            <button class="btn btn--ghost">Criar</button>
+          </form>
+          <button class="btn btn--ghost btn--pequeno" id="ficha-excluir" type="button" hidden>Excluir ficha</button>
+        </div>
+        <p class="retorno" id="ficha-retorno" role="status"></p>
+        <div id="ficha-itens"></div>
+        <form class="ficha__adicionar" id="ficha-adicionar" hidden>
+          <label class="campo">Adicionar exercício<select id="ficha-exercicio"></select></label>
+          <button class="btn">Adicionar</button>
+        </form>
+      </section>
     </div>
   </main>
 
@@ -129,6 +149,7 @@
   <script src="js/assinante/presenca.js"></script>
   <script src="js/assinante/timer.js"></script>
   <script src="js/assinante/exercicios.js"></script>
+  <script src="js/assinante/ficha.js"></script>
   <script src="js/assinante.js"></script>
 </body>
 </html>

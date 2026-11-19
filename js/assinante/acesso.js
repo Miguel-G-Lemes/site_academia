@@ -7,10 +7,13 @@ async function verificarAcesso() {
   const { data: aluno } = await sb.from('students').select('id,name').eq('user_id', session.user.id).maybeSingle();
   if (!aluno) return { estado: 'sem-aluno', user: session.user };
 
-  const { data: planos } = await sb.from('student_plans').select('id,kind,end_date')
-    .eq('student_id', aluno.id).eq('status', 'ativo').gte('end_date', hoje()).limit(1);
+  const { data: planos } = await sb.from('student_plans').select('id,kind,end_date,modality_ids')
+    .eq('student_id', aluno.id).eq('status', 'ativo').gte('end_date', hoje());
   if (!planos || !planos.length) return { estado: 'sem-plano', aluno, user: session.user };
-  return { estado: 'ok', aluno, plano: planos[0], user: session.user };
+
+  const modalidades = [...new Set(planos.flatMap((p) => p.modality_ids))];      // só estas aparecem nos exercícios
+  const plano = planos.slice().sort((x, y) => y.end_date.localeCompare(x.end_date))[0];
+  return { estado: 'ok', aluno, plano, modalidades, user: session.user };
 }
 
 const MENSAGENS_BLOQUEIO = {

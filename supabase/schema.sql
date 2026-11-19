@@ -396,6 +396,9 @@ begin
   fim := (inicio + case p_kind when 'anual' then interval '1 year' else interval '1 month' end)::date;
 
   select st.id into sid from public.students st where lower(st.email) = lower(trim(p_email));
+  if sid is not null and exists (select 1 from public.student_plans pl where pl.student_id = sid and pl.kind = p_kind and pl.status = 'ativo' and pl.end_date >= inicio) then
+    raise exception 'Você já possui este plano ativo';
+  end if;
   if sid is null then
     insert into public.students (name, phone, email) values (trim(p_name), p_phone, trim(p_email))
     returning students.id into sid;
@@ -542,6 +545,75 @@ begin
     alter publication supabase_realtime add table public.trial_bookings;
   end if;
 end $$;
+
+-- ---------------------------------------------------------------------
+-- 14. Exercícios só das modalidades do aluno, ficha própria e cancelamento do plano
+-- ---------------------------------------------------------------------
+create or replace function private.my_modalities() returns text[]
+language sql stable security definer set search_path = '' as $$
+  select coalesce(array_agg(distinct m), '{}')
+  from public.student_plans p
+  join public.students s on s.id = p.student_id,
+  unnest(p.modality_ids) m
+  where s.user_id = (select auth.uid()) and p.status = 'ativo'
+    and p.end_date >= (now() at time zone 'America/Sao_Paulo')::date
+$$;
+grant execute on function private.my_modalities() to authenticated;
+
+drop policy if exists subscribers_read on public.exercises;
+create policy subscribers_read on public.exercises for select to authenticated
+  using (active and (select private.is_subscriber())
+         and (modality_id is null or modality_id = any (private.my_modalities())));
+
+create table if not exists public.workout_sheets (
+  id          uuid primary key default gen_random_uuid(),
+  student_id  uuid not null references public.students on delete cascade,
+  name        text not null check (length(name) between 1 and 40),
+  created_at  timestamptz not null default now()
+);
+create table if not exists public.workout_items (
+  id            uuid primary key default gen_random_uuid(),
+  sheet_id      uuid not null references public.workout_sheets on delete cascade,
+  exercise_id   uuid not null references public.exercises on delete cascade,
+  position      int not null default 0,
+  sets          int not null default 3 check (sets between 1 and 20),
+  reps          text not null default '12' check (length(reps) <= 20),
+  rest_seconds  int not null default 60 check (rest_seconds between 0 and 900),
+  notes         text check (length(notes) <= 120)
+);
+create index if not exists workout_sheets_student_id_idx on public.workout_sheets (student_id);
+create index if not exists workout_items_sheet_id_idx on public.workout_items (sheet_id, position);
+
+alter table public.workout_sheets enable row level security;
+alter table public.workout_items enable row level security;
+drop policy if exists staff_all on public.workout_sheets;
+drop policy if exists staff_all on public.workout_items;
+drop policy if exists own_sheets on public.workout_sheets;
+drop policy if exists own_items on public.workout_items;
+create policy staff_all on public.workout_sheets for all to authenticated using ((select private.is_staff())) with check ((select private.is_staff()));
+create policy staff_all on public.workout_items for all to authenticated using ((select private.is_staff())) with check ((select private.is_staff()));
+create policy own_sheets on public.workout_sheets for all to authenticated
+  using (student_id = (select private.my_student_id()) and (select private.is_subscriber()))
+  with check (student_id = (select private.my_student_id()) and (select private.is_subscriber()));
+create policy own_items on public.workout_items for all to authenticated
+  using (exists (select 1 from public.workout_sheets s where s.id = sheet_id and s.student_id = (select private.my_student_id())) and (select private.is_subscriber()))
+  with check (exists (select 1 from public.workout_sheets s where s.id = sheet_id and s.student_id = (select private.my_student_id())) and (select private.is_subscriber()));
+grant select, insert, update, delete on public.workout_sheets, public.workout_items to authenticated;
+
+-- O aluno cancela o próprio plano ativo
+create or replace function public.cancel_my_plan(p_plan uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare sid uuid;
+begin
+  select s.id into sid from public.students s where s.user_id = (select auth.uid());
+  if sid is null then raise exception 'Somente alunos podem cancelar o plano'; end if;
+  update public.student_plans
+     set status = 'cancelado', canceled_at = (now() at time zone 'America/Sao_Paulo')::date
+   where id = p_plan and student_id = sid and status = 'ativo';
+  if not found then raise exception 'Plano não encontrado ou já cancelado'; end if;
+end $$;
+revoke execute on function public.cancel_my_plan from public;
+grant  execute on function public.cancel_my_plan to authenticated;
 
 -- ---------------------------------------------------------------------
 -- Depois de rodar: crie o usuário em Authentication > Users e libere-o como equipe:
