@@ -1,0 +1,70 @@
+/* Tela Hoje: alunos ativos por modalidade (barras clicáveis) e a lista de alunos da modalidade escolhida */
+.mod-ativos { overflow: hidden; }
+.mod-ativos__total { color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+
+/* Troca de vista: o gráfico sai para a esquerda e a lista entra pela direita (e o contrário ao voltar) */
+.mod-ativos__vista--avanca { animation: mod-entrar-direita .28s var(--curva); }
+.mod-ativos__vista--volta { animation: mod-entrar-esquerda .28s var(--curva); }
+.mod-ativos__vista--troca { animation: mod-trocar-lista .2s var(--curva); }
+@keyframes mod-entrar-direita { from { opacity: 0; transform: translateX(24px); } }
+@keyframes mod-entrar-esquerda { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes mod-trocar-lista { from { opacity: .3; } }
+
+/* Gráfico: cada barra é um botão */
+.mod-grafico { display: grid; gap: var(--esp-1); margin: 0; padding: 0; list-style: none; }
+.mod-grafico__barra {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr) 2.5rem 20px; align-items: center; gap: var(--esp-4);
+  width: 100%; min-height: 48px; padding: var(--esp-2) var(--esp-3); border: 1px solid transparent; border-radius: var(--raio-pequeno);
+  background: none; color: var(--cor-texto); font: inherit; text-align: left; cursor: pointer;
+  transition: background var(--rapido), border-color var(--rapido);
+}
+.mod-grafico__barra:hover { border-color: var(--cor-borda); background: var(--cor-cartao-alto); }
+.mod-grafico__barra:focus-visible { outline: 2px solid var(--cor-vermelho-vivo); outline-offset: 2px; }
+.mod-grafico__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mod-grafico__trilho { height: 12px; border-radius: var(--raio-pilula); background: var(--cor-cartao-alto); overflow: hidden; }
+.mod-grafico__barra:hover .mod-grafico__trilho { background: var(--cor-borda); }
+.mod-grafico__valor { display: block; height: 100%; border-radius: inherit; background: var(--cor-vermelho); transition: background var(--rapido); }
+.mod-grafico__barra:hover .mod-grafico__valor { background: var(--cor-vermelho-vivo); }
+.mod-grafico__barra strong { font: 400 1.6rem/1 var(--fonte-titulo); text-align: right; font-variant-numeric: tabular-nums; }
+.mod-grafico__barra svg { width: 18px; height: 18px; transform: rotate(-90deg); color: var(--cor-texto-suave); transition: transform var(--rapido) var(--curva), color var(--rapido); }
+.mod-grafico__barra:hover svg { transform: rotate(-90deg) translateY(3px); color: var(--cor-vermelho-vivo); }
+
+/* Lista da modalidade */
+.mod-lista__topo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3) var(--esp-5); margin-bottom: var(--esp-5); }
+.mod-lista__voltar {
+  display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 44px; padding: 0 var(--esp-4);
+  border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); background: none; color: var(--cor-texto); font: inherit; font-weight: 600; cursor: pointer;
+  transition: border-color var(--rapido), color var(--rapido);
+}
+.mod-lista__voltar:hover { border-color: var(--cor-vermelho-vivo); color: var(--cor-vermelho-vivo); }
+.mod-lista__voltar svg { width: 18px; height: 18px; }
+.mod-lista__trocar { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.mod-lista__chip {
+  min-height: 36px; padding: 0 var(--esp-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula);
+  background: none; color: var(--cor-texto-suave); font: inherit; font-size: var(--texto-pequeno); cursor: pointer;
+}
+.mod-lista__chip span { margin-left: var(--esp-1); color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.mod-lista__chip:hover { border-color: var(--cor-texto-suave); color: var(--cor-texto); }
+.mod-lista__chip[aria-pressed=true] { border-color: var(--cor-vermelho); background: var(--cor-vermelho); color: #fff; }
+.mod-lista__chip[aria-pressed=true] span { color: #fff; }
+
+.mod-lista__titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--esp-3); margin: 0 0 var(--esp-4); outline: none; }
+.mod-lista__titulo span { color: var(--cor-texto-suave); font: 400 var(--texto-base) var(--fonte-texto); }
+
+.mod-alunos { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--cor-borda); }
+.mod-aluno {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr); align-items: center; gap: var(--esp-2) var(--esp-4);
+  padding: var(--esp-3) var(--esp-2); border-bottom: 1px solid var(--cor-borda);
+}
+.mod-aluno:hover { background: var(--cor-cartao-alto); }
+.mod-aluno small { display: block; color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.mod-aluno__nome strong { display: block; overflow-wrap: anywhere; }
+.mod-aluno__dado { font-variant-numeric: tabular-nums; }
+.mod-aluno__selos { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--esp-2); }
+
+@media (max-width: 760px) {
+  .mod-grafico__barra { grid-template-columns: 6.5rem minmax(0, 1fr) 2rem 18px; gap: var(--esp-3); }
+  .mod-aluno { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mod-aluno__nome, .mod-aluno__selos { grid-column: 1 / -1; }
+  .mod-aluno__selos { justify-content: flex-start; }
+}

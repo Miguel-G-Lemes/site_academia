@@ -1,10 +1,10 @@
-/* Cartões de planos: benefícios, selo "Mais escolhido", economia e plano que a pessoa já tem (fica apagado) */
+/* Cartões de planos: benefícios, selo "Menor valor por mês", economia e plano que a pessoa já tem (fica apagado) */
 function cartaoPlanoHtml(id, p) {
   const economia = PLANOS.mensal.preco * p.meses - p.preco;
   const equivale = p.meses > 1 ? `<p class="plano__equivale">Equivale a ${formatarPreco(p.preco / p.meses)}/mês${economia > 0 ? ` · economia de ${formatarPreco(economia)} no ano` : ''}</p>` : '';
   return `
     <article class="cartao-plano ${p.destaque ? 'cartao-plano--destaque' : ''}" data-plano="${id}">
-      ${p.destaque ? '<span class="selo selo--destaque">Mais escolhido</span>' : ''}
+      ${p.destaque ? '<span class="selo selo--destaque">Menor valor por mês</span>' : ''}
       <h3>${p.nome}</h3>
       <div class="plano__preco">${formatarPreco(p.preco)}<small>${p.periodo}</small></div>
       ${equivale}

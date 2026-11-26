@@ -1,4 +1,7 @@
 /* Área do aluno: login e consulta do próprio plano, no mesmo visual escuro do site */
+@import url('tokens.css?v=hotbar2');
+@import url('componentes/botoes.css?v=hotbar2');
+@import url('componentes/modal.css?v=hotbar2');
 @import url('base.css?v=hotbar2');
 @import url('componentes/formularios.css?v=hotbar2');
 @import url('componentes/selos.css?v=hotbar2');

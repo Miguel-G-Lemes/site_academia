@@ -2,7 +2,7 @@
 
 -- 1) Liberar como EQUIPE um usuário que já existe em Authentication > Users (troque o e-mail):
 insert into public.staff (user_id, name)
-select id, 'Equipe' from auth.users where email = 'miguelgoncalves.lemes@gmail.com'
+select id, 'Equipe' from auth.users where email = 'EMAIL-DA-CONTA-DA-EQUIPE'
 on conflict (user_id) do nothing;
 
 -- 2) Ver quem está liberado como equipe agora:

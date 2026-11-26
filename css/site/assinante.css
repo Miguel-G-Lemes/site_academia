@@ -1,5 +1,5 @@
 /* Área do assinante: página, atalhos, blocos e bloqueio de acesso */
-.assinante { display: grid; gap: var(--esp-6); padding-block: var(--esp-7) var(--esp-9); }
+.assinante { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-6); padding-block: var(--esp-7) var(--esp-9); }
 .assinante__atalhos { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .atalho { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); color: var(--cor-texto-suave); text-decoration: none; transition: border-color var(--rapido); }
 .atalho:hover { border-color: var(--cor-vermelho); }

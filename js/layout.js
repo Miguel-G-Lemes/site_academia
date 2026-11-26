@@ -1,12 +1,17 @@
 /* Monta a estrutura comum das páginas públicas: ícones, cabeçalho, rodapé e itens flutuantes.
    Depende de dados-site.js e de js/layout/*.js */
 (function montarLayout() {
-  const naHome = !/(nos-conheca|assinar|assinante|404)(\.html)?$/.test(location.pathname);
+  const naHome = ehHome(location.pathname);
   const home = naHome ? '' : 'index.html';                       // prefixo dos links para as seções da home
   const comBarra = document.body.dataset.semBarra === undefined;  // páginas podem desligar a barra do celular
 
   document.body.dataset.home = home;                             // conta.js usa para montar os links
   document.getElementById('topo').innerHTML = cabecalhoHtml(home, naHome);
+  // Botão sol/lua: tema.js (no <head>) já aplicou o tema salvo; aqui só liga o clique e acerta o texto do botão
+  if (typeof alternarTema === 'function') {
+    document.getElementById('tema-botao').addEventListener('click', alternarTema);
+    aplicarTema(temaAtual());
+  } else document.getElementById('tema-botao').remove();
   document.getElementById('rodape').innerHTML = rodapeHtml(home);
   document.body.insertAdjacentHTML('beforeend', flutuantesHtml(home, comBarra));
   if (comBarra) document.body.classList.add('com-barra-mobile');

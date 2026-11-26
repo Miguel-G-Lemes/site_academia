@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nos conheça | Academia Marte</title>
+  <meta name="description" content="Como é treinar na Academia Marte: professor por perto, turmas com limite de vagas e seis modalidades no mesmo endereço.">
+  <link rel="canonical" href="nos-conheca.html">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,12 +28,12 @@
 
     <section class="secao">
       <div class="container historia">
-        <div data-revelar>
+        <div>
           <h2>Como tudo começou</h2>
           <p>A Marte nasceu em 2011, em um galpão abandonado de 400 m². A ideia foi de dois amigos: Helena Prado, educadora física, e Rodrigo Tavares, fisioterapeuta. Eles se conheceram em uma clínica de reabilitação e perceberam que faltava um lugar que unisse treino de verdade e cuidado com a saúde.</p>
           <p>O nome surgiu numa conversa de madrugada sobre o planeta vermelho: um destino que parece distante, mas que se alcança com planejamento, disciplina e uma boa equipe. Era exatamente o que eles queriam oferecer a cada aluno.</p>
         </div>
-        <figure class="foto" data-rotulo="Nossa história" data-revelar>
+        <figure class="foto" data-rotulo="Nossa história">
           <img src="assets/musculacao.png" alt="Aluna treinando na sala de musculação da Academia Marte" loading="lazy" onerror="this.parentElement.classList.add('foto--vazia');this.remove()">
         </figure>
       </div>
@@ -38,11 +41,11 @@
 
     <section class="secao secao--grafite">
       <div class="container">
-        <div class="secao__cabeca" data-revelar>
+        <div class="secao__cabeca">
           <h2>As dificuldades do caminho</h2>
           <p class="secao__intro">Nada foi fácil, e cada obstáculo moldou o jeito como cuidamos de quem treina aqui.</p>
         </div>
-        <div class="desafios" data-revelar>
+        <div class="desafios">
           <div class="desafio"><h3>A obra que não terminava</h3><p>Infiltrações e atrasos no alvará adiaram a inauguração em oito meses. Os primeiros alunos treinaram em um espaço alugado às pressas.</p></div>
           <div class="desafio"><h3>Equipamentos e confiança</h3><p>Sem verba para aparelhos novos, começamos com máquinas reformadas e trocamos uma a uma, conforme a academia crescia.</p></div>
           <div class="desafio"><h3>Os anos difíceis</h3><p>Em 2015, a crise econômica afastou muitos alunos. Cortamos custos da gestão, nunca da qualidade do atendimento.</p></div>
@@ -53,11 +56,11 @@
 
     <section class="secao">
       <div class="container">
-        <div class="secao__cabeca" data-revelar>
+        <div class="secao__cabeca">
           <h2>Nossa trajetória</h2>
           <p class="secao__intro">Cada conquista veio de ouvir quem treina aqui. A história é um texto de exemplo: troque pelos fatos reais.</p>
         </div>
-        <ul class="linha-tempo" data-revelar>
+        <ul class="linha-tempo">
           <li><strong>2011</strong>Inauguração da Marte, com musculação e aeróbico.</li>
           <li><strong>2013</strong>Chegada do pilates, em uma sala própria.</li>
           <li><strong>2016</strong>Piscina climatizada para natação e hidroginástica, com turmas por faixa etária.</li>
@@ -67,10 +70,28 @@
       </div>
     </section>
 
+    <section class="secao secao--grafite" id="estrutura" aria-labelledby="titulo-estrutura">
+      <div class="container treinar">
+        <figure class="foto treinar__foto" data-rotulo="Academia Marte">
+          <img src="assets/carafeliz.jpg" alt="Aluno sorrindo enquanto treina com halteres" loading="lazy" onerror="semImagem(this)">
+        </figure>
+        <div>
+          <h2 id="titulo-estrutura">Como é treinar na Marte</h2>
+          <dl class="treinar__lista">
+            <div><dt>Professor por perto</dt><dd>O instrutor monta o seu treino e acompanha a execução. Você não fica sozinho no salão.</dd></div>
+            <div><dt>Turmas com limite de vagas</dt><dd>Cada aula tem um número máximo de alunos, para o professor conseguir corrigir todo mundo.</dd></div>
+            <div><dt>Tudo no mesmo endereço</dt><dd>Musculação, piscina, pilates e dança no mesmo lugar. Dá para juntar várias modalidades em um plano.</dd></div>
+            <div><dt>Ambiente climatizado</dt><dd>Salas com ar-condicionado para treinar bem no verão.</dd></div>
+          </dl>
+          <a class="btn" href="aula-experimental.html">Agendar aula experimental</a>
+        </div>
+      </div>
+    </section>
+
     <section class="chamada">
       <div class="container chamada__conteudo">
         <h2>Venha escrever o próximo capítulo com a gente.</h2>
-        <a class="btn btn--grande" href="index.html#agendar">Agendar aula experimental</a>
+        <a class="btn btn--grande" href="aula-experimental.html">Agendar aula experimental</a>
       </div>
     </section>
   </main>
@@ -80,16 +101,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/modal.js"></script>
   <script src="js/confirmar.js"></script>
   <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
   <script src="js/layout/icones.js"></script>
   <script src="js/layout/cabecalho.js"></script>
   <script src="js/layout/rodape.js"></script>
   <script src="js/layout/flutuantes.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/conta.js"></script>
-  <script src="js/revelar.js"></script>
 </body>
 </html>

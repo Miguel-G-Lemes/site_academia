@@ -8,7 +8,7 @@ body.painel { font-size: .95rem; }
 .menu-lateral button { display: flex; align-items: center; gap: var(--esp-3); width: 100%; min-height: 48px; padding: .6rem var(--esp-4); border: 0; border-radius: var(--raio-pequeno); background: none; color: var(--cor-texto-suave); font: 500 var(--texto-base) var(--fonte-texto); text-align: left; cursor: pointer; transition: background var(--rapido), color var(--rapido); }
 .menu-lateral button svg { flex: none; width: 20px; height: 20px; }
 .menu-lateral button:hover { background: var(--cor-cartao-alto); color: var(--red-vivo); }
-.menu-lateral .ativo, .menu-lateral .ativo:hover { background: var(--cor-vermelho); color: #fff; box-shadow: var(--brilho); }
+.menu-lateral .ativo, .menu-lateral .ativo:hover { background: var(--cor-vermelho); color: #fff; }
 .menu-lateral #sair { margin-top: auto; }
 
 .principal { min-width: 0; }
@@ -20,6 +20,7 @@ body.painel { font-size: .95rem; }
 
 .conteudo { padding: var(--esp-6); overflow: auto; }
 .conteudo h2 { margin-bottom: var(--esp-5); font-size: 2.8rem; }
+.conteudo .cabeca-tela h2 { margin-bottom: 0; }
 .conteudo h3 { margin: var(--esp-7) 0 var(--esp-4); font-size: 1.9rem; }
 .erro { color: var(--cor-erro); }
 .card__nota { margin-top: var(--esp-4); color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }

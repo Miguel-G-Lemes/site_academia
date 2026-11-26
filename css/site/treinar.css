@@ -1,0 +1,13 @@
+/* "Como é treinar na Marte": foto à esquerda e quatro pontos em lista, sem cartões */
+.treinar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--esp-8); align-items: center; }
+.treinar__foto { aspect-ratio: 4 / 5; }
+.treinar h2 { margin-bottom: var(--esp-6); font-size: var(--titulo-secao); }
+.treinar__lista { display: grid; margin: 0; }
+.treinar__lista > div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--esp-2) var(--esp-5); padding: var(--esp-5) 0; border-top: 1px solid var(--cor-borda); }
+.treinar__lista dt { font: 400 1.6rem/1.05 var(--fonte-titulo); letter-spacing: .01em; }
+.treinar__lista dd { margin: 0; color: var(--cor-texto-suave); }
+@media (max-width: 960px) {
+  .treinar { grid-template-columns: minmax(0, 1fr); gap: var(--esp-6); }
+  .treinar__foto { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) { .treinar__lista > div { grid-template-columns: minmax(0, 1fr); } }

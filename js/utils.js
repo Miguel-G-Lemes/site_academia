@@ -20,8 +20,8 @@ function somarDias(dias) {
 
 // Escapa texto vindo do banco antes de colocar no HTML
 function esc(texto) {
-  const mapa = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-  return String(texto ?? '').replace(/[&<>"]/g, (c) => mapa[c]);
+  const mapa = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(texto ?? '').replace(/[&<>"']/g, (c) => mapa[c]);
 }
 
 const formatarData = (iso) => (iso ? iso.split('-').reverse().join('/') : '-');
@@ -46,7 +46,7 @@ function situacaoPlano(plano) {
 // Estado vazio: astronauta com uma frase curta (site e painel)
 const vazioHtml = (frase) => `
   <div class="vazio">
-    <img src="assets/astronauta.svg" alt="" width="140" height="140" loading="lazy">
+    ${astronautaHtml('espiando')}
     <p>${frase}</p>
   </div>`;
 

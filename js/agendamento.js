@@ -3,6 +3,18 @@
 const estado = { modalidades: [], horario: null, pedida: null, dadosConta: null };
 const campo = (id) => document.getElementById(id);
 const POUCAS_VAGAS = 2;                        // a partir daqui aparece o selo "Poucas vagas"
+const DIAS_PARA_AGENDAR = 60;                  // até quantos dias à frente dá para marcar (igual ao book_trial)
+let pedidoHorarios = 0;                        // descarta respostas antigas quando a pessoa troca de opção rápido
+
+// Telefone brasileiro com DDD: 10 ou 11 dígitos
+const telefoneValido = (texto) => /^d{10,11}$/.test(String(texto).replace(/D/g, ''));
+
+// Mensagem do banco em português; falha de rede vira texto claro
+function mensagemDeErro(error) {
+  const texto = (error && error.message) || '';
+  if (/fetch|network|Failed/i.test(texto)) return 'Sem conexão com o servidor. Confira a internet e tente de novo.';
+  return texto || 'Não foi possível concluir. Tente de novo em instantes.';
+}
 
 function mostrarRetorno(texto, tipo) {
   const el = campo('retorno');
@@ -40,21 +52,25 @@ function aplicarModalidadePedida() {
   estado.pedida = null;
 }
 
-// Usada pela janela de detalhe das modalidades
+// Usada pelo botão "Agendar aula de..." da seção Modalidades
 function escolherModalidade(id) {
   estado.pedida = id;
   aplicarModalidadePedida();
 }
 
 async function carregarModalidades() {
+  if (!sb) return mostrarRetorno('Não foi possível carregar o agendamento. Confira a internet ou chame a gente no WhatsApp.', 'erro');
   const { data, error } = await sb.from('modalities').select('*').eq('trial', true).order('name');
   if (error) return mostrarRetorno('Não foi possível carregar as modalidades. Tente novamente em instantes.', 'erro');
   estado.modalidades = data;
   campo('modalidades-opcoes').innerHTML = data.map((m) => `
     <label class="opcao">
-      <input type="radio" name="modalidade" value="${m.id}">
-      <span class="opcao__corpo">${m.name}</span>
+      <input type="radio" name="modalidade" value="${esc(m.id)}">
+      <span class="opcao__corpo">${esc(m.name)}</span>
     </label>`).join('');
+  // Veio de um link com ?modalidade=natacao (home, página de modalidades): já marca
+  const pedidaNaUrl = modalidadeDaUrl(location.search, data.map((m) => m.id));
+  if (pedidaNaUrl) estado.pedida = pedidaNaUrl;
   aplicarModalidadePedida();
 }
 
@@ -72,6 +88,7 @@ function horarioHtml(h) {
 }
 
 async function carregarHorarios() {
+  const numeroDoPedido = ++pedidoHorarios;
   estado.horario = null;
   const modalidade = modalidadeEscolhida();
   const data = campo('data').value;
@@ -89,7 +106,14 @@ async function carregarHorarios() {
     return;
   }
 
+  if (data < hoje() || data > somarDias(DIAS_PARA_AGENDAR)) {
+    caixa.innerHTML = `<p class="aviso">Escolha uma data entre hoje e os próximos ${DIAS_PARA_AGENDAR} dias.</p>`;
+    return;
+  }
+
+  caixa.innerHTML = '<p class="aviso">Buscando horários...</p>';
   const { data: horarios, error } = await sb.rpc('available_slots', { p_modality: modalidade.id, p_date: data, p_age: faixa });
+  if (numeroDoPedido !== pedidoHorarios) return;          // a pessoa já trocou a modalidade, o dia ou a idade
   if (error) {
     caixa.innerHTML = '<p class="aviso">Erro ao consultar horários. Tente novamente.</p>';
     return;
@@ -104,9 +128,9 @@ async function confirmarAgendamento(evento) {
 
   const modalidade = modalidadeEscolhida();
   if (!modalidade || !estado.horario) return mostrarRetorno('Escolha modalidade, dia e horário.', 'erro');
-  if (!campo('nome').value.trim() || !campo('telefone').value.trim() || !campo('email').validity.valid) {
-    return mostrarRetorno('Confira nome, telefone e e-mail.', 'erro');
-  }
+  if (campo('nome').value.trim().length < 3) return mostrarRetorno('Escreva o nome completo.', 'erro');
+  if (!telefoneValido(campo('telefone').value)) return mostrarRetorno('Escreva o telefone com DDD, por exemplo (11) 91234-5678.', 'erro');
+  if (!campo('email').value.trim() || !campo('email').validity.valid) return mostrarRetorno('Confira o e-mail: falta o @ ou o domínio.', 'erro');
 
   campo('confirmar').disabled = true;
   const { data, error } = await sb.rpc('book_trial', {
@@ -119,10 +143,11 @@ async function confirmarAgendamento(evento) {
     p_notes: campo('observacoes').value || null,
   });
 
+  campo('confirmar').disabled = false;
   if (error) {
-    mostrarRetorno(error.message, 'erro');
-    campo('confirmar').disabled = false;
-    carregarHorarios();
+    mostrarRetorno(mensagemDeErro(error), 'erro');
+    // Só recarrega os horários quando o problema é a vaga; nos outros casos a escolha continua marcada
+    if (/lotada|indispon|bloqueada|Data inválida/i.test(error.message || '')) carregarHorarios();
     return;
   }
 
@@ -139,6 +164,7 @@ async function confirmarAgendamento(evento) {
 
 // ---------- Preenchimento automático (quem já está logado) ----------
 async function prepararPreenchimento() {
+  if (!sb) return;
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return;
   const user = session.user;
@@ -165,6 +191,7 @@ function preencherComDadosDaConta() {
 
 function iniciarAgendamento() {
   campo('data').min = hoje();
+  campo('data').max = somarDias(DIAS_PARA_AGENDAR);
   campo('modalidades-opcoes').addEventListener('change', carregarHorarios);
   campo('faixa').addEventListener('change', carregarHorarios);
   campo('data').addEventListener('change', carregarHorarios);

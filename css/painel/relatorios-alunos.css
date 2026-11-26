@@ -1,0 +1,78 @@
+/* Relatórios: abas (Frequência / Alunos e planos), filtros, mensalidades, tabela ordenável e paginação */
+.abas-relatorio { display: inline-flex; padding: 4px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); background: var(--cor-cartao); }
+.abas-relatorio button {
+  min-height: 40px; padding: 0 var(--esp-5); border: 0; border-radius: var(--raio-pilula); background: none;
+  color: var(--cor-texto-suave); font: inherit; font-weight: 600; cursor: pointer; transition: background var(--rapido), color var(--rapido);
+}
+.abas-relatorio button:hover { color: var(--cor-texto); }
+.abas-relatorio button[aria-pressed=true] { background: var(--cor-vermelho); color: #fff; }
+.cabeca-aba { margin-bottom: var(--esp-5); }
+
+/* Filtros: grupos lado a lado, quebram em linhas no celular */
+.filtros-rel {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--esp-4) var(--esp-5);
+  margin-bottom: var(--esp-5); padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao);
+}
+.filtros-rel__grupo { min-width: 0; margin: 0; padding: 0; border: 0; }
+.filtros-rel__grupo legend { margin-bottom: var(--esp-2); padding: 0; color: var(--cor-texto-suave); font-size: var(--texto-pequeno); font-weight: 600; }
+.filtros-rel__grupo legend small { font-weight: 400; }
+.filtros-rel__grupo--largo, .filtros-rel__marcar, .filtros-rel__erro, .filtros-rel__acoes { grid-column: 1 / -1; }
+.filtros-rel .opcoes { gap: var(--esp-2); }
+.filtros-rel__datas { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-3); }
+.filtros-rel__datas label { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); }
+.filtros-rel__marcar { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); cursor: pointer; }
+.filtros-rel__marcar input { width: 18px; height: 18px; accent-color: var(--cor-vermelho); }
+.filtros-rel__erro { margin: 0; }
+.filtros-rel__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); padding-top: var(--esp-4); border-top: 1px solid var(--cor-borda); }
+.filtros-rel__resumo { margin: 0 0 var(--esp-4); color: var(--cor-texto-suave); }
+
+.rel-alunos__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 var(--esp-6); }
+#fa-resultado .cards--destaque { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.cards--compactos { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-bottom: 0; }
+.cards--compactos .card strong { font-size: 2.4rem; }
+
+/* Situação das mensalidades: uma barra dividida em em dia / pendente / sem plano */
+.mensalidades { display: flex; gap: 3px; height: 18px; margin-bottom: var(--esp-4); border-radius: var(--raio-pilula); background: var(--cor-cartao-alto); overflow: hidden; }
+.mensalidades__parte { flex-basis: 0; min-width: 6px; }
+.mensalidades__parte--em_dia, .mensalidades__cor--em_dia { background: var(--cor-ok); }
+.mensalidades__parte--pendente, .mensalidades__cor--pendente { background: var(--cor-aviso); }
+.mensalidades__parte--sem_plano, .mensalidades__cor--sem_plano { background: var(--cor-texto-suave); }
+.mensalidades__legenda { display: grid; gap: var(--esp-2); margin: 0 0 var(--esp-4); padding: 0; list-style: none; }
+.mensalidades__legenda li { display: grid; grid-template-columns: 12px 1fr auto 3.2rem; align-items: center; gap: var(--esp-3); }
+.mensalidades__cor { width: 12px; height: 12px; border-radius: 3px; }
+.mensalidades__legenda strong { font: 400 1.5rem/1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.mensalidades__legenda small { color: var(--cor-texto-suave); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tabela: cabeçalhos clicáveis para ordenar */
+.tabela--rel td small { display: block; color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.tabela--rel td[data-rotulo=Modalidades] { min-width: 11rem; white-space: normal; }
+.ordenar {
+  display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 32px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.ordenar svg { width: 14px; height: 14px; opacity: .35; transition: transform var(--rapido), opacity var(--rapido); }
+.ordenar:hover { color: var(--cor-texto); }
+.ordenar:hover svg { opacity: .8; }
+.ordenar--ativa { color: var(--cor-texto); }
+.ordenar--ativa svg { opacity: 1; color: var(--cor-vermelho-vivo); }
+[aria-sort=ascending] .ordenar svg { transform: rotate(180deg); }
+
+.paginacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); margin-top: var(--esp-4); color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.paginacao__botoes { display: flex; align-items: center; gap: var(--esp-3); }
+.paginacao [aria-current] { color: var(--cor-texto); outline: none; }
+
+/* Celular: cada linha da tabela vira um cartão, sem rolar para o lado */
+@media (max-width: 760px) {
+  .tabela--rel { overflow: visible; border: 0; background: none; }
+  .tabela--rel table, .tabela--rel tbody, .tabela--rel tr, .tabela--rel td { display: block; width: 100%; }
+  .tabela--rel thead { display: block; margin-bottom: var(--esp-3); }
+  .tabela--rel thead tr { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); }
+  .tabela--rel th { padding: 0; border: 0; background: none; }
+  .tabela--rel tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2) var(--esp-4); margin-bottom: var(--esp-3); padding: var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); }
+  .tabela--rel td { padding: 0; border: 0; white-space: normal; }
+  .tabela--rel td::before { content: attr(data-rotulo); display: block; color: var(--cor-texto-suave); font-size: .75rem; }
+  .tabela--rel td:first-child { grid-column: 1 / -1; }
+  .tabela--rel td:first-child::before { display: none; }
+  .tabela--rel td.num { text-align: left; }
+  .paginacao { justify-content: center; text-align: center; }
+}

@@ -1,0 +1,36 @@
+/* Relatórios e tela Hoje: seletor de período, chegadas por hora, mapa de calor e barras por modalidade */
+.cabeca-tela { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-4); margin-bottom: var(--esp-5); }
+.cabeca-tela h2 { margin: 0; }
+.periodo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); }
+.periodo__tipo { display: flex; gap: var(--esp-2); }
+.periodo__tipo .opcao__corpo { min-height: 44px; padding: .5rem 1.1rem; }
+.periodo__campo { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); }
+.periodo__titulo { margin: 0 0 var(--esp-4); color: var(--cor-texto-suave); }
+.periodo__titulo::first-letter { text-transform: uppercase; }
+
+/* Chegadas por hora (tela Hoje): colunas simples, a hora de pico em vermelho */
+.horas { display: flex; align-items: flex-end; gap: 4px; height: 190px; margin: 0; padding: var(--esp-4) var(--esp-4) 0; list-style: none; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); overflow-x: auto; }
+.horas__coluna { display: grid; grid-template-rows: 1fr auto auto; flex: 1 0 28px; height: 100%; text-align: center; }
+.horas__barra { align-self: end; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: #4a4a52; }
+.horas__coluna--pico .horas__barra { background: var(--cor-vermelho); }
+.horas__total { min-height: 1.4em; font-size: var(--texto-pequeno); font-variant-numeric: tabular-nums; }
+.horas__rotulo { padding: var(--esp-1) 0 var(--esp-2); color: var(--cor-texto-suave); font-size: .75rem; }
+.horas__coluna--agora .horas__rotulo { color: var(--cor-texto); font-weight: 700; }
+
+/* Mapa de calor: a intensidade do vermelho mostra quando a academia enche */
+.mapa-calor { overflow-x: auto; padding: var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); }
+.mapa-calor table { border-collapse: separate; border-spacing: 3px; }
+.mapa-calor th, .mapa-calor td { padding: 0; border: 0; white-space: nowrap; }
+.mapa-calor th { background: none; color: var(--cor-texto-suave); font-size: .75rem; font-weight: 500; }
+.mapa-calor th[scope=row] { padding-right: var(--esp-3); text-align: left; }
+.mapa-calor td { min-width: 34px; height: 30px; border-radius: 4px; background: rgba(229, 32, 43, var(--forca, 0)); outline: 1px solid rgba(255, 255, 255, .04); color: var(--cor-texto-suave); font-size: .75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.mapa-calor td.forte { color: #fff; font-weight: 700; }
+.mapa-calor tr:hover > td { background: rgba(229, 32, 43, var(--forca, 0)); }
+
+/* Barras horizontais: alunos por modalidade */
+.barras { display: grid; gap: var(--esp-3); margin: 0; padding: var(--esp-5); list-style: none; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); }
+.barras li { display: grid; grid-template-columns: 9rem 1fr 3rem; align-items: center; gap: var(--esp-4); }
+.barras__trilho { height: 10px; border-radius: var(--raio-pilula); background: var(--cor-cartao-alto); overflow: hidden; }
+.barras__valor { display: block; height: 100%; border-radius: inherit; background: var(--cor-vermelho); }
+.barras strong { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .barras li { grid-template-columns: 6.5rem 1fr 2.5rem; gap: var(--esp-3); } }

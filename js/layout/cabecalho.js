@@ -5,16 +5,17 @@ function cabecalhoHtml(home, naHome) {
     <div class="container topo__barra">
       <a class="marca" href="${naHome ? '#' : 'index.html'}">${icone('logo')}Academia Marte</a>
       <div class="topo__acoes">
-        <a class="btn btn--ghost btn--aluno" href="aluno.html">${icone('i-user')}<span>Login do aluno</span></a>
-        <a class="btn" href="${home}#agendar">Aula experimental</a>
+        <a class="btn btn--ghost btn--aluno" href="aluno.html" aria-label="Login do aluno">${icone('i-user')}<span>Login do aluno</span></a>
+        <a class="btn" href="${PAGINAS.aula}">Aula experimental</a>
       </div>
+      <button class="tema-botao" type="button" id="tema-botao" aria-pressed="false" aria-label="Usar tema claro" title="Usar tema claro">${icone('i-lua')}${icone('i-sol')}</button>
       <button class="topo__menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">${icone('i-menu')}</button>
       <ul class="menu" id="menu">
-        <li><a href="${home}#modalidades">Modalidades</a></li>
-        <li><a href="${home}#diferenciais">Diferenciais</a></li>
-        <li><a href="${home}#planos">Planos</a></li>
+        <li><a href="${PAGINAS.modalidades}">Modalidades</a></li>
+        <li><a href="${PAGINAS.sobre}#estrutura">A academia</a></li>
+        <li><a href="${PAGINAS.planos}">Planos</a></li>
         <li><a href="nos-conheca.html">Nos conheça</a></li>
-        <li><a href="${home}#duvidas">Dúvidas</a></li>
+        <li><a href="${PAGINAS.aula}#duvidas">Dúvidas</a></li>
         <li><a href="${home}#contato">Contato</a></li>
       </ul>
     </div>`;

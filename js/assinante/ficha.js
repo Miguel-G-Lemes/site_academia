@@ -37,14 +37,37 @@ function itemFichaHtml(item, indice) {
     </li>`;
 }
 
+// Todos os exercícios da biblioteca, agrupados por modalidade; o filtro ao lado limita a uma modalidade
+function desenharOpcoesDeExercicio() {
+  const filtro = campo('ficha-filtro').value;
+  const disponiveis = exercicios.lista.filter((ex) => !filtro || ex.modality_id === filtro);
+  const select = campo('ficha-exercicio');
+  const anterior = select.value;
+  const botao = campo('ficha-adicionar').querySelector('button[type=submit], button:not([type])');
+  select.disabled = botao.disabled = !disponiveis.length;
+  if (!disponiveis.length) {
+    select.innerHTML = `<option value="">${exercicios.lista.length ? 'Nenhum exercício nesta modalidade' : 'A biblioteca ainda não tem exercícios'}</option>`;
+    return;
+  }
+  const grupos = new Map();
+  disponiveis.forEach((ex) => {
+    const nome = MODALIDADES[ex.modality_id] || 'Todas as modalidades';
+    if (!grupos.has(nome)) grupos.set(nome, []);
+    grupos.get(nome).push(ex);
+  });
+  select.innerHTML = '<option value="">Escolha um exercício</option>' + [...grupos].map(([nome, lista]) =>
+    `<optgroup label="${esc(nome)}">${lista.map((ex) => `<option value="${ex.id}">${esc(ex.name)}</option>`).join('')}</optgroup>`).join('');
+  if (disponiveis.some((ex) => ex.id === anterior)) select.value = anterior;
+}
+
 function desenharFicha() {
   campo('ficha-escolha').innerHTML = ficha.fichas.map((f) => `<option value="${f.id}" ${f.id === ficha.atualId ? 'selected' : ''}>${esc(f.name)}</option>`).join('') || '<option value="">Nenhuma ficha</option>';
   campo('ficha-excluir').hidden = !ficha.atualId;
   campo('ficha-adicionar').hidden = !ficha.atualId;
-  campo('ficha-exercicio').innerHTML = exercicios.lista.map((ex) => `<option value="${ex.id}">${esc(ex.name)}</option>`).join('');
+  desenharOpcoesDeExercicio();
   campo('ficha-itens').innerHTML = !ficha.atualId
     ? vazioHtml('Crie a sua primeira ficha, por exemplo "Treino A".')
-    : ficha.itens.length ? `<ol class="ficha__lista">${ficha.itens.map(itemFichaHtml).join('')}</ol>` : vazioHtml('Ficha vazia. Escolha um exercício abaixo para começar.');
+    : ficha.itens.length ? `<ol class="ficha__lista">${ficha.itens.map(itemFichaHtml).join('')}</ol>` : vazioHtml(exercicios.lista.length ? 'Ficha vazia. Escolha um exercício abaixo para começar.' : 'Ficha vazia. A equipe ainda está montando a biblioteca de exercícios.');
 }
 
 async function criarFicha(evento) {
@@ -119,6 +142,8 @@ async function aoClicarNoItem(evento) {
 }
 
 async function iniciarFicha() {
+  campo('ficha-filtro').innerHTML = opcoesDeModalidade(exercicios.permitidas);
+  campo('ficha-filtro').addEventListener('change', desenharOpcoesDeExercicio);
   campo('ficha-nova').addEventListener('submit', criarFicha);
   campo('ficha-excluir').addEventListener('click', excluirFicha);
   campo('ficha-adicionar').addEventListener('submit', adicionarItem);

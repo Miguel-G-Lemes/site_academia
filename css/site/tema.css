@@ -1,0 +1,64 @@
+/* Botão sol/lua do topo: mostra o tema em uso (lua = escuro, sol = claro) e gira ao trocar */
+.tema-botao {
+  order: 2; position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid var(--cor-borda); border-radius: 50%; background: none; color: var(--cor-texto); cursor: pointer;
+  transition: border-color var(--rapido), background var(--rapido);
+}
+.tema-botao:hover { border-color: var(--cor-vermelho); background: rgba(229, 32, 43, .12); }
+.tema-botao:focus-visible { outline: 2px solid var(--cor-vermelho-vivo); outline-offset: 3px; }
+.tema-botao svg {
+  grid-area: 1 / 1; width: 20px; height: 20px;
+  transition: transform .45s var(--curva), opacity .25s var(--curva);
+}
+.tema-botao svg:last-child { opacity: 0; transform: rotate(-90deg) scale(.5); }            /* sol escondido no tema escuro */
+.tema-botao[aria-pressed="true"] svg:first-child { opacity: 0; transform: rotate(90deg) scale(.5); }
+.tema-botao[aria-pressed="true"] svg:last-child { opacity: 1; transform: none; color: var(--cor-aviso); }
+@media (prefers-reduced-motion: reduce) { .tema-botao svg { transition: opacity .15s linear; transform: none !important; } }
+
+/* Tema claro: fundo claro e cartões brancos; topo, hero, faixa de diferenciais e rodapé continuam escuros.
+   Só troca variáveis de css/tokens.css. */
+:root[data-tema="claro"] {
+  --cor-fundo: #f4f4f6;
+  --cor-cartao: #ffffff;
+  --cor-cartao-alto: #ececf0;
+  --cor-borda: #dedee4;
+  --cor-vermelho-vivo: #c8141e;      /* vermelho de texto e ícones sobre o claro (contraste 5,6:1 no branco) */
+  --cor-texto: #16161a;
+  --cor-texto-suave: #55555f;        /* contraste 7:1 no branco */
+  --cor-ok: #15803d;
+  --cor-aviso: #a16207;
+  --cor-erro: #c81e1e;
+  --sombra: 0 10px 30px rgba(22, 22, 26, .08);
+  /* Astronauta de roupa preta em toda a página; o contorno claro o separa das áreas escuras */
+  --astro-roupa: #16161a;
+  --astro-detalhe: #4a4a52;
+  --astro-visor: #3a3a42;
+  --astro-contorno: rgba(255, 255, 255, .28);
+  --astro-estrela: rgba(22, 22, 26, .35);
+  color-scheme: light;
+}
+/* Ilhas escuras: voltam às cores do tema escuro */
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape, #splash, .modal) {
+  --cor-fundo: #000000;
+  --cor-cartao: #141416;
+  --cor-cartao-alto: #1d1d21;
+  --cor-borda: #2b2b30;
+  --cor-vermelho-vivo: #ff3b44;
+  --cor-texto: #f5f5f6;
+  --cor-texto-suave: #b9b9c0;
+  --cor-ok: #4ade80;
+  --cor-aviso: #fbbf24;
+  --cor-erro: #ff6b6b;
+  --sombra: 0 18px 50px rgba(0, 0, 0, .55);
+  --astro-estrela: rgba(255, 255, 255, .85);
+  color: var(--cor-texto);
+  color-scheme: dark;
+}
+:root[data-tema="claro"] .btn--ghost { border-color: rgba(22, 22, 26, .35); color: var(--cor-texto); }
+:root[data-tema="claro"] .btn--ghost:hover { border-color: var(--cor-texto); background: rgba(22, 22, 26, .06); }
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape) .btn--ghost { border-color: rgba(255, 255, 255, .55); color: #fff; }
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape) .btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+:root[data-tema="claro"] :is(.campo input, .campo select, .campo textarea, .agenda-rapida select) { background: #fff; color-scheme: light; }
+:root[data-tema="claro"] :is(.cartao-mod, .agenda-rapida, .plano, .passo, .faq__item) { box-shadow: var(--sombra); }
+:root[data-tema="claro"] :is(.secao--grafite, .chamada-planos) { background: #fff; }
+:root[data-tema="claro"] .pagina-topo { background: radial-gradient(700px 360px at 85% 0, rgba(229, 32, 43, .12), transparent 70%), var(--cor-fundo); }

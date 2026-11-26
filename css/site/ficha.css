@@ -1,6 +1,9 @@
 /* Minha ficha de treino */
 .ficha__topo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-4); margin-bottom: var(--esp-5); }
 .ficha__topo .campo { margin: 0; min-width: 200px; }
+.ficha__topo input, .ficha__topo select, .ficha__adicionar select { height: 48px; }
+.ficha__topo .btn { min-height: 48px; }
+.ficha__adicionar select:disabled { color: var(--cor-texto-suave); cursor: not-allowed; }
 .ficha__nova { display: flex; align-items: flex-end; gap: var(--esp-3); }
 .ficha__nova .btn { min-height: 48px; }
 .ficha__lista { display: grid; gap: var(--esp-4); margin: 0 0 var(--esp-5); padding: 0; list-style: none; }
@@ -12,4 +15,5 @@
 .ficha__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-4); }
 .ficha__adicionar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
 .ficha__adicionar .campo { flex: 1; min-width: 220px; margin: 0; }
+.ficha__adicionar .ficha__filtro { flex: 0 1 250px; min-width: 200px; }
 .ficha__adicionar .btn { min-height: 48px; }

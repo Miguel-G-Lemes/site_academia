@@ -3,174 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Academia Marte | Estrutura completa para você evoluir</title>
-  <meta name="description" content="Seis modalidades, estrutura completa e equipe especializada. Agende sua aula experimental na Academia Marte.">
+  <title>Academia Marte | Musculação, natação, pilates e mais no seu bairro</title>
+  <meta name="description" content="Musculação, aeróbico, natação, hidroginástica, pilates e dança no mesmo endereço. Agende uma aula experimental na Academia Marte.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="index.html">
+  <meta property="og:title" content="Academia Marte">
+  <meta property="og:description" content="Seis modalidades no mesmo endereço. Agende uma aula experimental.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <script src="js/rotas.js"></script>
+  <script src="js/home/links-antigos.js"></script>
   <script>
     // Marca que o JavaScript está ativo e evita repetir a splash na mesma sessão (roda antes da página aparecer)
     document.documentElement.classList.add('js');
-    if (sessionStorage.getItem('splashVista')) document.documentElement.classList.add('sem-splash');
+    try { if (sessionStorage.getItem('splashVista')) document.documentElement.classList.add('sem-splash'); } catch (e) { /* navegação privada */ }
   </script>
+  <script src="js/tema.js"></script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
+  <!-- Fontes sem travar a página: o texto aparece na fonte do sistema e troca quando a fonte chega -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+  <!-- Só o CSS que a home usa, em arquivos lado a lado (baixam em paralelo). Seção nova na home: adicione aqui e em css/site.css. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/componentes/botoes.css">
+  <link rel="stylesheet" href="css/componentes/modal.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes/selos.css">
+  <link rel="stylesheet" href="css/componentes/foto.css">
+  <link rel="stylesheet" href="css/componentes/formularios.css">
+  <link rel="stylesheet" href="css/componentes/conta.css">
+  <link rel="stylesheet" href="css/componentes/vazio.css">
+  <link rel="stylesheet" href="css/site/splash.css">
+  <link rel="stylesheet" href="css/site/cabecalho.css">
+  <link rel="stylesheet" href="css/site/tema.css">
+  <link rel="stylesheet" href="css/site/secoes.css">
+  <link rel="stylesheet" href="css/site/hero.css">
+  <link rel="stylesheet" href="css/site/resumos.css">
+  <link rel="stylesheet" href="css/site/modalidades.css">
+  <link rel="stylesheet" href="css/site/numeros.css">
+  <link rel="stylesheet" href="css/site/treinar.css">
+  <link rel="stylesheet" href="css/site/depoimentos.css">
+  <link rel="stylesheet" href="css/site/planos.css">
+  <link rel="stylesheet" href="css/site/experimental.css">
+  <link rel="stylesheet" href="css/site/faq.css">
+  <link rel="stylesheet" href="css/site/contato.css">
+  <link rel="stylesheet" href="css/site/rodape.css">
+  <link rel="stylesheet" href="css/site/flutuantes.css">
   <link rel="stylesheet" href="css/hover.css">
 </head>
 <body class="site">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div id="splash" role="status" aria-label="Carregando Academia Marte">
     <svg class="splash__logo" aria-hidden="true"><use href="#logo"/></svg>
     <div class="splash__nome">Academia Marte</div>
-    <p class="splash__frase">Evolução em cada treino</p>
-    <div class="splash__barra"></div>
   </div>
 
   <header class="topo" id="topo"></header>
 
-  <main>
+  <main id="conteudo">
     <section class="hero">
       <figure class="hero__fundo">
-        <img src="assets/hero.jpg" alt="Aluno treinando supino com barra na sala de musculação" fetchpriority="high" onerror="this.remove()">
+        <img src="assets/hero.jpg" alt="" fetchpriority="high" onerror="this.remove()">
       </figure>
-      <div class="container">
-        <div class="hero__texto">
-          <h1>Sua <span class="destaque">evolução</span> começa aqui.</h1>
-          <p class="hero__intro">Seis modalidades, estrutura completa e uma equipe especializada para levar o seu treino ao próximo nível. Comece com uma aula experimental.</p>
-          <div class="hero__acoes">
-            <a class="btn btn--grande" href="#agendar">Agendar aula experimental</a>
-            <a class="btn btn--grande btn--ghost" href="#modalidades">Conhecer modalidades</a>
-          </div>
-          <ul class="hero__confianca">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Aula experimental em todas as modalidades</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ambiente 100% climatizado</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Turmas reduzidas e equipe especializada</li>
-          </ul>
+      <div class="container hero__texto">
+        <h1>Musculação, piscina e pilates no seu bairro.</h1>
+        <p class="hero__intro">Seis modalidades no mesmo endereço, turmas com limite de vagas e professor por perto em cada treino. Faça uma aula experimental antes de decidir.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--grande" href="aula-experimental.html">Agendar aula experimental</a>
+          <a class="btn btn--grande btn--ghost" href="planos.html">Ver planos e valores</a>
+        </div>
+      </div>
+      <div class="agora" id="agora">
+        <div class="container agora__faixa">
+          <p class="agora__item agora__status"><span class="agora__ponto" aria-hidden="true"></span><span data-status>Horário de funcionamento</span></p>
+          <p class="agora__item"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-endereco></span> <a data-como-chegar target="_blank" rel="noopener">Como chegar</a></p>
+          <a class="agora__item agora__whats" data-whatsapp target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="secao" id="modalidades">
-      <div class="container">
-        <div class="secao__cabeca" data-revelar>
-          <h2>Seis modalidades, um só lugar</h2>
-          <p class="secao__intro">Escolha por objetivo: força, fôlego, mobilidade ou diversão. Toque em um cartão para ver os detalhes.</p>
-        </div>
-        <div class="modalidades" id="lista-modalidades" data-revelar></div>
-      </div>
-    </section>
+    <div id="resumos"></div>
 
     <section class="numeros" aria-label="A Academia Marte em números">
       <div class="container"><ul class="numeros__lista" id="lista-numeros"></ul></div>
     </section>
 
-    <section class="secao" id="diferenciais">
+    <section class="secao" id="depoimentos" aria-labelledby="titulo-depoimentos">
       <div class="container">
-        <div class="secao__cabeca" data-revelar>
-          <h2>Nossos diferenciais</h2>
-          <p class="secao__intro">O que faz a diferença no seu treino, do primeiro ao milésimo dia.</p>
+        <div class="secao__cabeca">
+          <h2 id="titulo-depoimentos">Quem treina na Marte</h2>
         </div>
-        <div class="diferenciais" data-revelar>
-          <div class="diferencial"><span class="diferencial__icone"><svg aria-hidden="true"><use href="#i-user-check"/></svg></span><div><h3>Atendimento personalizado</h3><p>Treinos ajustados ao seu objetivo por profissionais atentos.</p></div></div>
-          <div class="diferencial"><span class="diferencial__icone"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Turmas reduzidas</h3><p>Poucas vagas por aula para você receber atenção de verdade.</p></div></div>
-          <div class="diferencial"><span class="diferencial__icone"><svg aria-hidden="true"><use href="#i-snow"/></svg></span><div><h3>Ambiente climatizado</h3><p>Conforto térmico para treinar bem em qualquer época do ano.</p></div></div>
-          <div class="diferencial"><span class="diferencial__icone"><svg aria-hidden="true"><use href="#i-dumbbell"/></svg></span><div><h3>Equipamentos de ponta</h3><p>Aparelhos modernos e bem cuidados em todas as modalidades.</p></div></div>
-        </div>
+        <div class="depoimentos" id="lista-depoimentos"></div>
       </div>
     </section>
 
-    <section class="secao secao--grafite" id="depoimentos">
-      <div class="container">
-        <div class="secao__cabeca" data-revelar>
-          <h2>Quem treina na Marte</h2>
-          <p class="secao__intro">Depoimentos de exemplo: troque pelos de alunos reais em js/dados-site.js.</p>
+    <section class="secao secao--grafite" id="contato" aria-labelledby="titulo-contato">
+      <div class="container contato">
+        <div>
+          <h2 id="titulo-contato">Venha conhecer</h2>
+          <p class="secao__intro">Passe na recepção no horário de funcionamento ou mande uma mensagem antes.</p>
+          <p class="contato__ajuda" id="ajuda-contato" hidden>Precisa de ajuda com sua conta? Chame a gente no WhatsApp ou ligue. A equipe responde no horário de funcionamento.</p>
         </div>
-        <div class="depoimentos" id="lista-depoimentos" data-revelar></div>
-      </div>
-    </section>
-
-    <section class="secao" id="planos">
-      <div class="container">
-        <div class="secao__cabeca secao__cabeca--centro" data-revelar>
-          <h2>Escolha o seu plano</h2>
-          <p class="secao__intro">O melhor momento para começar é agora. Escolha o seu plano e comece a treinar com quem leva a sua evolução a sério.</p>
-        </div>
-        <div class="planos" id="lista-planos" data-revelar></div>
-      </div>
-    </section>
-
-    <section class="secao secao--grafite" id="agendar">
-      <div class="container">
-        <div class="secao__cabeca secao__cabeca--centro" data-revelar>
-          <h2>Agende sua aula experimental</h2>
-          <p class="secao__intro">Disponível em todas as modalidades. Escolha o dia e o horário e receba a confirmação na hora.</p>
-        </div>
-        <div class="experimental" data-revelar>
-          <figure class="foto experimental__foto" data-rotulo="Aula experimental">
-            <img src="assets/carafeliz.jpg" alt="Aluno sorrindo enquanto treina com halteres" loading="lazy" onerror="semImagem(this)">
-          </figure>
-          <form class="passos" id="formulario" novalidate>
-            <fieldset class="passo passo--ativo" id="passo-1">
-              <legend><span class="passo__numero">1</span>Escolha a modalidade</legend>
-              <div class="opcoes" id="modalidades-opcoes" role="radiogroup" aria-label="Modalidade"></div>
-              <div id="caixa-faixa" hidden>
-                <label class="campo" for="faixa">Faixa etária do participante
-                  <select id="faixa">
-                    <option value="adulto">Adulto (aula de 60 min)</option>
-                    <option value="crianca">Criança (aula de até 45 min)</option>
-                    <option value="idoso">Idoso (aula de até 45 min)</option>
-                  </select>
-                </label>
-                <p class="aviso" id="aviso-duracao"></p>
-              </div>
-            </fieldset>
-
-            <fieldset class="passo" id="passo-2" disabled>
-              <legend><span class="passo__numero">2</span>Escolha o dia</legend>
-              <label class="campo" for="data">Data desejada<input id="data" type="date" required></label>
-            </fieldset>
-
-            <fieldset class="passo" id="passo-3" disabled>
-              <legend><span class="passo__numero">3</span>Escolha o horário</legend>
-              <div class="horarios" id="horarios" role="radiogroup" aria-label="Horários disponíveis">
-                <p class="aviso">Escolha a modalidade e o dia para ver os horários.</p>
-              </div>
-            </fieldset>
-
-            <fieldset class="passo" id="passo-4" disabled>
-              <legend><span class="passo__numero">4</span>Seus dados</legend>
-              <div class="passo__atalho"><button type="button" class="btn btn--ghost btn--pequeno" id="preencher-dados" hidden>Preencher com meus dados</button></div>
-              <label class="campo">Nome completo<input id="nome" autocomplete="name" required></label>
-              <div class="campos-2">
-                <label class="campo">Telefone<input id="telefone" type="tel" autocomplete="tel" required></label>
-                <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required></label>
-              </div>
-              <label class="campo">Informações adicionais (opcional)<textarea id="observacoes" rows="3"></textarea></label>
-              <p class="retorno" id="retorno" role="status"></p>
-              <button class="btn btn--grande btn--bloco" id="confirmar">Confirmar agendamento</button>
-            </fieldset>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao" id="duvidas">
-      <div class="container">
-        <div class="secao__cabeca secao__cabeca--centro" data-revelar>
-          <h2>Perguntas frequentes</h2>
-          <p class="secao__intro">Respostas rápidas para as dúvidas mais comuns.</p>
-        </div>
-        <div class="faq" id="lista-faq" data-revelar></div>
-      </div>
-    </section>
-
-    <section class="secao secao--grafite" id="contato">
-      <div class="container">
-        <div class="secao__cabeca" data-revelar>
-          <h2>Fale com a gente</h2>
-          <p class="secao__intro">Tire suas dúvidas ou venha conhecer a academia. Os dados abaixo são exemplos: troque em js/dados-site.js.</p>
-        </div>
-        <p class="contato__ajuda" id="ajuda-contato" hidden>Precisa de ajuda? Entre em contato com a gente pelo telefone ou pelo e-mail abaixo. Nossa equipe responde o mais rápido possível.</p>
-        <ul class="contato__lista" id="lista-contato"></ul>
+        <dl class="contato__lista" id="lista-contato"></dl>
       </div>
     </section>
   </main>
@@ -180,6 +116,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/modal.js"></script>
   <script src="js/confirmar.js"></script>
@@ -193,13 +130,11 @@
   <script src="js/splash.js"></script>
   <script src="js/planos.js"></script>
   <script src="js/modalidades.js"></script>
+  <script src="js/home/resumos.js"></script>
+  <script src="js/home/agora.js"></script>
   <script src="js/home/numeros.js"></script>
   <script src="js/home/depoimentos.js"></script>
-  <script src="js/planos-ativos.js"></script>
-  <script src="js/home/cartoes-planos.js"></script>
-  <script src="js/home/faq.js"></script>
   <script src="js/home/contato.js"></script>
-  <script src="js/agendamento.js"></script>
-  <script src="js/revelar.js"></script>
+  <script src="js/home/dados-estruturados.js"></script>
 </body>
 </html>

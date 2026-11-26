@@ -1,10 +1,11 @@
-/* Cartões de indicadores no topo das telas */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--esp-4); margin-bottom: var(--esp-6); }
-.card { padding: var(--esp-5); border: 1px solid var(--cor-borda); border-top: 3px solid var(--cor-vermelho); border-radius: var(--raio); background: var(--cor-cartao); }
-.card strong { display: block; font: 400 3.2rem/1 var(--fonte-titulo); letter-spacing: .02em; }
+/* Cartões de indicadores: número grande, legenda e detalhe opcional. A cor fica só no número. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--esp-4); margin-bottom: var(--esp-6); }
+.card { display: grid; align-content: start; gap: var(--esp-1); padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); }
+.card strong { font: 400 3rem/1 var(--fonte-titulo); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
 .card span { color: var(--cor-texto-suave); }
-.card--ok { border-top-color: var(--cor-ok); }
+.card small { color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
 .card--ok strong { color: var(--cor-ok); }
-.card--alerta { border-top-color: var(--cor-aviso); }
 .card--alerta strong { color: var(--cor-aviso); }
 .card--erro strong { color: var(--cor-erro); }
+/* Linha principal da tela Hoje: números maiores */
+.cards--destaque .card strong { font-size: 3.6rem; }

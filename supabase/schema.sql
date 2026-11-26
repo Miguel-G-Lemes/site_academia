@@ -1,5 +1,5 @@
 -- =====================================================================
--- Raiz Academia: banco completo (Supabase / Postgres)
+-- Academia Marte: banco completo (Supabase / Postgres)
 -- Pode ser executado várias vezes: não dá conflito se as tabelas,
 -- modalidades ou funções já existirem e não apaga dados já cadastrados.
 -- =====================================================================
@@ -240,8 +240,10 @@ begin
                else 60 end;
   if s.duration_min <> need then raise exception 'Duração incompatível com a faixa etária'; end if;
 
+  -- Só de hoje até 60 dias à frente (o site usa o mesmo limite)
   if extract(dow from p_date) <> s.weekday
-     or p_date < (now() at time zone 'America/Sao_Paulo')::date then
+     or p_date < (now() at time zone 'America/Sao_Paulo')::date
+     or p_date > (now() at time zone 'America/Sao_Paulo')::date + 60 then
     raise exception 'Data inválida';
   end if;
 
@@ -250,8 +252,20 @@ begin
     raise exception 'Data bloqueada';
   end if;
 
-  if length(trim(p_name)) < 3 or length(p_phone) < 8 or p_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
-    raise exception 'Confira nome, telefone e e-mail';
+  -- Tamanhos máximos no servidor (o maxlength do HTML pode ser burlado) e telefone com DDD
+  if length(trim(p_name)) not between 3 and 120 then raise exception 'Confira o nome'; end if;
+  if length(regexp_replace(p_phone, '\D', '', 'g')) not between 10 and 11 or length(p_phone) > 20 then
+    raise exception 'Confira o telefone: use o DDD e o número';
+  end if;
+  if length(p_email) > 160 or p_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Confira o e-mail'; end if;
+  if length(coalesce(p_notes, '')) > 500 then raise exception 'As observações passam de 500 caracteres'; end if;
+
+  -- No máximo 3 aulas experimentais futuras por e-mail ou telefone: impede lotar as turmas com reservas falsas
+  if (select count(*) from public.trial_bookings b
+      where (lower(b.email) = lower(trim(p_email))
+             or regexp_replace(b.phone, '\D', '', 'g') = regexp_replace(p_phone, '\D', '', 'g'))
+        and b.on_date >= (now() at time zone 'America/Sao_Paulo')::date and b.status <> 'cancelada') >= 3 then
+    raise exception 'Você já tem 3 aulas experimentais marcadas. Fale com a recepção para marcar outra.';
   end if;
 
   if (select count(*) from public.trial_bookings b
@@ -367,9 +381,9 @@ create trigger exigir_modalidade
 
 -- ---------------------------------------------------------------------
 -- 12. Assinatura de plano pelo site (pagamento SIMULADO no front-end)
--- Cria o aluno (ou reaproveita o do mesmo e-mail) e o plano ativo, que já aparecem no painel da equipe.
--- ATENÇÃO: enquanto o pagamento for simulado, qualquer pessoa consegue chamar esta função.
--- Antes de usar de verdade, troque por um fluxo com gateway de pagamento que confirme a cobrança no servidor.
+-- Cria o aluno (ou reaproveita o do mesmo e-mail) e o plano PENDENTE, que a equipe ativa no painel
+-- depois de confirmar o pagamento. Assim ninguém vira assinante só chamando esta função.
+-- Quando houver gateway real, a confirmação no servidor (webhook) é que passa o plano para 'ativo'.
 -- ---------------------------------------------------------------------
 create or replace function public.subscribe_plan(
   p_name text, p_email text, p_phone text, p_kind text, p_modalities text[]
@@ -396,8 +410,8 @@ begin
   fim := (inicio + case p_kind when 'anual' then interval '1 year' else interval '1 month' end)::date;
 
   select st.id into sid from public.students st where lower(st.email) = lower(trim(p_email));
-  if sid is not null and exists (select 1 from public.student_plans pl where pl.student_id = sid and pl.kind = p_kind and pl.status = 'ativo' and pl.end_date >= inicio) then
-    raise exception 'Você já possui este plano ativo';
+  if sid is not null and exists (select 1 from public.student_plans pl where pl.student_id = sid and pl.kind = p_kind and pl.status in ('ativo', 'pendente') and pl.end_date >= inicio) then
+    raise exception 'Você já possui este plano (ativo ou aguardando confirmação)';
   end if;
   if sid is null then
     insert into public.students (name, phone, email) values (trim(p_name), p_phone, trim(p_email))
@@ -405,7 +419,7 @@ begin
   end if;
 
   insert into public.student_plans (student_id, kind, modality_ids, start_date, end_date, status)
-  values (sid, p_kind, p_modalities, inicio, fim, 'ativo')
+  values (sid, p_kind, p_modalities, inicio, fim, 'pendente')
   returning student_plans.id into pid;
 
   -- Se a pessoa já tinha feito aula experimental com este e-mail, o funil passa a "plano contratado"
@@ -429,6 +443,7 @@ language sql stable security definer set search_path = '' as $$
     select 1 from public.student_plans p
     join public.students s on s.id = p.student_id
     where s.user_id = (select auth.uid())
+      and s.active
       and p.status = 'ativo'
       and p.end_date >= (now() at time zone 'America/Sao_Paulo')::date
   )
@@ -547,7 +562,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- 14. Exercícios só das modalidades do aluno, ficha própria e cancelamento do plano
+-- 14. Biblioteca inteira para o assinante, ficha própria e cancelamento do plano
 -- ---------------------------------------------------------------------
 create or replace function private.my_modalities() returns text[]
 language sql stable security definer set search_path = '' as $$
@@ -562,8 +577,7 @@ grant execute on function private.my_modalities() to authenticated;
 
 drop policy if exists subscribers_read on public.exercises;
 create policy subscribers_read on public.exercises for select to authenticated
-  using (active and (select private.is_subscriber())
-         and (modality_id is null or modality_id = any (private.my_modalities())));
+  using (active and (select private.is_subscriber()));   -- assinante vê a biblioteca inteira e filtra por modalidade na tela
 
 create table if not exists public.workout_sheets (
   id          uuid primary key default gen_random_uuid(),
@@ -600,7 +614,38 @@ create policy own_items on public.workout_items for all to authenticated
   with check (exists (select 1 from public.workout_sheets s where s.id = sheet_id and s.student_id = (select private.my_student_id())) and (select private.is_subscriber()));
 grant select, insert, update, delete on public.workout_sheets, public.workout_items to authenticated;
 
--- O aluno cancela o próprio plano ativo
+-- Avaliação da academia: uma por aluno (ele pode mudar depois). Nota de 0 a 5, de meia em meia.
+create table if not exists public.reviews (
+  id          uuid primary key default gen_random_uuid(),
+  student_id  uuid not null unique references public.students on delete cascade,
+  rating      numeric(2,1) not null check (rating between 0 and 5 and rating * 2 = trunc(rating * 2)),
+  comment     text check (length(comment) <= 1000),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+create or replace function private.carimbar_atualizacao() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+drop trigger if exists reviews_atualizacao on public.reviews;
+create trigger reviews_atualizacao before update on public.reviews
+  for each row execute function private.carimbar_atualizacao();
+
+alter table public.reviews enable row level security;
+drop policy if exists staff_all on public.reviews;
+drop policy if exists own_review on public.reviews;
+create policy staff_all on public.reviews for all to authenticated using ((select private.is_staff())) with check ((select private.is_staff()));
+create policy own_review on public.reviews for all to authenticated
+  using (student_id = (select private.my_student_id()) and (select private.is_subscriber()))
+  with check (student_id = (select private.my_student_id()) and (select private.is_subscriber()));
+revoke all on public.reviews from anon;
+grant select, insert, update on public.reviews to authenticated;
+
+-- O aluno cancela o próprio plano ativo e vai direto para os inativos (a equipe não cancela plano)
 create or replace function public.cancel_my_plan(p_plan uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 declare sid uuid;
@@ -609,8 +654,9 @@ begin
   if sid is null then raise exception 'Somente alunos podem cancelar o plano'; end if;
   update public.student_plans
      set status = 'cancelado', canceled_at = (now() at time zone 'America/Sao_Paulo')::date
-   where id = p_plan and student_id = sid and status = 'ativo';
+   where id = p_plan and student_id = sid and status in ('ativo', 'pendente');
   if not found then raise exception 'Plano não encontrado ou já cancelado'; end if;
+  update public.students set active = false where id = sid;
 end $$;
 revoke execute on function public.cancel_my_plan from public;
 grant  execute on function public.cancel_my_plan to authenticated;

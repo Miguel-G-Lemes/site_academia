@@ -3,7 +3,8 @@ const TELAS = {
   painel: renderPainel,
   experimentais: renderExperimentais,
   alunos: renderAlunos,
-  estatisticas: renderEstatisticas,
+  relatorios: renderRelatorios,
+  avaliacoes: renderAvaliacoes,
   exercicios: renderExercicios,
 };
 
@@ -13,6 +14,7 @@ let telaAtual = 'painel';
 
 function irPara(tela) {
   telaAtual = tela;
+  limparGraficosRelatorio();                     // gráficos da tela anterior não ficam vivos na memória
   document.querySelectorAll('[data-tela]').forEach((b) => b.classList.toggle('ativo', b.dataset.tela === tela));
   conteudo().innerHTML = 'Carregando...';
   TELAS[tela]().catch(mostrarErro);
@@ -31,7 +33,10 @@ function atualizarTelaAtual() {
 }
 
 // Reservas de aula experimental aparecem na hora, sem recarregar (Supabase Realtime)
+let tempoRealLigado = false;
 function iniciarTempoReal() {
+  if (tempoRealLigado) return;                   // um canal só, mesmo que entrar() rode duas vezes
+  tempoRealLigado = true;
   sb.channel('novas-reservas')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trial_bookings' }, (evento) => {
       aviso(`Nova aula experimental agendada: ${evento.new.name}`);
@@ -59,10 +64,18 @@ async function entrar(usuario) {
 iniciarRecuperacaoDeSenha('login');
 el('login').onsubmit = async (e) => {
   e.preventDefault();
+  const botao = el('login').querySelector('button:not([type=button])');
+  if (botao.disabled) return;                    // evita dois logins com clique duplo
   el('login-erro').textContent = '';
-  const { data, error } = await sb.auth.signInWithPassword({ email: el('email').value, password: el('senha').value });
-  if (error) return (el('login-erro').textContent = 'E-mail ou senha incorretos.');
-  entrar(data.user);
+  if (!sb) return (el('login-erro').textContent = 'Sem conexão com o servidor. Confira a internet e recarregue a página.');
+  botao.disabled = true;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email: el('email').value, password: el('senha').value });
+    if (error) return (el('login-erro').textContent = /fetch|network/i.test(error.message) ? 'Sem conexão com o servidor. Tente de novo.' : 'E-mail ou senha incorretos.');
+    await entrar(data.user);
+  } finally {
+    botao.disabled = false;
+  }
 };
 
 el('sair').onclick = async () => {
@@ -74,4 +87,4 @@ el('sair').onclick = async () => {
 el('data-hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
 document.querySelectorAll('[data-tela]').forEach((b) => { b.onclick = () => irPara(b.dataset.tela); });
-sb.auth.getSession().then(({ data }) => data.session && entrar(data.session.user));
+if (sb) sb.auth.getSession().then(({ data }) => data.session && entrar(data.session.user));

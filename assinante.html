@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Área do assinante | Academia Marte</title>
   <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +34,7 @@
         <a class="atalho" href="#timer">Timer</a>
         <a class="atalho" href="#exercicios">Exercícios</a>
         <a class="atalho" href="#ficha">Minha ficha</a>
+        <a class="atalho" href="#avaliacao">Avaliar</a>
       </nav>
 
       <section class="bloco" id="presenca">
@@ -122,8 +124,29 @@
         <p class="retorno" id="ficha-retorno" role="status"></p>
         <div id="ficha-itens"></div>
         <form class="ficha__adicionar" id="ficha-adicionar" hidden>
+          <label class="campo ficha__filtro">Modalidade<select id="ficha-filtro"></select></label>
           <label class="campo">Adicionar exercício<select id="ficha-exercicio"></select></label>
           <button class="btn">Adicionar</button>
+        </form>
+      </section>
+      <section class="bloco" id="avaliacao">
+        <h2>Avalie a Marte</h2>
+        <p class="bloco__intro">Dê uma nota de 0 a 5. Toque na metade esquerda da estrela para dar meia nota.</p>
+        <form class="avaliacao" id="avaliacao-form" novalidate>
+          <fieldset class="avaliacao__notas">
+            <legend class="sr-only">Sua nota, de 0 a 5 estrelas</legend>
+            <div class="estrelas" id="estrelas"></div>
+            <p class="avaliacao__placar" aria-hidden="true"><span id="avaliacao-valor">–</span><small>de 5</small></p>
+          </fieldset>
+          <div class="avaliacao__comentario" id="avaliacao-comentario" hidden>
+            <label class="avaliacao__pergunta" for="avaliacao-texto" id="avaliacao-pergunta"></label>
+            <textarea id="avaliacao-texto" rows="4" maxlength="1000"></textarea>
+            <div class="avaliacao__rodape">
+              <span class="avaliacao__contador" id="avaliacao-contador">0/1000</span>
+              <button class="btn" id="avaliacao-enviar">Enviar avaliação</button>
+            </div>
+          </div>
+          <p class="retorno" id="avaliacao-retorno" role="status"></p>
         </form>
       </section>
     </div>
@@ -134,10 +157,12 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/modal.js"></script>
   <script src="js/confirmar.js"></script>
   <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
   <script src="js/layout/icones.js"></script>
   <script src="js/layout/cabecalho.js"></script>
   <script src="js/layout/rodape.js"></script>
@@ -150,6 +175,7 @@
   <script src="js/assinante/timer.js"></script>
   <script src="js/assinante/exercicios.js"></script>
   <script src="js/assinante/ficha.js"></script>
+  <script src="js/assinante/avaliacao.js"></script>
   <script src="js/assinante.js"></script>
 </body>
 </html>

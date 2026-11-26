@@ -1,29 +1,33 @@
-/* Modalidades: grade 3x2 de cartões e janela de detalhe */
-.modalidades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-5); }
-.cartao-mod {
-  position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--cor-borda); border-radius: var(--raio);
-  background: var(--cor-cartao); transition: border-color var(--rapido), box-shadow var(--rapido);
+/* Modalidades: nomes grandes à esquerda, detalhe com foto à direita (no celular, o detalhe abre sob o nome) */
+.mods { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--esp-8); align-items: start; }
+.mods__lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--cor-borda); }
+.mods__item { border-bottom: 1px solid var(--cor-borda); }
+.mods__nome {
+  display: grid; gap: var(--esp-1); width: 100%; padding: var(--esp-4) 0; border: 0; background: none;
+  color: #85858d; font: inherit; text-align: left; cursor: pointer; transition: color var(--rapido);
 }
-.cartao-mod:hover, .cartao-mod:focus-within { border-color: rgba(255, 59, 68, .6); box-shadow: var(--brilho); }
-.cartao-mod .foto { aspect-ratio: 4 / 3; border-radius: 0; }
-.cartao-mod:hover .foto img { transform: scale(1.07); }
-.cartao-mod__corpo { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--esp-2); padding: var(--esp-5); }
-.cartao-mod h3 { font-size: var(--titulo-cartao); }
-.cartao-mod p { margin: 0 0 var(--esp-2); color: var(--cor-texto-suave); }
-.cartao-mod .selo { margin-top: auto; }
-/* O botão do título cobre o cartão inteiro: clicar em qualquer parte abre o detalhe */
-.cartao-mod__abrir { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-.cartao-mod__abrir::after { content: ''; position: absolute; inset: 0; }
-.cartao-mod__abrir:focus-visible { outline: none; }
-.cartao-mod:focus-within { outline: 3px solid var(--cor-vermelho-vivo); outline-offset: 3px; }
+.mods__titulo { font: 400 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--fonte-titulo); letter-spacing: .01em; transition: transform var(--rapido) var(--curva); }
+.mods__resumo { color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.mods__nome:hover, .mods__nome[aria-pressed=true] { color: var(--cor-texto); }
+.mods__nome[aria-pressed=true] .mods__titulo { color: var(--cor-vermelho-vivo); transform: translateX(6px); }
+.mods__nome:focus-visible { outline-offset: -3px; border-radius: var(--raio-pequeno); }
 
-.detalhe-mod { display: grid; grid-template-columns: 1fr 1fr; }
-.detalhe-mod .foto { min-height: 100%; border-radius: 0; }
-.detalhe-mod__texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-4); padding: var(--esp-7) var(--esp-6); }
-.detalhe-mod__texto h2 { margin: 0; font-size: 3rem; line-height: 1.05; }
-.detalhe-mod__texto p { margin: 0; }
-.detalhe-mod__texto ul { margin: 0; padding-left: var(--esp-5); color: var(--cor-texto-suave); }
-.detalhe-mod__texto li { margin-bottom: var(--esp-2); }
+.mods__palco { position: sticky; top: calc(var(--topo-ocupado) + var(--esp-6)); }
+.mod-detalhe .foto { aspect-ratio: 4 / 3; }
+.mod-detalhe__texto { display: grid; justify-items: start; gap: var(--esp-4); padding-top: var(--esp-5); }
+.mod-detalhe__texto p { max-width: 52ch; margin: 0; font-size: var(--texto-grande); }
+.mod-detalhe__texto ul { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; color: var(--cor-texto-suave); }
+.mod-detalhe__texto li { display: flex; gap: var(--esp-3); }
+.mod-detalhe__texto li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; color: var(--cor-vermelho-vivo); }
+.mods__palco .mod-detalhe:not([hidden]) { animation: mod-trocar .35s var(--curva); }
+@keyframes mod-trocar { from { opacity: .4; } }
 
-@media (max-width: 960px) { .modalidades { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .modalidades, .detalhe-mod { grid-template-columns: minmax(0, 1fr); } .detalhe-mod .foto { aspect-ratio: 16 / 9; min-height: 0; } }
+/* Desktop: só o palco mostra o detalhe */
+.mod-detalhe--celular { display: none; }
+
+@media (max-width: 860px) {
+  .mods { grid-template-columns: minmax(0, 1fr); }
+  .mods__palco { display: none; }
+  .mod-detalhe--celular:not([hidden]) { display: block; padding-bottom: var(--esp-5); }
+  .mod-detalhe--celular .foto { aspect-ratio: 16 / 9; }
+}

@@ -2,15 +2,21 @@
 const BUCKET_EXERCICIOS = 'exercicios';
 const exercicios = { lista: [], urls: {}, permitidas: [] };
 
-// Extrai o código de um link do YouTube (watch, youtu.be, embed ou shorts)
+// Extrai o código de um link do YouTube (watch, youtu.be, embed ou shorts).
+// Só aceita o domínio exato e códigos de 11 letras/números: o resultado vai direto para o HTML.
+const CODIGO_YOUTUBE = /^[\w-]{11}$/;
 function idYoutube(link) {
   try {
     const url = new URL(link, location.href);
-    if (url.hostname.includes('youtu.be')) return url.pathname.slice(1);
-    if (!url.hostname.includes('youtube.com')) return null;
-    if (url.pathname === '/watch') return url.searchParams.get('v');
-    const partes = url.pathname.match(/^\/(embed|shorts)\/([\w-]+)/);
-    return partes ? partes[2] : null;
+    const host = url.hostname.replace(/^(www\.|m\.)/, '');
+    let codigo = null;
+    if (host === 'youtu.be') codigo = url.pathname.slice(1);
+    else if (host === 'youtube.com' && url.pathname === '/watch') codigo = url.searchParams.get('v');
+    else if (host === 'youtube.com') {
+      const partes = url.pathname.match(/^\/(embed|shorts)\/([\w-]+)/);
+      codigo = partes ? partes[2] : null;
+    }
+    return codigo && CODIGO_YOUTUBE.test(codigo) ? codigo : null;
   } catch (erro) { return null; }
 }
 
@@ -64,7 +70,7 @@ function abrirExercicio(ex) {
 function desenharExercicios() {
   const modalidade = campo('ex-modalidade').value;
   const tipo = campo('ex-tipo').value;
-  const lista = exercicios.lista.filter((ex) => (!ex.modality_id || exercicios.permitidas.includes(ex.modality_id)) && (!modalidade || ex.modality_id === modalidade) && (!tipo || ex.kind === tipo));
+  const lista = exercicios.lista.filter((ex) => (!modalidade || ex.modality_id === modalidade) && (!tipo || ex.kind === tipo));
   campo('lista-exercicios').innerHTML = lista.length ? lista.map(cartaoExercicioHtml).join('') : vazioHtml('Nenhum exercício por aqui ainda. Volte em breve: a equipe está montando a biblioteca.');
 }
 
@@ -82,9 +88,18 @@ async function carregarExercicios() {
   desenharExercicios();
 }
 
+// Opções do filtro: todas as modalidades, com as do plano do aluno primeiro (também usado na ficha)
+function opcoesDeModalidade(minhas) {
+  const opcao = (id) => `<option value="${id}">${esc(MODALIDADES[id])}</option>`;
+  const outras = Object.keys(MODALIDADES).filter((id) => !minhas.includes(id));
+  return '<option value="">Todas as modalidades</option>'
+    + (minhas.length ? `<optgroup label="Do meu plano">${minhas.filter((id) => MODALIDADES[id]).map(opcao).join('')}</optgroup>` : '')
+    + (outras.length ? `<optgroup label="${minhas.length ? 'Outras' : 'Modalidades'}">${outras.map(opcao).join('')}</optgroup>` : '');
+}
+
 function iniciarExercicios(permitidas) {
   exercicios.permitidas = permitidas;
-  campo('ex-modalidade').innerHTML = '<option value="">Todas as minhas modalidades</option>' + permitidas.map((id) => `<option value="${id}">${MODALIDADES[id]}</option>`).join('');
+  campo('ex-modalidade').innerHTML = opcoesDeModalidade(permitidas);
   campo('ex-modalidade').addEventListener('change', desenharExercicios);
   campo('ex-tipo').addEventListener('change', desenharExercicios);
   campo('lista-exercicios').addEventListener('click', (e) => {

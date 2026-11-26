@@ -1,4 +1,7 @@
 /* Entrada do CSS do site público: cada seção tem o seu arquivo */
+@import url('tokens.css');
+@import url('componentes/botoes.css');
+@import url('componentes/modal.css');
 @import url('base.css');
 @import url('componentes/selos.css');
 @import url('componentes/foto.css');
@@ -7,11 +10,13 @@
 @import url('componentes/vazio.css');
 @import url('site/splash.css');
 @import url('site/cabecalho.css');
+@import url('site/tema.css');
 @import url('site/secoes.css');
 @import url('site/hero.css');
+@import url('site/resumos.css');
 @import url('site/modalidades.css');
 @import url('site/numeros.css');
-@import url('site/diferenciais.css');
+@import url('site/treinar.css');
 @import url('site/depoimentos.css');
 @import url('site/planos.css');
 @import url('site/experimental.css');
@@ -25,4 +30,5 @@
 @import url('site/timer.css');
 @import url('site/exercicios.css');
 @import url('site/ficha.css');
+@import url('site/avaliacao.css');
 @import url('site/assinatura.css');

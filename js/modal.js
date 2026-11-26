@@ -4,7 +4,7 @@ function abrirModal(conteudoHtml, { classe = '', rotulo = '', papel = 'dialog', 
   const focoAnterior = document.activeElement;
   const fundo = document.createElement('div');
   fundo.className = 'modal-fundo';
-  fundo.innerHTML = `<div class="modal ${classe}" role="${papel}" aria-modal="true" aria-label="${rotulo}">${conteudoHtml}</div>`;
+  fundo.innerHTML = `<div class="modal ${classe}" role="${papel}" aria-modal="true" aria-label="${esc(rotulo)}">${conteudoHtml}</div>`;
   const caixa = fundo.firstElementChild;
 
   function fechar(resultado) {

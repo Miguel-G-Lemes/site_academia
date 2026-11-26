@@ -1,21 +1,24 @@
-/* Aula experimental em passos, com foto grande ao lado */
-.experimental { display: grid; grid-template-columns: 5fr 7fr; gap: var(--esp-7); align-items: stretch; }
-.experimental__foto { min-height: 460px; box-shadow: var(--brilho); }
+/* Aula experimental: título à esquerda (fica parado ao rolar) e os quatro passos à direita */
+.experimental { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--esp-8); align-items: start; }
+.experimental .secao__cabeca { position: sticky; top: calc(var(--topo-ocupado) + var(--esp-6)); margin-bottom: 0; }
+/* Página própria da aula experimental: o título fica no topo da página, o formulário ocupa a largura toda (até 860px) */
+.experimental:not(:has(.secao__cabeca)) { grid-template-columns: minmax(0, 860px); }
 .passos { display: grid; gap: var(--esp-4); }
-.passo { min-width: 0; margin: 0; padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-cartao); transition: opacity var(--rapido), border-color var(--rapido); }
+.passo { min-width: 0; margin: 0; padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-fundo); transition: opacity var(--rapido), border-color var(--rapido); }
 .passo:disabled { opacity: .45; }
 .passo--ativo { border-color: rgba(255, 59, 68, .55); }
-.passo legend { float: left; display: flex; align-items: center; gap: var(--esp-3); width: 100%; margin-bottom: var(--esp-4); padding: 0; font: 400 1.7rem/1 var(--fonte-titulo); letter-spacing: .03em; }
-.passo__numero { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cor-vermelho); color: #fff; font: 600 .9rem var(--fonte-texto); }
+.passo legend { float: left; display: flex; align-items: center; gap: var(--esp-3); width: 100%; margin-bottom: var(--esp-4); padding: 0; font: 400 1.7rem/1 var(--fonte-titulo); letter-spacing: .02em; }
+.passo__numero { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cor-vermelho); color: #fff; font: 600 .875rem var(--fonte-texto); }
+.passo:disabled .passo__numero { background: var(--cor-cartao-alto); color: var(--cor-texto-suave); }
 .passo legend + * { clear: both; }
 .passo .campo:last-child { margin-bottom: 0; }
 .passo__atalho { margin-bottom: var(--esp-4); }
 .horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--esp-3); }
 .horarios .opcao__corpo { height: 100%; }
-.horarios strong { font-size: 1.2rem; }
-.experimental__enviar { margin-top: var(--esp-4); }
+.horarios strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 960px) {
-  .experimental { grid-template-columns: minmax(0, 1fr); }
-  .experimental__foto { min-height: 0; aspect-ratio: 16 / 9; }
+  .experimental { grid-template-columns: minmax(0, 1fr); gap: var(--esp-6); }
+  .experimental .secao__cabeca { position: static; }
 }
 @media (max-width: 640px) { .campos-2 { grid-template-columns: minmax(0, 1fr); } }
+.horarios > .aviso, .horarios > .retorno { grid-column: 1 / -1; }

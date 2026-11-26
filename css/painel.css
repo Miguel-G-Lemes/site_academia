@@ -1,4 +1,7 @@
 /* Entrada do CSS do painel da equipe: cada assunto tem o seu arquivo */
+@import url('tokens.css');
+@import url('componentes/botoes.css');
+@import url('componentes/modal.css');
 @import url('base.css');
 @import url('componentes/formularios.css');
 @import url('componentes/selos.css');
@@ -10,3 +13,8 @@
 @import url('painel/cartoes.css');
 @import url('painel/tabelas.css');
 @import url('painel/graficos.css');
+@import url('painel/relatorios.css');
+@import url('painel/relatorios-alunos.css');
+@import url('painel/alunos.css');
+@import url('painel/avaliacoes.css');
+@import url('painel/modalidades-ativas.css');

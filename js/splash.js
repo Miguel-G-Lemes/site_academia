@@ -12,10 +12,10 @@
 
   function fechar() {
     splash.classList.add('splash--saindo');
-    sessionStorage.setItem('splashVista', '1');
+    try { sessionStorage.setItem('splashVista', '1'); } catch (e) { /* navegação privada */ }
     setTimeout(() => splash.remove(), 600);
   }
 
   splash.addEventListener('click', fechar);
-  setTimeout(fechar, reduzirMovimento ? 500 : 2000);
+  setTimeout(fechar, reduzirMovimento ? 300 : 1100);
 })();

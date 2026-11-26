@@ -83,7 +83,7 @@ async function mostrarConta(user) {
       <h1>Olá, ${esc(nome.split(' ')[0])}</h1>
       <p>Sua conta foi criada com o e-mail <strong>${esc(user.email)}</strong>.</p>
       <p class="dica">Você ainda não tem matrícula. Quando virar aluno, seu plano, suas presenças e suas faltas aparecem aqui. Que tal começar com uma aula experimental?</p>
-      <a class="btn" href="index.html#agendar">Agendar aula experimental</a>
+      <a class="btn" href="aula-experimental.html">Agendar aula experimental</a>
     </div>
     <button class="btn btn--ghost" id="sair">Sair</button>`;
   ligarBotaoSair();

@@ -40,10 +40,11 @@
   <div class="app" id="app">
     <nav class="menu-lateral" aria-label="Painel">
       <a class="menu-lateral__marca" href="index.html" aria-label="Voltar à página inicial"><svg aria-hidden="true"><use href="#logo"/></svg>Academia Marte</a>
-      <button data-tela="painel"><svg aria-hidden="true"><use href="#i-dashboard"/></svg>Painel</button>
+      <button data-tela="painel"><svg aria-hidden="true"><use href="#i-dashboard"/></svg>Hoje</button>
       <button data-tela="experimentais"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Experimentais</button>
       <button data-tela="alunos"><svg aria-hidden="true"><use href="#i-users"/></svg>Alunos</button>
-      <button data-tela="estatisticas"><svg aria-hidden="true"><use href="#i-chart"/></svg>Estatísticas</button>
+      <button data-tela="relatorios"><svg aria-hidden="true"><use href="#i-chart"/></svg>Relatórios</button>
+      <button data-tela="avaliacoes"><svg aria-hidden="true"><use href="#i-estrela"/></svg>Avaliações</button>
       <button data-tela="exercicios"><svg aria-hidden="true"><use href="#i-video"/></svg>Exercícios</button>
       <button id="sair"><svg aria-hidden="true"><use href="#i-logout"/></svg>Sair</button>
     </nav>
@@ -62,16 +63,22 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="config.js"></script>
   <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/modal.js"></script>
   <script src="js/confirmar.js"></script>
   <script src="js/layout/icones.js"></script>
   <script src="js/admin/ui.js"></script>
+  <script src="js/admin/relatorios-calculo.js"></script>
+  <script src="js/admin/modalidades-ativas.js"></script>
   <script src="js/admin/dashboard.js"></script>
   <script src="js/admin/trials.js"></script>
+  <script src="js/admin/alunos-filtro.js"></script>
   <script src="js/admin/students.js"></script>
-  <script src="js/admin/graficos.js"></script>
-  <script src="js/admin/stats.js"></script>
+  <script src="js/admin/relatorios-alunos-calculo.js"></script>
+  <script src="js/admin/relatorios-alunos.js"></script>
+  <script src="js/admin/relatorios.js"></script>
+  <script src="js/admin/avaliacoes.js"></script>
   <script src="js/admin/exercicios.js"></script>
   <script src="js/recuperar-senha.js"></script>
   <script src="js/admin/app.js"></script>

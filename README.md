@@ -8,7 +8,7 @@ css/
   base.css              reset e tipografia (importa tokens, botões e modal)
   site.css              índice: importa um arquivo por seção do site público
   componentes/          botoes, modal, selos, foto, formularios, conta, voltar, vazio
-  site/                 splash, cabecalho, secoes, hero, modalidades, numeros, diferenciais,
+  site/                 splash, cabecalho, secoes, hero, modalidades, numeros, treinar,
                         depoimentos, planos, experimental, faq, contato, rodape, flutuantes,
                         interna (nos-conheca e 404), assinatura, assinante, tempo, timer, exercicios
   hover.css             texto vermelho ao passar o cursor (carregue por último)
@@ -20,11 +20,12 @@ js/
   modal.js  confirmar.js  utils.js  supabase-client.js
   layout.js + layout/   cabeçalho, rodapé, itens flutuantes e ícones (icones.js também serve ao painel)
   conta.js              cabeçalho conforme quem está logado
-  modalidades.js  agendamento.js  assinatura.js  aluno.js  splash.js  revelar.js
-  home/                 numeros, depoimentos, faq, contato, cartoes-planos
+  modalidades.js  agendamento.js  assinatura.js  aluno.js  splash.js
+  home/                 agora (aberta agora), numeros, depoimentos, faq, contato, cartoes-planos
   assinante.js + assinante/   área do assinante: acesso, presenca, tempo, timer, exercicios, ficha
   recuperar-senha.js  redefinir-senha.js  planos-ativos.js
-  admin/                painel da equipe (inclui exercicios.js)
+  admin/                painel da equipe: dashboard (tela Hoje), relatorios + relatorios-calculo, exercicios...
+testes/                 testes dos cálculos: node --test testes/relatorios.test.js
 supabase/  schema.sql  horarios_exemplo.sql  recuperar_acesso.sql
 assets/    logo.svg  astronauta.svg  hero.jpg  carafeliz.jpg  fotos das modalidades
 ```
@@ -42,7 +43,7 @@ assets/    logo.svg  astronauta.svg  hero.jpg  carafeliz.jpg  fotos das modalida
 ## Onde mudar o quê
 - Cores, fontes, espaçamentos e raios: `css/tokens.css`.
 - Cabeçalho fixo ou não: `--topo-posicao` em `css/tokens.css` (`sticky` ou `relative`).
-- Textos de exemplo (números, depoimentos, perguntas, contatos): `js/dados-site.js`.
+- Números, depoimentos, perguntas, contatos e horário de funcionamento: `js/dados-site.js`. Itens com `exemplo: true` não aparecem no site: apague o `exemplo: true` quando o dado for real.
 - Valores e benefícios dos planos: `js/planos.js`.
 
 ## Esqueci minha senha

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aula experimental grátis | Academia Marte</title>
+  <meta name="description" content="Agende uma aula experimental de musculação, aeróbico, natação, hidroginástica, pilates ou dança. Escolha o dia e o horário; a reserva é confirmada na hora.">
+  <link rel="canonical" href="aula-experimental.html">
+  <meta property="og:title" content="Aula experimental grátis | Academia Marte">
+  <meta property="og:description" content="Agende uma aula experimental de musculação, aeróbico, natação, hidroginástica, pilates ou dança. Escolha o dia e o horário; a reserva é confirmada na hora.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="aula">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <h1 id="titulo-pagina">Agende sua aula experimental</h1>
+        <p>Vale para as seis modalidades. Escolha a modalidade, o dia e o horário. A reserva é confirmada na hora.</p>
+      </div>
+    </section>
+
+    <section class="secao secao--grafite" id="agendar" aria-labelledby="titulo-pagina">
+      <div class="container experimental">
+        <form class="passos" id="formulario" novalidate>
+          <fieldset class="passo passo--ativo" id="passo-1">
+            <legend><span class="passo__numero">1</span>Modalidade</legend>
+            <div class="opcoes" id="modalidades-opcoes" role="radiogroup" aria-label="Modalidade"></div>
+            <div id="caixa-faixa" hidden>
+              <label class="campo" for="faixa">Idade de quem vai fazer a aula
+                <select id="faixa">
+                  <option value="adulto">Adulto (aula de 60 min)</option>
+                  <option value="crianca">Criança (aula de até 45 min)</option>
+                  <option value="idoso">Idoso (aula de até 45 min)</option>
+                </select>
+              </label>
+              <p class="aviso" id="aviso-duracao"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="passo" id="passo-2" disabled>
+            <legend><span class="passo__numero">2</span>Dia</legend>
+            <label class="campo" for="data">Data da aula<input id="data" type="date" required></label>
+          </fieldset>
+
+          <fieldset class="passo" id="passo-3" disabled>
+            <legend><span class="passo__numero">3</span>Horário</legend>
+            <div class="horarios" id="horarios" role="radiogroup" aria-label="Horários disponíveis">
+              <p class="aviso">Escolha a modalidade e o dia para ver os horários.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="passo" id="passo-4" disabled>
+            <legend><span class="passo__numero">4</span>Seus dados</legend>
+            <div class="passo__atalho"><button type="button" class="btn btn--ghost btn--pequeno" id="preencher-dados" hidden>Preencher com meus dados</button></div>
+            <label class="campo">Nome completo<input id="nome" autocomplete="name" required maxlength="120"></label>
+            <div class="campos-2">
+              <label class="campo">Telefone com DDD<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 91234-5678"></label>
+              <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required maxlength="160" spellcheck="false"></label>
+            </div>
+            <label class="campo">Algo que o professor deva saber? (opcional)<textarea id="observacoes" rows="3" maxlength="500"></textarea></label>
+            <p class="retorno" id="retorno" role="status"></p>
+            <button class="btn btn--grande btn--bloco" id="confirmar">Confirmar aula experimental</button>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="container">
+        <div class="secao__cabeca secao__cabeca--centro">
+          <h2 id="titulo-duvidas">Perguntas frequentes</h2>
+        </div>
+        <div class="faq" id="lista-faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/home/faq.js"></script>
+  <script src="js/agendamento.js"></script>
+</body>
+</html>

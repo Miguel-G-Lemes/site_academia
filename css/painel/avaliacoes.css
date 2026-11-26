@@ -1,0 +1,24 @@
+/* Avaliações dos assinantes: notas por estrela à esquerda e comentários à direita */
+.avaliacoes-grade { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--esp-6); align-items: start; }
+.avaliacoes-grade > .bloco { margin-top: 0; }
+@media (max-width: 1000px) { .avaliacoes-grade { grid-template-columns: minmax(0, 1fr); } }
+
+.barras--notas li { grid-template-columns: 6.5rem 1fr 2.5rem; }
+.barras__valor--ruim { background: var(--cor-vermelho-escuro); box-shadow: inset 0 0 0 1px var(--cor-vermelho-vivo); }
+
+.avaliacoes-grade .barra h3 { margin: 0; margin-right: auto; }
+.avaliacoes-lista { display: grid; gap: var(--esp-3); margin: var(--esp-4) 0 0; padding: 0; list-style: none; }
+.avaliacao-item { padding: var(--esp-4) var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao); }
+.avaliacao-item--ruim { box-shadow: inset 4px 0 0 var(--cor-vermelho-vivo); }
+.avaliacao-item__topo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-4); }
+.avaliacao-item__topo time { margin-left: auto; color: var(--cor-texto-suave); font-size: var(--texto-pequeno); }
+.avaliacao-item__nota { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.avaliacao-item__nota b { font: 400 1.4rem/1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.avaliacao-item p { margin: var(--esp-3) 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.avaliacao-item__sem { color: var(--cor-texto-suave); font-style: italic; }
+
+.nota-estrelas { display: inline-flex; gap: 2px; }
+.nota-estrela { position: relative; display: block; width: 16px; height: 16px; }
+.nota-estrela svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--cor-texto-suave); stroke-width: 1.5; stroke-linejoin: round; }
+.nota-estrela__cheia { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--preenche)) 0 0); }
+.nota-estrela__cheia svg { fill: var(--cor-vermelho-vivo); stroke: var(--cor-vermelho-vivo); }

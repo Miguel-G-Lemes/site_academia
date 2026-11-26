@@ -19,7 +19,7 @@
 .chamada h2 { max-width: 18ch; font-size: var(--titulo-secao); }
 
 .erro-404 { display: grid; justify-items: center; gap: var(--esp-5); padding: var(--esp-8) 0 var(--esp-9); text-align: center; }
-.erro-404 img { width: min(300px, 70vw); height: auto; }
+.erro-404 img, .erro-404 .astronauta { width: min(300px, 70vw); height: auto; }
 .erro-404 h1 { font-size: var(--titulo-pagina); }
 .erro-404 p { max-width: 44ch; margin: 0; color: var(--cor-texto-suave); font-size: var(--texto-grande); }
 .erro-404__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3); }

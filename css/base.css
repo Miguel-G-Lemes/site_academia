@@ -1,7 +1,6 @@
-/* Base compartilhada por todas as páginas: tokens, componentes essenciais, reset e tipografia */
-@import url('tokens.css');
-@import url('componentes/botoes.css');
-@import url('componentes/modal.css');
+/* Base compartilhada por todas as páginas: reset e tipografia.
+   Sem @import aqui: cada entrada (site.css, painel.css, aluno.css ou o <head> da home) carrega
+   tokens.css, botoes.css e modal.css lado a lado, e o navegador baixa tudo em paralelo. */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -32,3 +31,15 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Partes do navegador no tom da marca: seleção de texto, cursor de digitação e barra de rolagem */
+::selection { background: var(--cor-vermelho); color: #fff; }
+input, textarea { caret-color: var(--cor-vermelho-vivo); }
+html { scrollbar-color: #3a3a40 var(--cor-fundo); }
+
+/* Link "Pular para o conteúdo": aparece só ao navegar pelo teclado */
+.pular { position: fixed; top: var(--esp-3); left: var(--esp-3); z-index: 400; padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-pequeno); background: var(--cor-vermelho); color: #fff; font-weight: 600; transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+/* Aviso quando a biblioteca do Supabase não carrega (sem internet ou bloqueada) */
+.sem-conexao { position: sticky; top: 0; z-index: 350; margin: 0; padding: var(--esp-3) var(--esp-5); background: var(--cor-aviso); color: #000; font-weight: 600; text-align: center; }

@@ -103,14 +103,14 @@ function montarAluno(acoes, user, nomeCompleto, assinante) {
 function montarEquipe(acoes) {
   acoes.innerHTML = `
     <a class="btn btn--aluno" href="admin.html">${iconeSvg('i-dashboard')}<span>Painel da equipe</span></a>
-    <a class="btn" href="${home}#agendar">Aula experimental</a>`;
+    <a class="btn" href="aula-experimental.html">Aula experimental</a>`;
 }
 
 (async function iniciarConta() {
   if (new URLSearchParams(location.search).has('ajuda')) mostrarAjuda();
 
   const acoes = document.querySelector('#topo .topo__acoes');
-  if (!acoes || typeof sb === 'undefined') return;
+  if (!acoes || !sb) return;
 
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return;                                    // visitante: mantém o botão de login

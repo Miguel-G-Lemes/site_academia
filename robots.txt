@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /assinante.html
+Disallow: /aluno.html
+Disallow: /redefinir-senha.html
+
+# Troque pelo domínio real quando o site for publicado
+Sitemap: https://SEU-DOMINIO/sitemap.xml

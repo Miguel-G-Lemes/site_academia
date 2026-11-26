@@ -33,6 +33,7 @@ async function iniciarAssinante() {
   iniciarTimer();
   await Promise.all([atualizarVisitas(), iniciarExercicios(acesso.modalidades)]);
   await iniciarFicha();
+  iniciarAvaliacao();
   setInterval(desenharPresencaETempo, 30000);       // mantém o tempo "até agora" em dia sem recarregar
 }
 

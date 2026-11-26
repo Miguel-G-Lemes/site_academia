@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Planos e valores | Academia Marte</title>
+  <meta name="description" content="Plano mensal ou anual com as modalidades que você escolher. Compare os valores e assine pelo site.">
+  <link rel="canonical" href="planos.html">
+  <meta property="og:title" content="Planos e valores | Academia Marte">
+  <meta property="og:description" content="Plano mensal ou anual com as modalidades que você escolher. Compare os valores e assine pelo site.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="planos">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <h1 id="titulo-pagina">Planos</h1>
+        <p>Os dois dão acesso às modalidades que você marcar na assinatura. O anual sai mais barato por mês.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="planos" aria-labelledby="titulo-pagina">
+      <div class="container">
+        <div class="planos" id="lista-planos"></div>
+        <p class="planos__rodape">Ainda em dúvida? <a href="aula-experimental.html">Faça uma aula experimental antes de assinar.</a></p>
+      </div>
+    </section>
+
+    <section class="secao" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="container">
+        <div class="secao__cabeca secao__cabeca--centro">
+          <h2 id="titulo-duvidas">Perguntas frequentes</h2>
+        </div>
+        <div class="faq" id="lista-faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/planos.js"></script>
+  <script src="js/planos-ativos.js"></script>
+  <script src="js/home/cartoes-planos.js"></script>
+  <script src="js/home/faq.js"></script>
+</body>
+</html>

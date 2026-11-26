@@ -20,8 +20,23 @@ async function contar(consulta) {
   return count ?? 0;
 }
 
-const cartao = (valor, titulo, tom = '') =>
-  `<div class="card ${tom ? `card--${tom}` : ''}"><strong>${valor}</strong><span>${titulo}</span></div>`;
+/* Busca todas as linhas de uma consulta, página por página (o Supabase devolve no máximo 1000 por vez,
+   ou menos se o servidor estiver configurado assim). Avança pelo que veio e para na primeira página vazia.
+   montarConsulta: função que devolve a consulta nova, já ordenada, a cada página. */
+async function buscarTodos(montarConsulta, tamanho = 1000) {
+  let todos = [];
+  for (;;) {
+    const de = todos.length;
+    const { data, error } = await montarConsulta().range(de, de + tamanho - 1);
+    if (error) throw error;
+    if (!data || !data.length) return todos;
+    todos = todos.concat(data);
+  }
+}
+
+// Indicador: número grande e legenda. "detalhe" é uma linha curta abaixo (opcional).
+const cartao = (valor, titulo, tom = '', detalhe = '') =>
+  `<div class="card ${tom ? `card--${tom}` : ''}"><strong>${valor}</strong><span>${titulo}</span>${detalhe ? `<small>${detalhe}</small>` : ''}</div>`;
 
 function opcoes(lista, selecionado) {
   return lista.map((v) => `<option value="${v}" ${v === selecionado ? 'selected' : ''}>${rotulo(v)}</option>`).join('');
