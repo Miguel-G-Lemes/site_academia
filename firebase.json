@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "serve.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "docs/**",
+      "supabase/**",
+      "testes/**",
+      "**/*.sql",
+      "**/*.md",
+      "**/*.test.js"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(css|js|svg|jpg|jpeg|png|webp|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      }
+    ]
+  }
+}

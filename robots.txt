@@ -5,4 +5,4 @@ Disallow: /aluno.html
 Disallow: /redefinir-senha.html
 
 # Troque pelo domínio real quando o site for publicado
-Sitemap: https://miguel-g-lemes.github.io/site_academia/sitemap.xml
+Sitemap: https://academia-marte-site-projeto.web.app/sitemap.xml
