@@ -5,7 +5,8 @@
 .experimental:not(:has(.secao__cabeca)) { grid-template-columns: minmax(0, 860px); }
 .passos { display: grid; gap: var(--esp-4); }
 .passo { min-width: 0; margin: 0; padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-fundo); transition: opacity var(--rapido), border-color var(--rapido); }
-.passo:disabled { opacity: .45; }
+/* Passo desativado fica apagado, menos a mensagem de retorno (a confirmação aparece com o passo já desativado) */
+.passo:disabled > :not(.retorno) { opacity: .45; }
 .passo--ativo { border-color: rgba(255, 59, 68, .55); }
 .passo legend { float: left; display: flex; align-items: center; gap: var(--esp-3); width: 100%; margin-bottom: var(--esp-4); padding: 0; font: 400 1.7rem/1 var(--fonte-titulo); letter-spacing: .02em; }
 .passo__numero { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cor-vermelho); color: #fff; font: 600 .875rem var(--fonte-texto); }
@@ -22,3 +23,21 @@
 }
 @media (max-width: 640px) { .campos-2 { grid-template-columns: minmax(0, 1fr); } }
 .horarios > .aviso, .horarios > .retorno { grid-column: 1 / -1; }
+
+/* Bilhete da aula confirmada (janela que abre ao reservar): faixa vermelha com o título e os dados em mono */
+.modal--bilhete { width: min(460px, 100%); padding: 0; overflow: hidden; border-radius: var(--raio-fino); }
+.bilhete__topo { padding: var(--esp-5) var(--esp-5) var(--esp-4); background: var(--cor-vermelho); color: #fff; }
+.bilhete__rotulo { font: 400 .75rem/1.3 var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
+.modal .bilhete__titulo { margin: var(--esp-2) 0 0; font-size: clamp(3rem, 13vw, 4.4rem); line-height: .9; }
+.bilhete__dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 2px dashed var(--cor-borda); }
+.bilhete__item { padding: var(--esp-4) var(--esp-5); border-bottom: 1px solid var(--cor-borda); }
+.bilhete__item + .bilhete__item:not(.bilhete__item--largo) { border-left: 1px solid var(--cor-borda); }
+.bilhete__item:nth-child(2) { border-left: 0 !important; }
+.bilhete__item--largo { grid-column: 1 / -1; }
+.bilhete__item dt { color: var(--cor-texto-suave); font: 400 .72rem/1.3 var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; }
+.bilhete__item dd { display: grid; margin: var(--esp-1) 0 0; font: 500 1.35rem/1.2 var(--fonte-mono); font-variant-numeric: tabular-nums; }
+.bilhete__item--largo dd { font: 400 2.4rem/1 var(--fonte-titulo); }
+.bilhete__item small { color: var(--cor-texto-suave); font: 400 .78rem/1.4 var(--fonte-texto); }
+.modal .bilhete__aviso { margin: 0; padding: var(--esp-4) var(--esp-5); color: var(--cor-texto); font-size: 1.15rem; font-weight: 600; }
+.bilhete__acoes { padding: 0 var(--esp-5) var(--esp-5); }
+@media (max-width: 400px) { .bilhete__dados { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .bilhete__item:nth-child(4) { grid-column: 1 / -1; border-left: 0 !important; } }

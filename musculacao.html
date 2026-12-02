@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Musculação em {bairro} — Academia Marte</title>
+  <meta name="description" content="Musculação em {bairro} com ficha montada pelo instrutor e acompanhamento no salão. Faça uma aula experimental na Academia Marte e conheça o salão.">
+  <link rel="canonical" href="https://academia-marte-site-projeto.web.app/musculacao.html">
+  <meta property="og:title" content="Musculação em {bairro} — Academia Marte">
+  <meta property="og:description" content="Salão com máquinas e pesos livres, ficha montada pelo instrutor. Agende sua aula experimental.">
+  <meta property="og:image" content="https://academia-marte-site-projeto.web.app/assets/musculacao.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="musculacao" data-modalidade="musculacao">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo" class="mod" style="--luz: var(--luz-musculacao)">
+    <section class="mod-abertura mod-abertura--esquerda" aria-labelledby="nome-modalidade">
+      <figure class="mod-abertura__foto">
+        <img src="assets/musculacao.png" style="object-position: 50% 30%" alt="Aluna fazendo agachamento na sala de musculação" fetchpriority="high">
+        <figcaption class="mod-abertura__legenda">Fig. 01 — Agachamento no salão</figcaption>
+      </figure>
+      <span class="mod-cantos" aria-hidden="true"></span>
+      <div class="mod-abertura__texto">
+        <p class="mod-abertura__manchete">O salão é seu. A ficha é do instrutor.</p>
+        <p class="mod-abertura__intro">Máquinas e pesos livres. O instrutor monta a sua ficha e acompanha a execução. <span data-capacidade></span></p>
+        <a class="btn" href="aula-experimental.html?modalidade=musculacao">Agendar aula de musculação</a>
+      </div>
+      <h1 class="mod-abertura__nome" id="nome-modalidade" style="--letras: 10">Musculação</h1>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-aula">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">01 / 04</span>
+          <h2 id="titulo-aula">Uma hora de treino</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <ol class="mod-aula mod-aula--blocos" aria-label="Treino de 60 minutos">
+            <li style="--min: 10"><span class="mod-aula__tempo">00–10</span><span class="mod-aula__fase">Mobilidade</span></li>
+            <li style="--min: 40" class="mod-aula__principal"><span class="mod-aula__tempo">10–50</span><span class="mod-aula__fase">A ficha do dia</span></li>
+            <li style="--min: 10"><span class="mod-aula__tempo">50–60</span><span class="mod-aula__fase">Alongamento</span></li>
+          </ol>
+          <p class="mod-nota">Modelo de treino, a confirmar com a academia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--aberto" aria-labelledby="titulo-ficha">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">02 / 04</span>
+          <h2 id="titulo-ficha">A ficha fica no seu celular</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <p class="mod-texto">Para quem entra pela primeira vez e para quem já sabe o que quer. Depois de assinar, a ficha e os exercícios ficam na Área do assinante, e você mesmo ajusta a sua ficha.</p>
+          <ol class="mod-app">
+            <li>A ficha de treino, montada e editada por você.</li>
+            <li>Os exercícios da musculação, para consultar no salão.</li>
+            <li>Registro de chegada e saída, com o tempo que você passou na academia.</li>
+            <li>Um timer na mesma tela.</li>
+          </ol>
+          <p><a class="btn btn--ghost btn--pequeno" href="aluno.html">Ver a Área do aluno</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-horarios">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">03 / 04</span>
+          <h2 id="titulo-horarios">Horários da aula experimental</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <div id="grade" aria-live="polite">
+            <noscript><p class="mod-grade__aviso">Ative o JavaScript para ver a grade de horários.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-professor" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">04 / 04</span>
+          <h2 id="titulo-professor">Quem acompanha o treino</h2>
+        </div>
+        <div class="mod-bloco__corpo mod-professor">
+          <div class="mod-professor__foto" aria-hidden="true"></div>
+          <p><span class="mod-preencher">nome dos instrutores do salão, formação (CREF) e turnos em que cada um está</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-final" aria-labelledby="titulo-final">
+      <div class="container mod-final__conteudo">
+        <div>
+          <h2 id="titulo-final">Conheça o salão numa aula experimental</h2>
+          <p>Escolha o dia e o horário. A musculação já vem marcada no formulário.</p>
+        </div>
+        <a class="btn btn--grande" href="aula-experimental.html?modalidade=musculacao">Agendar aula de musculação</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/modalidade-grade-calculo.js"></script>
+  <script src="js/modalidade.js"></script>
+</body>
+</html>

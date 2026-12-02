@@ -6,7 +6,7 @@ function cabecalhoHtml(home, naHome) {
       <a class="marca" href="${naHome ? '#' : 'index.html'}">${icone('logo')}Academia Marte</a>
       <div class="topo__acoes">
         <a class="btn btn--ghost btn--aluno" href="aluno.html" aria-label="Login do aluno">${icone('i-user')}<span>Login do aluno</span></a>
-        <a class="btn" href="${PAGINAS.aula}">Aula experimental</a>
+        <a class="btn duplica-barra" href="${PAGINAS.aula}">Aula experimental</a>
       </div>
       <button class="tema-botao" type="button" id="tema-botao" aria-pressed="false" aria-label="Usar tema claro" title="Usar tema claro">${icone('i-lua')}${icone('i-sol')}</button>
       <button class="topo__menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">${icone('i-menu')}</button>

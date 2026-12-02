@@ -29,6 +29,8 @@ function atualizarResumo() {
 const apenasDigitos = (texto) => texto.replace(/\D/g, '');
 
 function mascarar() {
+  // Telefone: máscara (11) 91234-5678 e no máximo 11 dígitos (js/telefone.js)
+  campo('telefone').addEventListener('input', (e) => { e.target.value = formatarTelefone(e.target.value); });
   campo('cartao-numero').addEventListener('input', (e) => {
     e.target.value = apenasDigitos(e.target.value).slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
   });
@@ -44,7 +46,7 @@ function validar() {
   if (!modalidadesEscolhidas().length) return 'Escolha ao menos uma modalidade.';
   if (campo('nome').value.trim().length < 3) return 'Informe seu nome completo.';
   if (!campo('email').validity.valid || !campo('email').value) return 'Informe um e-mail válido.';
-  if (apenasDigitos(campo('telefone').value).length < 8) return 'Informe um telefone válido.';
+  if (!telefoneValido(campo('telefone').value)) return 'Escreva o telefone com DDD, por exemplo (11) 91234-5678.';
   if (campo('cartao-nome').value.trim().length < 3) return 'Informe o nome impresso no cartão.';
   if (apenasDigitos(campo('cartao-numero').value).length < 13) return 'Confira o número do cartão.';
   const validade = campo('cartao-validade').value.match(/^(\d{2})\/(\d{2})$/);

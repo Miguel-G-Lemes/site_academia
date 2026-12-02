@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hidroginástica em {bairro} — Academia Marte</title>
+  <meta name="description" content="Hidroginástica em {bairro}: aulas na piscina, 45 min para criança e idoso e 60 min para adulto. Agende a aula experimental na Academia Marte.">
+  <link rel="canonical" href="https://academia-marte-site-projeto.web.app/hidroginastica.html">
+  <meta property="og:title" content="Hidroginástica em {bairro} — Academia Marte">
+  <meta property="og:description" content="Exercício na piscina, com 45 min para criança e idoso e 60 min para adulto. Agende sua aula experimental.">
+  <meta property="og:image" content="https://academia-marte-site-projeto.web.app/assets/hidro.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="hidro" data-modalidade="hidro" data-faixa-etaria>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo" class="mod" style="--luz: var(--luz-hidro)">
+    <section class="mod-abertura mod-abertura--baixo mod-abertura--texto-direita" aria-labelledby="nome-modalidade">
+      <figure class="mod-abertura__foto">
+        <img src="assets/hidro.png" style="object-position: 50% 55%" alt="Alunos em aula de hidroginástica" fetchpriority="high">
+        <figcaption class="mod-abertura__legenda">Fig. 01 — Aula de hidroginástica</figcaption>
+      </figure>
+      <span class="mod-cantos" aria-hidden="true"></span>
+      <div class="mod-abertura__texto">
+        <p class="mod-abertura__manchete">Na água, o impacto fica na borda.</p>
+        <p class="mod-abertura__intro">Exercícios na piscina para treinar sem sobrecarregar as articulações. <span data-capacidade></span></p>
+        <a class="btn" href="aula-experimental.html?modalidade=hidro">Agendar aula de hidroginástica</a>
+      </div>
+      <h1 class="mod-abertura__nome" id="nome-modalidade" style="--letras: 14">Hidroginástica</h1>
+    </section>
+
+    <section class="mod-bloco mod-bloco--aberto" aria-labelledby="titulo-quem">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">01 / 05</span>
+          <h2 id="titulo-quem">Para quem é</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <p class="mod-texto">Exercícios na piscina, pensados para quem quer treinar sem sobrecarregar as articulações. Criança e idoso: 45 minutos. Adulto: 60.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-horarios">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">02 / 05</span>
+          <h2 id="titulo-horarios">Horários das turmas</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <div data-faixas></div>
+          <div id="grade" aria-live="polite">
+            <noscript><p class="mod-grade__aviso">Ative o JavaScript para ver a grade de horários.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-aula">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">03 / 05</span>
+          <h2 id="titulo-aula">Como é uma aula</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <ol class="mod-aula mod-aula--raia" data-aula-duracao="60" aria-label="Aula de adulto, 60 minutos">
+            <li style="--min: 10"><span class="mod-aula__tempo">00–10</span><span class="mod-aula__fase">Aquecimento</span></li>
+            <li style="--min: 40" class="mod-aula__principal"><span class="mod-aula__tempo">10–50</span><span class="mod-aula__fase">Circuito na água</span></li>
+            <li style="--min: 10"><span class="mod-aula__tempo">50–60</span><span class="mod-aula__fase">Alongamento</span></li>
+          </ol>
+          <ol class="mod-aula mod-aula--raia" data-aula-duracao="45" aria-label="Aula de criança e idoso, 45 minutos" hidden>
+            <li style="--min: 8"><span class="mod-aula__tempo">00–08</span><span class="mod-aula__fase">Aquecimento</span></li>
+            <li style="--min: 30" class="mod-aula__principal"><span class="mod-aula__tempo">08–38</span><span class="mod-aula__fase">Circuito na água</span></li>
+            <li style="--min: 7"><span class="mod-aula__tempo">38–45</span><span class="mod-aula__fase">Alongamento</span></li>
+          </ol>
+          <p class="mod-nota">Modelo de aula, a confirmar com a academia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-piscina" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">04 / 05</span>
+          <h2 id="titulo-piscina">A piscina</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <dl class="mod-fatos">
+            <div><dt>Temperatura da água</dt><dd><span class="mod-preencher">em graus, medida pela academia</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-professor" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">05 / 05</span>
+          <h2 id="titulo-professor">Quem dá a aula</h2>
+        </div>
+        <div class="mod-bloco__corpo mod-professor">
+          <div class="mod-professor__foto" aria-hidden="true"></div>
+          <p><span class="mod-preencher">nome do professor, formação (CREF) e há quanto tempo dá aula de hidroginástica na Marte</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-final mod-final--vermelho" aria-labelledby="titulo-final">
+      <div class="container mod-final__conteudo">
+        <div>
+          <h2 id="titulo-final">Faça uma aula na piscina antes de decidir</h2>
+          <p>Escolha o dia e a faixa etária. A hidroginástica já vem marcada no formulário.</p>
+        </div>
+        <a class="btn btn--grande" href="aula-experimental.html?modalidade=hidro">Agendar aula de hidroginástica</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/modalidade-grade-calculo.js"></script>
+  <script src="js/modalidade.js"></script>
+</body>
+</html>

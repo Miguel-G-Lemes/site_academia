@@ -13,7 +13,7 @@
     aplicarTema(temaAtual());
   } else document.getElementById('tema-botao').remove();
   document.getElementById('rodape').innerHTML = rodapeHtml(home);
-  document.body.insertAdjacentHTML('beforeend', flutuantesHtml(home, comBarra));
+  document.body.insertAdjacentHTML('beforeend', flutuantesHtml(home, comBarra, document.body.dataset.modalidade));
   if (comBarra) document.body.classList.add('com-barra-mobile');
 
   // Menu em telas menores: abre e fecha pelo botão e fecha ao escolher um link

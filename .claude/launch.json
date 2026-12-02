@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "site",
-      "runtimeExecutable": "npx",
+      "runtimeExecutable": "C:/Program Files/nodejs/npx.cmd",
       "runtimeArgs": ["-y", "serve", "-l", "5173", "."],
       "port": 5173
     }

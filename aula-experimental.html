@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/hover.css">
 </head>
@@ -65,7 +65,7 @@
             <div class="passo__atalho"><button type="button" class="btn btn--ghost btn--pequeno" id="preencher-dados" hidden>Preencher com meus dados</button></div>
             <label class="campo">Nome completo<input id="nome" autocomplete="name" required maxlength="120"></label>
             <div class="campos-2">
-              <label class="campo">Telefone com DDD<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 91234-5678"></label>
+              <label class="campo">Telefone com DDD<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" minlength="14" placeholder="(11) 91234-5678"></label>
               <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required maxlength="160" spellcheck="false"></label>
             </div>
             <label class="campo">Algo que o professor deva saber? (opcional)<textarea id="observacoes" rows="3" maxlength="500"></textarea></label>
@@ -104,6 +104,7 @@
   <script src="js/layout.js"></script>
   <script src="js/conta.js"></script>
   <script src="js/home/faq.js"></script>
+  <script src="js/telefone.js"></script>
   <script src="js/agendamento.js"></script>
 </body>
 </html>

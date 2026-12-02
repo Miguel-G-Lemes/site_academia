@@ -8,8 +8,18 @@ const PAGINAS = {
   sobre: 'nos-conheca.html',
 };
 
+// Página própria de cada modalidade: id do banco (o mesmo de ?modalidade=) → arquivo
+const PAGINAS_MODALIDADE = {
+  musculacao: 'musculacao.html',
+  aerobico: 'aerobico.html',
+  natacao: 'natacao.html',
+  danca: 'danca.html',
+  pilates: 'pilates.html',
+  hidro: 'hidroginastica.html',
+};
+
 // Páginas que usam o layout público mas não são a home (os links das seções precisam do endereço completo)
-const PAGINAS_INTERNAS = /(nos-conheca|assinar|assinante|404|modalidades|planos|aula-experimental)(\.html)?$/;
+const PAGINAS_INTERNAS = /(nos-conheca|assinar|assinante|404|modalidades|planos|aula-experimental|musculacao|aerobico|natacao|danca|pilates|hidroginastica)(\.html)?$/;
 const ehHome = (caminho) => !PAGINAS_INTERNAS.test(caminho);
 
 // Links antigos da home (ex.: index.html#agendar em mensagens já enviadas) e para onde vão agora
@@ -37,5 +47,5 @@ function menorValorMensal(planos) {
 const perguntasDaPagina = (perguntas, pagina) => perguntas.filter((p) => (p.paginas || []).includes(pagina));
 
 if (typeof module !== 'undefined') {
-  module.exports = { PAGINAS, ehHome, destinoDoHashAntigo, modalidadeDaUrl, menorValorMensal, perguntasDaPagina };
+  module.exports = { PAGINAS, PAGINAS_MODALIDADE, ehHome, destinoDoHashAntigo, modalidadeDaUrl, menorValorMensal, perguntasDaPagina };
 }

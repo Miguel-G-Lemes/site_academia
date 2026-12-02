@@ -6,8 +6,7 @@ const POUCAS_VAGAS = 2;                        // a partir daqui aparece o selo 
 const DIAS_PARA_AGENDAR = 60;                  // até quantos dias à frente dá para marcar (igual ao book_trial)
 let pedidoHorarios = 0;                        // descarta respostas antigas quando a pessoa troca de opção rápido
 
-// Telefone brasileiro com DDD: 10 ou 11 dígitos
-const telefoneValido = (texto) => /^d{10,11}$/.test(String(texto).replace(/D/g, ''));
+// Telefone: máscara e validação em js/telefone.js (formatarTelefone, telefoneValido)
 
 // Mensagem do banco em português; falha de rede vira texto claro
 function mensagemDeErro(error) {
@@ -155,11 +154,34 @@ async function confirmarAgendamento(evento) {
     `Aula confirmada: ${data.modality}, ${formatarData(data.date)} às ${data.time.slice(0, 5)} (${data.duration} min). Chegue 10 minutos antes.`,
     'ok'
   );
+  mostrarBilhete(data);
   campo('formulario').reset();
   campo('horarios').innerHTML = '<p class="aviso">Escolha a modalidade e o dia para ver os horários.</p>';
   campo('caixa-faixa').hidden = true;
   estado.horario = null;
   atualizarPassos();
+}
+
+// Bilhete da aula confirmada: janela em destaque com modalidade, dia, hora e duração
+function mostrarBilhete(reserva) {
+  const hora = reserva.time.slice(0, 5);
+  const diaDaSemana = new Date(`${reserva.date}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
+  const { caixa, fechar } = abrirModal(`
+    <div class="bilhete">
+      <div class="bilhete__topo">
+        <span class="bilhete__rotulo">Aula experimental · reserva feita</span>
+        <h2 class="bilhete__titulo">Aula confirmada</h2>
+      </div>
+      <dl class="bilhete__dados">
+        <div class="bilhete__item bilhete__item--largo"><dt>Modalidade</dt><dd>${esc(reserva.modality)}</dd></div>
+        <div class="bilhete__item"><dt>Dia</dt><dd>${formatarData(reserva.date)}<small>${esc(diaDaSemana)}</small></dd></div>
+        <div class="bilhete__item"><dt>Hora</dt><dd>${hora}</dd></div>
+        <div class="bilhete__item"><dt>Duração</dt><dd>${reserva.duration} min</dd></div>
+      </dl>
+      <p class="bilhete__aviso">Chegue 10 minutos antes.</p>
+      <div class="bilhete__acoes"><button class="btn btn--bloco" type="button" data-fechar autofocus>Entendi</button></div>
+    </div>`, { classe: 'modal--bilhete', rotulo: `Aula confirmada: ${reserva.modality}, ${formatarData(reserva.date)} às ${hora}` });
+  caixa.querySelector('[data-fechar]').addEventListener('click', () => fechar());
 }
 
 // ---------- Preenchimento automático (quem já está logado) ----------
@@ -185,7 +207,7 @@ function preencherComDadosDaConta() {
   if (!dados) return;
   campo('nome').value = dados.nome;
   campo('email').value = dados.email;
-  if (dados.telefone) campo('telefone').value = dados.telefone;
+  if (dados.telefone) campo('telefone').value = formatarTelefone(dados.telefone);
   (dados.telefone ? campo('observacoes') : campo('telefone')).focus();
 }
 
@@ -201,6 +223,8 @@ function iniciarAgendamento() {
   });
   campo('formulario').addEventListener('submit', confirmarAgendamento);
   campo('preencher-dados').addEventListener('click', preencherComDadosDaConta);
+  // Telefone: só números, com a máscara (11) 91234-5678 e no máximo 11 dígitos
+  campo('telefone').addEventListener('input', (e) => { e.target.value = formatarTelefone(e.target.value); });
   prepararPreenchimento();
   atualizarPassos();
   carregarModalidades();

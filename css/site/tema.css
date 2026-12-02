@@ -38,7 +38,7 @@
   color-scheme: light;
 }
 /* Ilhas escuras: voltam às cores do tema escuro */
-:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape, #splash, .modal) {
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape, #splash, .modal, .mod-abertura, .mod-escuro) {
   --cor-fundo: #000000;
   --cor-cartao: #141416;
   --cor-cartao-alto: #1d1d21;
@@ -56,9 +56,8 @@
 }
 :root[data-tema="claro"] .btn--ghost { border-color: rgba(22, 22, 26, .35); color: var(--cor-texto); }
 :root[data-tema="claro"] .btn--ghost:hover { border-color: var(--cor-texto); background: rgba(22, 22, 26, .06); }
-:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape) .btn--ghost { border-color: rgba(255, 255, 255, .55); color: #fff; }
-:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape) .btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape, .mod-abertura, .mod-escuro) .btn--ghost { border-color: rgba(255, 255, 255, .55); color: #fff; }
+:root[data-tema="claro"] :is(.topo, .hero, .faixa-diferenciais, .rodape, .mod-abertura, .mod-escuro) .btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
 :root[data-tema="claro"] :is(.campo input, .campo select, .campo textarea, .agenda-rapida select) { background: #fff; color-scheme: light; }
 :root[data-tema="claro"] :is(.cartao-mod, .agenda-rapida, .plano, .passo, .faq__item) { box-shadow: var(--sombra); }
 :root[data-tema="claro"] :is(.secao--grafite, .chamada-planos) { background: #fff; }
-:root[data-tema="claro"] .pagina-topo { background: radial-gradient(700px 360px at 85% 0, rgba(229, 32, 43, .12), transparent 70%), var(--cor-fundo); }

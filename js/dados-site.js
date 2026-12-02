@@ -39,6 +39,9 @@ const DEPOIMENTOS = [
   { nome: 'Juliana M.', foto: '', modalidade: 'Pilates', frase: 'O pilates mudou minha postura e meu humor. Ambiente limpo, climatizado e professores atentos.', exemplo: true },
 ];
 
+// Páginas de modalidade: true mostra os espaços "A PREENCHER" (professor, água, aparelhos...). Troque para false ao publicar.
+const PREENCHER_VISIVEL = true;
+
 const PERGUNTAS = [
   { pergunta: 'Preciso ser aluno para fazer a aula experimental?', resposta: 'Não. Escolha a modalidade, o dia e o horário e preencha seus dados. Todas as seis modalidades têm aula experimental.', paginas: ['aula'] },
   { pergunta: 'Quanto tempo duram as aulas de natação e hidroginástica?', resposta: 'Adultos têm aula de 60 minutos. Crianças e idosos têm aulas de até 45 minutos. O site mostra só os horários da faixa etária escolhida.', paginas: ['aula'] },

@@ -52,6 +52,16 @@
   --brilho: 0 24px 48px -24px rgba(229, 32, 43, .45);   /* sombra avermelhada com deslocamento (não é halo) */
   --filtro-foto: saturate(.92) contrast(1.04) brightness(.9);   /* mesmo tratamento em todas as fotos: cor natural, um pouco mais escura */
 
+  /* Páginas de modalidade: luz chapada aplicada sobre a foto da abertura (só sobre foto, nunca em texto) */
+  --luz-musculacao: #e5202b;          /* o vermelho da marca: luz de ambiente da sala */
+  --luz-aerobico: #9fd13a;
+  --luz-natacao: #1f8fc4;
+  --luz-danca: #c2287a;
+  --luz-pilates: #d9b27c;
+  --luz-hidro: #1fa69a;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;   /* horários, números e legendas */
+  --raio-fino: 2px;                   /* blocos estruturais (DESIGN.md: 0 a 4px) */
+
   /* Movimento */
   --rapido: .2s;
   --suave: .6s;
