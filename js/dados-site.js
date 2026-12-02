@@ -8,6 +8,7 @@ const CONTATO = {
   whatsapp: '5500000000000',                       // só números, com código do país
   mensagemWhatsapp: 'Olá! Gostaria de saber mais sobre a Academia Marte.',
   endereco: 'Rua Exemplo, 123, Bairro, Cidade/UF',
+  referencia: 'Em frente à praça (exemplo, trocar pelo ponto de referência real)',
   horarios: ['Segunda a sexta, das 6h às 22h', 'Sábado, das 8h às 14h'],
   redes: { instagram: 'https://www.instagram.com/', facebook: 'https://www.facebook.com/' },
 };
@@ -51,4 +52,17 @@ const PERGUNTAS = [
   { pergunta: 'Minha dúvida não está aqui. E agora?', resposta: 'Chame a gente no WhatsApp ou ligue. Os contatos estão no fim da página.', paginas: ['aula', 'planos'] },
 ];
 
+// O que levar na aula experimental, por modalidade (id do banco). SUGESTÃO provisória: a academia confirma.
+// Nunca escrever como exigência. A página mostra a etiqueta PROVISÓRIO enquanto isto não for confirmado.
+const OQUE_LEVAR = {
+  musculacao: { levar: ['Toalha pequena', 'Garrafa de água', 'Tênis fechado'] },
+  aerobico: { levar: ['Garrafa de água', 'Tênis com amortecimento', 'Toalha pequena'] },
+  natacao: { levar: ['Touca', 'Óculos de natação', 'Roupa de banho', 'Toalha', 'Chinelo para o vestiário'] },
+  hidro: { levar: ['Roupa de banho', 'Toalha', 'Chinelo para o vestiário', 'Touca, se tiver'] },
+  danca: { levar: ['Roupa que deixe você se mexer', 'Garrafa de água', 'Tênis ou meia, conforme o estilo'] },
+  pilates: { levar: ['Roupa confortável', 'Meia, se tiver', 'Garrafa de água'] },
+};
+
 const reais = (lista) => lista.filter((item) => !item.exemplo);
+
+if (typeof module !== 'undefined') module.exports = { CONTATO, OQUE_LEVAR };

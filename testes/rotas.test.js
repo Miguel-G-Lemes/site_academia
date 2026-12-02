@@ -8,6 +8,12 @@ test('PAGINAS aponta para os arquivos das páginas', () => {
   assert.equal(PAGINAS.modalidades, 'modalidades.html');
 });
 
+test('página da reserva confirmada', () => {
+  assert.equal(PAGINAS.reserva, 'reserva-confirmada.html');
+  assert.equal(ehHome('/reserva-confirmada.html'), false);
+  assert.equal(ehHome('/reserva-confirmada'), false);
+});
+
 test('ehHome reconhece a home e as páginas internas', () => {
   assert.equal(ehHome('/'), true);
   assert.equal(ehHome('/projeto_academia/'), true);
