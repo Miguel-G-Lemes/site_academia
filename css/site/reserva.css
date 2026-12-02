@@ -1,0 +1,81 @@
+/* Página da reserva confirmada: o bilhete da primeira missão (DESIGN.md: linhas finas, mono, um só momento vermelho). */
+.reserva { padding: var(--esp-6) 0 var(--esp-8); }
+.reserva__grade { display: grid; gap: var(--esp-6); }
+.reserva__principal, .reserva__lado { min-width: 0; }
+
+/* Bilhete */
+.bilhete { display: grid; border-radius: var(--raio-fino); overflow: hidden; }
+.bilhete__corpo {
+  position: relative; padding: var(--esp-6) var(--esp-5) var(--esp-5);
+  border-bottom: 2px dashed var(--cor-texto-suave);
+  --marca: var(--cor-texto-suave);
+  background:
+    linear-gradient(var(--marca), var(--marca)) 8px 8px / 14px 1px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) 8px 8px / 1px 14px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) calc(100% - 8px) 8px / 14px 1px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) calc(100% - 8px) 8px / 1px 14px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) 8px calc(100% - 8px) / 14px 1px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) 8px calc(100% - 8px) / 1px 14px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) calc(100% - 8px) calc(100% - 8px) / 14px 1px no-repeat,
+    linear-gradient(var(--marca), var(--marca)) calc(100% - 8px) calc(100% - 8px) / 1px 14px no-repeat,
+    var(--cor-cartao);
+}
+.bilhete__astro { position: absolute; top: var(--esp-4); right: var(--esp-4); width: 88px; height: 88px; }
+.bilhete__rotulo { margin: 0; color: var(--cor-texto-suave); font: 400 .75rem/1.3 var(--fonte-mono); letter-spacing: .12em; text-transform: uppercase; }
+.bilhete__modalidade {
+  margin: var(--esp-2) 0 0; max-width: calc(100% - 96px);
+  font: 400 clamp(3.2rem, 15vw, 5.5rem)/.9 var(--fonte-titulo); overflow-wrap: anywhere;
+}
+.bilhete__modalidade:focus { outline: none; }
+.bilhete__passageiro { margin: var(--esp-3) 0 0; font: 500 .8rem/1.3 var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere; }
+.bilhete__dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--esp-5) 0 0; border-top: 1px solid var(--cor-borda); }
+.bilhete__dados > div { padding: var(--esp-3) var(--esp-3) 0 0; }
+.bilhete__dados > div + div { padding-left: var(--esp-3); border-left: 1px solid var(--cor-borda); }
+.bilhete__dados dt { color: var(--cor-texto-suave); font: 400 .72rem/1.3 var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; }
+.bilhete__dados dd { display: grid; margin: var(--esp-1) 0 0; font: 500 1.3rem/1.2 var(--fonte-mono); font-variant-numeric: tabular-nums; }
+.bilhete__dados small { color: var(--cor-texto-suave); font: 400 .78rem/1.4 var(--fonte-texto); text-transform: capitalize; }
+.bilhete__frase { margin: var(--esp-5) 0 0; font-weight: 600; }
+
+/* Canhoto: o momento vermelho da página */
+.bilhete__canhoto { display: grid; gap: var(--esp-2); align-content: center; padding: var(--esp-5); background: var(--cor-vermelho); color: var(--white); }
+.bilhete__canhoto .bilhete__rotulo { color: var(--white); opacity: .9; }
+.bilhete__codigo { font: 500 clamp(1.8rem, 9vw, 2.6rem)/1 var(--fonte-mono); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+
+.reserva__aviso { margin: var(--esp-4) 0 0; color: var(--cor-texto-suave); }
+.reserva__aviso strong { color: var(--cor-texto); }
+.reserva__acoes { display: grid; gap: var(--esp-3); margin-top: var(--esp-5); }
+
+/* O que levar e Como chegar: linhas finas, sem caixas */
+.levar, .chegar { padding-top: var(--esp-5); border-top: 1px solid var(--cor-borda); }
+.levar + .chegar { margin-top: var(--esp-6); }
+.levar h2, .chegar h2 { margin: var(--esp-3) 0 0; font-size: 2.2rem; }
+.selo-provisorio { display: inline-block; margin: 0; padding: .2rem .5rem; border: 1px dashed var(--cor-texto-suave); color: var(--cor-texto-suave); font: 400 .7rem/1.3 var(--fonte-mono); letter-spacing: .1em; }
+.levar__nota { margin: var(--esp-2) 0 0; color: var(--cor-texto-suave); }
+.levar__lista { display: grid; gap: 0; margin: var(--esp-3) 0 0; padding: 0; list-style: none; }
+.levar__lista li { padding: var(--esp-2) 0; border-bottom: 1px solid var(--cor-borda); }
+.chegar__mapa { display: block; width: 100%; height: auto; margin-top: var(--esp-4); border: 1px solid var(--cor-borda); color: var(--cor-texto); }
+.chegar__endereco { margin: var(--esp-3) 0 0; font: 500 .9rem/1.4 var(--fonte-mono); letter-spacing: .04em; }
+.chegar__referencia { margin: var(--esp-1) 0 0; color: var(--cor-texto-suave); }
+.chegar__link { display: inline-block; margin-top: var(--esp-3); color: var(--cor-texto); font-weight: 600; text-underline-offset: .25em; }
+
+/* Sem reserva neste aparelho */
+.vazio-reserva { max-width: 36rem; padding: var(--esp-7) 0; }
+.vazio-reserva h1 { margin: var(--esp-3) 0 var(--esp-3); font-size: var(--titulo-pagina); }
+.vazio-reserva h1:focus { outline: none; }
+
+@media (min-width: 600px) {
+  .reserva__acoes { grid-template-columns: repeat(2, max-content); }
+}
+
+@media (min-width: 900px) {
+  .reserva { padding-top: var(--esp-7); }
+  .reserva__grade { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--esp-7); align-items: start; }
+  .vazio-reserva { grid-column: 1 / -1; }
+  .bilhete { grid-template-columns: minmax(0, 1fr) 210px; }
+  .bilhete__corpo { padding: var(--esp-7) var(--esp-6) var(--esp-6); border-bottom: 0; border-right: 2px dashed var(--cor-texto-suave); }
+  .bilhete__astro { top: var(--esp-5); right: var(--esp-5); width: 104px; height: 104px; }
+  .bilhete__modalidade { max-width: calc(100% - 112px); font-size: clamp(4.5rem, 7vw, 6.5rem); }
+  .bilhete__canhoto { justify-items: start; padding: var(--esp-6) var(--esp-5); }
+  .bilhete__codigo { font-size: 1.9rem; writing-mode: horizontal-tb; }
+  .reserva__lado { margin-top: var(--esp-6); }
+}
