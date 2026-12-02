@@ -24,6 +24,7 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 | `aula-experimental.html`, `modalidades.html`, `planos.html` | público | `js/agendamento.js` (aceita `?modalidade=`), `js/modalidades.js` (âncora `#id` abre a modalidade), cartões de planos; perguntas por página (`paginas` em `PERGUNTAS`) |
 | `nos-conheca.html` (com "Como é treinar" em `#estrutura`), `404.html` | público | layout comum |
 | `musculacao.html`, `aerobico.html`, `natacao.html`, `danca.html`, `pilates.html`, `hidroginastica.html` | público | uma página por modalidade (SEO local); texto e ordem dos blocos no HTML; `js/modalidade.js` lê a grade de `class_slots` e monta faixa etária (natação e hidro), limite da turma, JSON-LD e esconde os blocos `data-preencher`; regras puras em `js/modalidade-grade-calculo.js`; CSS em `css/site/modalidade.css`; arquivos em `PAGINAS_MODALIDADE` (`rotas.js`) |
+| `reserva-confirmada.html` | quem acabou de reservar a aula experimental | `js/reserva.js` monta o bilhete (código, astronauta `embarque`, o que levar, como chegar, .ics, WhatsApp) com o que `js/agendamento.js` guarda no `sessionStorage`; regras em `js/reserva-calculo.js`; `noindex`, fora do sitemap; `OQUE_LEVAR` e `CONTATO.referencia` em `dados-site.js` são provisórios |
 | `assinar.html` | público | `js/assinatura.js` — **pagamento SIMULADO**, cria o aluno e o plano |
 | `aluno.html` | qualquer pessoa com conta | `js/aluno.js` — cria conta, vê o próprio plano |
 | `assinante.html` | aluno com plano ativo | `js/assinante/*`: acesso, presença (check-in/out), tempo, timer, exercícios, ficha de treino, avaliação |
@@ -58,7 +59,7 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 - Home redesenhada (nov/2026): faixa "aberta agora", modalidades em lista com foto, "Como é treinar na Marte", depoimentos e números só aparecem quando reais.
 - Home vitrine (nov/2026): agenda rápida sob o hero, modalidades em cartões (foto + "Ver detalhes" e "Agendar aula"), faixa de diferenciais, área do aluno e chamada de planos (~5.300 px no celular, era 10.134); aula experimental, modalidades e planos em páginas próprias; sitemap.xml e robots.txt.
 - Tela Alunos do painel: filtro por várias modalidades: mostra só quem faz todas as marcadas ao mesmo tempo, regras em `js/admin/alunos-filtro.js`; considera todos os planos em vigor do aluno.
-- Testes: `node --test testes/*.test.js` (relatórios, rotas, filtro de alunos, grade e HTML das páginas de modalidade). Node instalado em `C:/Program Files/nodejs`.
+- Testes: `node --test testes/*.test.js` (relatórios, rotas, filtro de alunos, grade e HTML das páginas de modalidade, reserva e .ics, pose do astronauta). Node instalado em `C:/Program Files/nodejs`.
 
 ## Pendências (situação em nov/2026, ao migrar de conta)
 - **Testar o banco de verdade**: o último erro de SQL foi corrigido, mas o `schema.sql` ainda precisa ser rodado de novo no Supabase e o fluxo todo testado.
