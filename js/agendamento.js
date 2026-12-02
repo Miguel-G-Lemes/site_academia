@@ -150,38 +150,26 @@ async function confirmarAgendamento(evento) {
     return;
   }
 
+  // Guarda a reserva e abre a página do bilhete (nada pessoal vai na URL). Sem sessionStorage, mantém a mensagem na tela.
+  const reserva = {
+    id: data.id, modality: data.modality, modalityId: modalidade.id, date: data.date,
+    time: data.time, duration: data.duration, nome: campo('nome').value.trim(),
+  };
+  let guardou = false;
+  try { guardou = guardarReserva(sessionStorage, reserva); } catch (e) { /* acessar o sessionStorage pode falhar no modo privado */ }
+  if (guardou) {
+    location.href = PAGINAS.reserva;
+    return;
+  }
   mostrarRetorno(
     `Aula confirmada: ${data.modality}, ${formatarData(data.date)} às ${data.time.slice(0, 5)} (${data.duration} min). Chegue 10 minutos antes.`,
     'ok'
   );
-  mostrarBilhete(data);
   campo('formulario').reset();
   campo('horarios').innerHTML = '<p class="aviso">Escolha a modalidade e o dia para ver os horários.</p>';
   campo('caixa-faixa').hidden = true;
   estado.horario = null;
   atualizarPassos();
-}
-
-// Bilhete da aula confirmada: janela em destaque com modalidade, dia, hora e duração
-function mostrarBilhete(reserva) {
-  const hora = reserva.time.slice(0, 5);
-  const diaDaSemana = new Date(`${reserva.date}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
-  const { caixa, fechar } = abrirModal(`
-    <div class="bilhete">
-      <div class="bilhete__topo">
-        <span class="bilhete__rotulo">Aula experimental · reserva feita</span>
-        <h2 class="bilhete__titulo">Aula confirmada</h2>
-      </div>
-      <dl class="bilhete__dados">
-        <div class="bilhete__item bilhete__item--largo"><dt>Modalidade</dt><dd>${esc(reserva.modality)}</dd></div>
-        <div class="bilhete__item"><dt>Dia</dt><dd>${formatarData(reserva.date)}<small>${esc(diaDaSemana)}</small></dd></div>
-        <div class="bilhete__item"><dt>Hora</dt><dd>${hora}</dd></div>
-        <div class="bilhete__item"><dt>Duração</dt><dd>${reserva.duration} min</dd></div>
-      </dl>
-      <p class="bilhete__aviso">Chegue 10 minutos antes.</p>
-      <div class="bilhete__acoes"><button class="btn btn--bloco" type="button" data-fechar autofocus>Entendi</button></div>
-    </div>`, { classe: 'modal--bilhete', rotulo: `Aula confirmada: ${reserva.modality}, ${formatarData(reserva.date)} às ${hora}` });
-  caixa.querySelector('[data-fechar]').addEventListener('click', () => fechar());
 }
 
 // ---------- Preenchimento automático (quem já está logado) ----------
