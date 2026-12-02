@@ -3,7 +3,8 @@
    Cada lugar do site tem uma pose própria, para o mascote não se repetir:
    - acenando: rodapé            - celular: área do aluno na home
    - flutuando: página 404       - cadeado: área do assinante bloqueada
-   - espiando: listas vazias (atrás de Marte) */
+   - espiando: listas vazias (atrás de Marte)
+   - embarque: página de reserva confirmada (só ali): mão levantada e bilhete na outra */
 let astronautaContador = 0;
 
 function astronautaHtml(pose = 'acenando', { classe = '', largura = 140, rotulo = '' } = {}) {
@@ -53,6 +54,10 @@ function astronautaHtml(pose = 'acenando', { classe = '', largura = 140, rotulo 
       <path d="M104 186v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#141416" stroke-width="7"/>
       <rect x="94" y="184" width="52" height="42" rx="8" fill="#e5202b" stroke="#141416" stroke-width="3"/>
       <circle cx="120" cy="201" r="5" fill="#fff"/><rect x="117.5" y="203" width="5" height="11" rx="2" fill="#fff"/>`,
+    embarque: `${estrelas}${marte(190, 52, 30)}${tronco}${braco('M196 214C214 190 222 160 216 128')}${luva(216, 120)}
+      ${braco('M52 222C42 206 44 192 54 182')}${capacete(120, 98)}
+      <g transform="rotate(-10 55 152)"><rect x="22" y="130" width="66" height="42" fill="var(--astro-roupa)" stroke="var(--astro-contorno)" stroke-width="2"/><rect x="67" y="130" width="21" height="42" fill="#e5202b"/><path d="M62 130v42" stroke="var(--astro-detalhe)" stroke-width="2" stroke-dasharray="4 3"/><path d="M28 144h28M28 154h20" stroke="var(--astro-detalhe)" stroke-width="3" stroke-linecap="round"/></g>
+      ${luva(56, 178)}`,
     espiando: `${estrelas}
       <g transform="translate(0 28)">${capacete(120, 96)}</g>
       ${marte(120, 262, 112)}
