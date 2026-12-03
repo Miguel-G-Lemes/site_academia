@@ -1,4 +1,4 @@
-/* Faixa no fim do topo da página: aberta ou fechada agora, endereço com rota e WhatsApp.
+/* Painel de status no começo do topo da página: aberta ou fechada agora, endereço curto com rota e WhatsApp.
    Depende de dados-site.js (CONTATO e FUNCIONAMENTO). */
 const NOMES_DOS_DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -27,20 +27,24 @@ function situacaoDoFuncionamento(agora = new Date()) {
   const { dia, minutos } = relogioDaAcademia(agora);
   const hojeAbre = FUNCIONAMENTO[dia];
   if (hojeAbre && minutos >= minutosDoDia(hojeAbre[0]) && minutos < minutosDoDia(hojeAbre[1])) {
-    return { aberta: true, texto: `Aberta agora, até as ${horaCurta(hojeAbre[1])}` };
+    return { aberta: true, texto: `Aberta agora, até as ${horaCurta(hojeAbre[1])}`, curto: `ABERTA · FECHA ÀS ${horaCurta(hojeAbre[1]).toUpperCase()}` };
   }
   if (hojeAbre && minutos < minutosDoDia(hojeAbre[0])) {
-    return { aberta: false, texto: `Fechada agora. Abre hoje às ${horaCurta(hojeAbre[0])}` };
+    return { aberta: false, texto: `Fechada agora. Abre hoje às ${horaCurta(hojeAbre[0])}`, curto: `FECHADA · ABRE HOJE ÀS ${horaCurta(hojeAbre[0]).toUpperCase()}` };
   }
   for (let i = 1; i <= 7; i++) {
     const proximo = (dia + i) % 7;
     if (FUNCIONAMENTO[proximo]) {
       const quando = i === 1 ? 'amanhã' : NOMES_DOS_DIAS[proximo];
-      return { aberta: false, texto: `Fechada agora. Abre ${quando} às ${horaCurta(FUNCIONAMENTO[proximo][0])}` };
+      const abre = horaCurta(FUNCIONAMENTO[proximo][0]);
+      return { aberta: false, texto: `Fechada agora. Abre ${quando} às ${abre}`, curto: `FECHADA · ABRE ${quando.toUpperCase()} ÀS ${abre.toUpperCase()}` };
     }
   }
-  return { aberta: false, texto: 'Fechada agora' };
+  return { aberta: false, texto: 'Fechada agora', curto: 'FECHADA' };
 }
+
+// 'Rua X, 123, Bairro, Cidade/UF' vira 'Rua X, 123, Bairro'
+const enderecoCurto = (endereco) => endereco.split(',').slice(0, 3).join(',').trim();
 
 const linkComoChegar = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTATO.endereco)}`;
 const linkWhatsapp = () => `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(CONTATO.mensagemWhatsapp)}`;
@@ -51,14 +55,16 @@ const linkWhatsapp = () => `https://wa.me/${CONTATO.whatsapp}?text=${encodeURICo
   if (!faixa) return;
   function atualizar() {
     const situacao = situacaoDoFuncionamento();
-    faixa.querySelector('[data-status]').textContent = situacao.texto;
+    const status = faixa.querySelector('[data-status]');
+    status.textContent = situacao.curto;
+    status.title = situacao.texto;
     faixa.classList.toggle('agora--aberta', situacao.aberta);
   }
-  faixa.querySelector('[data-endereco]').textContent = CONTATO.endereco;
+  faixa.querySelector('[data-endereco]').textContent = enderecoCurto(CONTATO.endereco);
   faixa.querySelector('[data-como-chegar]').href = linkComoChegar();
   faixa.querySelector('[data-whatsapp]').href = linkWhatsapp();
   atualizar();
   setInterval(atualizar, 60000);
 })();
 
-if (typeof module !== 'undefined') module.exports = { situacaoDoFuncionamento, horaCurta };
+if (typeof module !== 'undefined') module.exports = { situacaoDoFuncionamento, horaCurta, enderecoCurto };

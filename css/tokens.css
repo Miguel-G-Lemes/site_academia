@@ -23,6 +23,7 @@
 
   /* Tipografia */
   --fonte-titulo: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;   /* horários, endereço, legendas: caixa alta com espaço largo */
   --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --texto-pequeno: .875rem;
   --texto-base: 1rem;

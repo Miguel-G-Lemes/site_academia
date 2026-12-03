@@ -72,6 +72,6 @@
   .chamada-planos__acoes, .chamada-planos__acoes .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .cartao-mod__foto img { transition: none; } }
-/* A faixa "aberta agora" do hero ganha espaço embaixo para o painel subir sem cobrir o texto dela */
-.hero:has(+ #resumos) .agora { padding-bottom: var(--esp-6); }
-@media (max-width: 760px) { .hero:has(+ #resumos) .agora { padding-bottom: var(--esp-4); } }
+/* O hero ganha espaço embaixo para o painel de agendamento subir sem cobrir os botões */
+.hero:has(+ #resumos) .hero__texto { padding-bottom: var(--esp-8); }
+@media (max-width: 760px) { .hero:has(+ #resumos) .hero__texto { padding-bottom: var(--esp-6); } }
