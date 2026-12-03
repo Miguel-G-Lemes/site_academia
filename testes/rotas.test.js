@@ -78,3 +78,9 @@ test('ehHome trata as páginas de modalidade como internas', () => {
   assert.equal(ehHome('/musculacao'), false);
   assert.equal(ehHome('/'), true);
 });
+
+test('página do quiz de modalidade', () => {
+  assert.equal(PAGINAS.quiz, 'quiz.html');
+  assert.equal(ehHome('/quiz.html'), false);
+  assert.equal(ehHome('/projeto_academia/quiz'), false);
+});

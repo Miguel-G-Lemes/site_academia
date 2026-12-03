@@ -69,6 +69,7 @@ Proibido é o cartão genérico de "ícone + título + duas linhas", repetido em
 **Visual**
 - Gradiente roxo e azul, ou qualquer gradiente "aurora" ao fundo.
 - Brilho ou halo colorido atrás de elementos; glassmorphism; desfoque decorativo.
+  - **Exceção aprovada:** o painel da sugestão do quiz (`css/site/quiz.css`, `.quiz-painel__corpo`) usa vidro (desfoque sobre a foto da modalidade, vermelho translúcido). Não vale para mais nenhum lugar sem nova aprovação.
 - O mesmo raio grande (12 a 18px) em tudo; sombras difusas em tudo.
 - Ícones genéricos de biblioteca em todo título; emojis como ícone.
 - Texto em gradiente.

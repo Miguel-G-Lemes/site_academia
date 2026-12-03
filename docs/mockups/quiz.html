@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mockup — Quiz de modalidade (uma página) | Academia Marte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/site/quiz.css">
+  <style>
+    /* Mockup estático: usa o mesmo CSS da página real (css/site/quiz.css) e mostra os dois estados do painel. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-texto); line-height: 1.5; }
+    .mono { font-family: var(--fonte-mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cor-texto-suave); }
+    .barra { padding: var(--esp-4) var(--esp-5); border-bottom: 1px solid var(--cor-borda); display: flex; justify-content: space-between; gap: var(--esp-4); align-items: center; }
+    .barra button { font: inherit; background: none; color: var(--cor-texto); border: 1px solid var(--cor-borda); border-radius: var(--raio-fino); padding: var(--esp-2) var(--esp-3); cursor: pointer; }
+    .nota-estado { max-width: var(--largura); margin: var(--esp-6) auto var(--esp-4); padding: var(--esp-3) var(--esp-5) 0; border-top: 1px dashed var(--cor-borda); }
+    .quiz-painel { position: static; }
+  </style>
+  <script src="../../js/tema.js"></script>
+  <link rel="stylesheet" href="../../css/site/tema.css">
+</head>
+<body>
+  <div class="barra"><span class="mono">Mockup · quiz.html · 4 perguntas numa página, só a sugestão muda</span><button type="button" id="tema">Alternar tema</button></div>
+  <div class="quiz__cabeca">
+    <span class="quiz-mono">Aula experimental grátis</span>
+    <h1>Qual modalidade combina com você?</h1>
+  </div>
+
+  <p class="mono nota-estado">Estado 1 · nenhuma resposta ainda</p>
+  <div class="quiz-pagina" style="padding-bottom:var(--esp-7)">
+    <form class="quiz-perguntas">
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">01 / 04</span><span class="quiz-pergunta__titulo">Qual é o seu objetivo agora?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="v0"><span>Ganhar força e massa muscular</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v0"><span>Emagrecer e ganhar condicionamento</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v0"><span>Melhorar postura e controle do corpo</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v0"><span>Treinar com menos impacto ou aprender a nadar</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">02 / 04</span><span class="quiz-pergunta__titulo">Tem alguma dor, lesão ou condição de saúde?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="v1"><span>Não</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v1"><span>Joelho, quadril ou ombro</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v1"><span>Coluna ou postura</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v1"><span>Coração, pressão ou respiração</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">03 / 04</span><span class="quiz-pergunta__titulo">Como você prefere treinar?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="v2"><span>Turma animada, com música</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v2"><span>Turma pequena, com atenção de perto</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v2"><span>Sozinho, no meu ritmo</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">04 / 04</span><span class="quiz-pergunta__titulo">Qual é o seu nível hoje?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="v3"><span>Estou começando ou sedentário</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v3"><span>Estou voltando depois de um tempo parado</span></label>
+            <label class="quiz-opcao"><input type="radio" name="v3"><span>Já treino com frequência</span></label>
+          </div>
+        </fieldset>
+    </form>
+    <aside class="quiz-painel quiz-painel--vazio"><span class="quiz-mono">Sua sugestão</span><p>Responda as 4 perguntas e a sugestão aparece aqui.</p></aside>
+  </div>
+
+  <p class="mono nota-estado">Estado 2 · tudo respondido: o painel mostra a sugestão e o aviso de que é só uma sugestão</p>
+  <div class="quiz-pagina" style="padding-bottom:var(--esp-7)">
+    <form class="quiz-perguntas">
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">01 / 04</span><span class="quiz-pergunta__titulo">Qual é o seu objetivo agora?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="m0"><span>Ganhar força e massa muscular</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m0"><span>Emagrecer e ganhar condicionamento</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m0" checked><span>Melhorar postura e controle do corpo</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m0"><span>Treinar com menos impacto ou aprender a nadar</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">02 / 04</span><span class="quiz-pergunta__titulo">Tem alguma dor, lesão ou condição de saúde?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="m1"><span>Não</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m1"><span>Joelho, quadril ou ombro</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m1" checked><span>Coluna ou postura</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m1"><span>Coração, pressão ou respiração</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">03 / 04</span><span class="quiz-pergunta__titulo">Como você prefere treinar?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="m2"><span>Turma animada, com música</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m2" checked><span>Turma pequena, com atenção de perto</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m2"><span>Sozinho, no meu ritmo</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend><span class="quiz-mono">04 / 04</span><span class="quiz-pergunta__titulo">Qual é o seu nível hoje?</span></legend>
+          <div class="quiz-opcoes">
+            <label class="quiz-opcao"><input type="radio" name="m3" checked><span>Estou começando ou sedentário</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m3"><span>Estou voltando depois de um tempo parado</span></label>
+            <label class="quiz-opcao"><input type="radio" name="m3"><span>Já treino com frequência</span></label>
+          </div>
+        </fieldset>
+    </form>
+    <aside class="quiz-painel" style="--foto:url('../../assets/pilates.jpg')">
+        <div class="quiz-painel__corpo">
+          <span class="quiz-mono">Sugestão para você</span>
+          <h2>Pilates</h2>
+          <p class="quiz-painel__motivo">Pilates. Você quer melhorar a postura e o controle do corpo, precisa cuidar da coluna, prefere turma pequena e atenção de perto e está começando agora. Conte da dor ao professor na chegada.</p>
+          <p class="quiz-painel__nota">É só uma sugestão, não uma avaliação. Quem decide é você: faça a aula experimental e veja se combina.</p>
+          <p class="quiz-painel__horario quiz-mono">Próxima aula livre · Hoje · 18:30 · 50 min · 5 vagas</p>
+          <div class="quiz-painel__acoes"><a class="quiz-painel__cta" href="#">Agendar essa aula →</a><button type="button" class="quiz-painel__refazer">Refazer</button></div>
+          <p class="quiz-painel__links quiz-mono">Também pode combinar: <a href="#">Natação</a></p>
+        </div>
+        <span class="quiz-painel__legenda quiz-mono">FIG. 01 — Pilates, foto provisória</span>
+      </aside>
+  </div>
+  <script>document.getElementById('tema').addEventListener('click', () => aplicarTema(temaAtual() === 'claro' ? 'escuro' : 'claro'));</script>
+</body>
+</html>

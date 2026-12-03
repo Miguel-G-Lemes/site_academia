@@ -57,6 +57,7 @@
           <div>
             <h2 id="titulo-home-mods">Seis modalidades no mesmo endereço</h2>
             <p class="secao__intro">Natação e hidroginástica têm aula de 45 minutos para criança e idoso e de 60 minutos para adulto.</p>
+            <a class="link-quiz" href="${PAGINAS.quiz}">Em dúvida? Responda 4 perguntas</a>
           </div>
           <a class="btn btn--ghost" href="${PAGINAS.modalidades}">Ver todas as modalidades</a>
         </div>
