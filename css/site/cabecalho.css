@@ -7,7 +7,10 @@
 .marca { display: flex; align-items: center; gap: var(--esp-2); font: 400 1.7rem/1 var(--fonte-titulo); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
 .marca svg { width: 38px; height: 38px; }
 
-.menu { order: 1; display: flex; justify-content: center; gap: clamp(1rem, 2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.menu { order: 1; }
+.menu__lista { display: flex; justify-content: center; gap: clamp(1rem, 2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.menu__aula, .menu__rodape { display: none; }          /* só existem no menu de tela cheia */
+.topo__menu-botao svg:last-child { display: none; }   /* o X só aparece com o menu aberto */
 .menu a { padding: var(--esp-2) 0; color: var(--cor-texto-suave); font-size: .95rem; text-decoration: none; white-space: nowrap; transition: color var(--rapido); }
 .menu a:hover { color: var(--red-vivo); }               /* só a cor da letra muda */
 /* Meus bilhetes: contorno fino no menu do computador (nunca vermelho); no celular é um item da lista */
@@ -21,27 +24,53 @@
 .topo__menu-botao { order: 4; display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: none; color: var(--white); cursor: pointer; }
 .topo__menu-botao svg { width: 22px; height: 22px; }
 
-/* Telas menores: o menu vira o botão de três linhas */
+/* Telas menores: o menu vira o botão de três linhas e abre em tela cheia, só com texto (nomes grandes em Bebas, como a lista de modalidades) */
 @media (max-width: 1200px) {
+  .topo { --altura-topo-celular: 68px; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* sem desfoque: ele prenderia o menu em tela cheia dentro do topo */
   .topo .container { padding: 0 var(--esp-5); }
-  .topo__barra { display: flex; flex-wrap: wrap; gap: var(--esp-3); padding-block: var(--esp-3); }
-  .marca { margin-right: auto; }
+  .topo__barra { display: flex; flex-wrap: nowrap; gap: var(--esp-3); padding-block: var(--esp-3); }
+  .marca { position: relative; z-index: 2; margin-right: auto; }
+  .topo__acoes, .tema-botao, .topo__menu-botao { position: relative; z-index: 2; }
   .topo__acoes { grid-auto-columns: auto; }
   .topo__menu-botao { display: grid; }
-  .menu { order: 5; display: none; flex-direction: column; justify-content: flex-start; gap: 0; width: 100%; }
+  .topo--aberto { z-index: 90; background: var(--cor-fundo); }
+  .topo--aberto .topo__menu-botao svg:first-child { display: none; }
+  .topo--aberto .topo__menu-botao svg:last-child { display: block; }
+  body.menu-aberto { overflow: hidden; }
+
+  .menu { position: fixed; inset: 0; z-index: 1; display: none; flex-direction: column; overflow-y: auto; padding: calc(var(--altura-topo-celular) + var(--esp-5)) var(--esp-4) calc(var(--esp-5) + env(safe-area-inset-bottom)); background: var(--cor-fundo); overscroll-behavior: contain; }
   .topo--aberto .menu { display: flex; }
-  .menu a { display: block; padding: var(--esp-4) 0; border-top: 1px solid var(--cor-borda); }
+  .menu__lista { flex-direction: column; justify-content: flex-start; gap: 0; counter-reset: item; border-bottom: 1px solid var(--cor-borda); }
+  .menu__lista li { border-top: 1px solid var(--cor-borda); }
+  .menu__aula { display: block; }
+  .menu a { display: flex; align-items: baseline; gap: var(--esp-3); min-height: 44px; padding: var(--esp-2) 0; color: var(--cor-texto); font: 400 clamp(2.4rem, 12vw, 4.2rem)/1.05 var(--fonte-titulo); letter-spacing: .02em; text-transform: uppercase; }
+  .menu a::before { counter-increment: item; content: counter(item, decimal-leading-zero); flex: none; min-width: 2ch; color: var(--cor-texto-suave); font: 400 .75rem/1 var(--fonte-mono); letter-spacing: .12em; }
+  .menu a:hover { color: var(--red-vivo); }
+  .menu a:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: -2px; }
+  .menu .menu__bilhetes a { color: var(--cor-texto-suave); font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .menu__rodape { display: flex; align-items: center; gap: var(--esp-3); margin-top: auto; padding-top: var(--esp-6); color: var(--cor-texto-suave); font: 400 .75rem/1 var(--fonte-mono); letter-spacing: .12em; text-transform: uppercase; }
 }
-@media (max-width: 640px) {
+
+/* Celular: topo de uma linha só (55 px com a régua): logo compacto, conta e menu. A ação "Aula experimental" mora na barra de baixo. */
+@media (max-width: 860px) {
+  .topo { --altura-topo-celular: 55px; }
   .topo .container { padding: 0 var(--esp-4); }
-  .topo__barra { gap: var(--esp-2); }
-  .marca { font-size: 1.35rem; }
+  .topo__barra { gap: var(--esp-2); min-height: 54px; padding-block: 0; }
+  .marca { min-height: 44px; font-size: 1.5rem; text-transform: uppercase; }
   .marca svg { width: 32px; height: 32px; }
   .topo__acoes { gap: var(--esp-2); }
-  .btn--aluno span { display: none; }
-  .btn--aluno { min-width: 40px; padding-inline: .8rem; }
-  .conta__botao { max-width: 150px; }
+  .topo__acoes .btn, .topo__acoes .conta__botao { min-height: 44px; font-size: .875rem; }
+  .btn--aluno span, .conta__botao span, .conta__botao svg:last-child, .topo > .container > .tema-botao { display: none; }
+  .btn--aluno, .conta__botao { justify-content: center; width: 44px; min-width: 44px; padding: 0; }
+  .btn--aluno, .conta__botao { border-width: 1px; border-radius: var(--raio-pequeno); }
+  .btn--aluno svg, .conta__botao svg:first-child { width: 22px; height: 22px; }
+  .topo__menu-botao { width: 44px; height: 44px; }
+  .menu__rodape .tema-botao { width: 44px; height: 44px; }
 }
+@media (max-width: 640px) { .marca__prefixo { display: none; } }   /* "Academia Marte" vira só "MARTE" */
+/* Sem barra de baixo (páginas de reserva, 404, assinatura...), a ação de agendar sai do topo e fica no menu */
+@media (max-width: 860px) { .topo__acoes .duplica-barra { display: none; } }
+
 /* Reserva a altura do cabeçalho antes do JavaScript montá-lo: a página não pula ao carregar */
 .topo { min-height: calc(var(--altura-topo) + 1px); }
-@media (max-width: 640px) { .topo { min-height: 95px; } }
+@media (max-width: 860px) { .topo { min-height: 55px; } }

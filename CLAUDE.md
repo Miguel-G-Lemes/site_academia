@@ -61,6 +61,7 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 - Home vitrine (nov/2026): agenda rápida sob o hero, modalidades em cartões (foto + "Ver detalhes" e "Agendar aula"), faixa de diferenciais, área do aluno e chamada de planos (~5.300 px no celular, era 10.134); aula experimental, modalidades e planos em páginas próprias; sitemap.xml e robots.txt.
 - Tela Alunos do painel: filtro por várias modalidades: mostra só quem faz todas as marcadas ao mesmo tempo, regras em `js/admin/alunos-filtro.js`; considera todos os planos em vigor do aluno.
 - Lista "Meus bilhetes" (dez/2026): reservas guardadas no aparelho (`js/agendamento.js` grava com `adicionarReserva`), sem banco; só a próxima aula leva o astronauta `embarque` e o botão vermelho.
+- Celular (dez/2026): topo de uma linha (55 px: logo "MARTE", conta, menu); menu em tela cheia só com texto em Bebas (foco preso, Esc fecha, resto da página `inert`); barra de baixo com "Aula experimental" (único vermelho) + WhatsApp escuro, some ao rolar para baixo (`ligarBarraRolagem` em `js/layout/flutuantes.js`). O WhatsApp flutuante só existe na tela larga (>860 px).
 - Testes: `node --test testes/*.test.js` (relatórios, rotas, filtro de alunos, grade e HTML das páginas de modalidade, reserva e .ics, pose do astronauta). Node instalado em `C:/Program Files/nodejs`.
 
 ## Pendências (situação em nov/2026, ao migrar de conta)

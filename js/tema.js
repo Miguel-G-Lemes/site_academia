@@ -10,13 +10,14 @@ function temaAtual() {
 function aplicarTema(tema) {
   if (tema === 'claro') document.documentElement.dataset.tema = 'claro';
   else delete document.documentElement.dataset.tema;
-  const botao = document.getElementById('tema-botao');
-  if (!botao) return;
   const claro = tema === 'claro';
   const texto = claro ? 'Usar tema escuro' : 'Usar tema claro';
-  botao.setAttribute('aria-pressed', String(claro));   // pressionado = tema claro ligado
-  botao.setAttribute('aria-label', texto);
-  botao.title = texto;
+  // Há um botão no topo e outro dentro do menu do celular: os dois andam juntos
+  document.querySelectorAll('.tema-botao').forEach((botao) => {
+    botao.setAttribute('aria-pressed', String(claro));   // pressionado = tema claro ligado
+    botao.setAttribute('aria-label', texto);
+    botao.title = texto;
+  });
 }
 
 function alternarTema() {
