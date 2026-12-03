@@ -96,3 +96,71 @@ test('linkWhatsapp e linkMapa', () => {
   assert.equal(decodeURIComponent(l.split('?text=')[1]), mensagemWhatsapp(reserva));
   assert.equal(linkMapa('Rua A, 1'), 'https://www.google.com/maps/search/?api=1&query=Rua%20A%2C%201');
 });
+
+// ---------- Lista de reservas no aparelho ----------
+const {
+  CHAVE_LISTA, MAX_RESERVAS, DIAS_DE_HISTORICO, fimDaAula, lerListaDeReservas, adicionarReserva, separarReservas,
+} = require('../js/reserva-calculo.js');
+
+const outra = (id, date = '2026-12-15', time = '18:30:00') => ({ ...reserva, id, date, time });
+const armazemFalso = (inicial = null) => {
+  const dados = inicial === null ? {} : { [CHAVE_LISTA]: inicial };
+  return { dados, getItem: (k) => (k in dados ? dados[k] : null), setItem: (k, v) => { dados[k] = v; } };
+};
+const DIA = 24 * HORA;
+
+test('constantes da lista', () => {
+  assert.equal(CHAVE_LISTA, 'marte.reservas');
+  assert.equal(MAX_RESERVAS, 10);
+  assert.equal(DIAS_DE_HISTORICO, 30);
+});
+
+test('lerListaDeReservas: lixo vira lista vazia e item ruim é descartado', () => {
+  assert.deepEqual(lerListaDeReservas(null), []);
+  assert.deepEqual(lerListaDeReservas('{'), []);
+  assert.deepEqual(lerListaDeReservas('{"a":1}'), []);
+  const lista = lerListaDeReservas(JSON.stringify([reserva, { ...reserva, id: 'x', date: '2026-13-40' }]));
+  assert.equal(lista.length, 1);
+  assert.equal(lista[0].time, '18:30');
+});
+
+test('adicionarReserva: grava, não repete e corta em 10', () => {
+  const a = armazemFalso();
+  assert.equal(adicionarReserva(a, reserva), true);
+  assert.equal(lerListaDeReservas(a.dados[CHAVE_LISTA]).length, 1);
+  adicionarReserva(a, reserva);
+  assert.equal(lerListaDeReservas(a.dados[CHAVE_LISTA]).length, 1);
+  const b = armazemFalso();
+  for (let i = 0; i < 11; i += 1) adicionarReserva(b, outra(`id-${i}`));
+  const lista = lerListaDeReservas(b.dados[CHAVE_LISTA]);
+  assert.equal(lista.length, MAX_RESERVAS);
+  assert.equal(lista[0].id, 'id-10');
+  assert.ok(!lista.some((r) => r.id === 'id-0'));
+});
+
+test('adicionarReserva: armazém com defeito devolve false; texto quebrado é recomeçado', () => {
+  assert.equal(adicionarReserva({ getItem: () => null, setItem() { throw new Error('cheio'); } }, reserva), false);
+  assert.equal(adicionarReserva({ getItem() { throw new Error('bloqueado'); }, setItem() {} }, reserva), false);
+  const a = armazemFalso('{quebrado');
+  assert.equal(adicionarReserva(a, reserva), true);
+  assert.equal(lerListaDeReservas(a.dados[CHAVE_LISTA]).length, 1);
+});
+
+test('fimDaAula passa da meia-noite', () => {
+  assert.equal(fimDaAula({ ...reserva, time: '23:30:00', duration: 60 }).toISOString(), '2026-12-16T03:30:00.000Z');
+});
+
+test('separarReservas: próximas, passadas e corte de 30 dias', () => {
+  const fim = fimDaAula(reserva).getTime();
+  const inicio = inicioDaAula(reserva).getTime();
+  const so = (agora) => separarReservas([reserva], agora);
+  assert.equal(so(inicio + 10 * 60 * 1000).proximas.length, 1);
+  assert.equal(so(fim + 60 * 1000).passadas.length, 1);
+  assert.equal(so(fim + 29 * DIA).passadas.length, 1);
+  const depois = so(fim + 31 * DIA);
+  assert.equal(depois.proximas.length + depois.passadas.length, 0);
+  const tres = [outra('c', '2026-12-20'), outra('a', '2026-12-16'), outra('b', '2026-12-18')];
+  assert.deepEqual(separarReservas(tres, inicio - DIA).proximas.map((r) => r.id), ['a', 'b', 'c']);
+  const passadas = separarReservas(tres, fim + 10 * DIA).passadas.map((r) => r.id);
+  assert.deepEqual(passadas, ['c', 'b', 'a']);
+});

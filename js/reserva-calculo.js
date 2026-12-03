@@ -99,9 +99,50 @@ const mensagemWhatsapp = (r) =>
 const linkWhatsapp = (numero, r) => `https://wa.me/${numero}?text=${encodeURIComponent(mensagemWhatsapp(r))}`;
 const linkMapa = (endereco) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
 
+// ---------- Lista das reservas feitas neste aparelho (localStorage) ----------
+const CHAVE_LISTA = 'marte.reservas';
+const MAX_RESERVAS = 10;
+const DIAS_DE_HISTORICO = 30;                 // aula que acabou há mais que isso some da lista
+
+const fimDaAula = (r) => new Date(inicioDaAula(r).getTime() + r.duration * MIN);
+
+// Texto guardado → lista de reservas válidas; item ruim é descartado e lista quebrada vira []
+function lerListaDeReservas(texto) {
+  let lista;
+  try { lista = JSON.parse(texto); } catch (e) { return []; }
+  if (!Array.isArray(lista)) return [];
+  return lista.map((item) => lerReserva(JSON.stringify(item))).filter(Boolean);
+}
+
+// Põe a reserva na frente da lista, sem repetir o id e com no máximo MAX_RESERVAS. false se o armazém falhar.
+function adicionarReserva(armazem, reserva) {
+  try {
+    const atual = lerListaDeReservas(armazem.getItem(CHAVE_LISTA));
+    const nova = [reserva, ...atual.filter((r) => r.id !== reserva.id)].slice(0, MAX_RESERVAS);
+    armazem.setItem(CHAVE_LISTA, JSON.stringify(nova));
+    return true;
+  } catch (e) { return false; }
+}
+
+// Próximas (da mais perto para a mais longe) e passadas (da mais recente para a mais antiga)
+function separarReservas(lista, agoraMs) {
+  const limite = agoraMs - DIAS_DE_HISTORICO * 24 * 60 * MIN;
+  const proximas = [];
+  const passadas = [];
+  lista.forEach((r) => {
+    const fim = fimDaAula(r).getTime();
+    if (fim >= agoraMs) proximas.push(r);
+    else if (fim >= limite) passadas.push(r);
+  });
+  proximas.sort((a, b) => inicioDaAula(a) - inicioDaAula(b));
+  passadas.sort((a, b) => inicioDaAula(b) - inicioDaAula(a));
+  return { proximas, passadas };
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
     CHAVE_RESERVA, nomeDoArquivoIcs, codigoDoBilhete, lerReserva, guardarReserva, inicioDaAula,
     lembretesDoIcs, escaparTextoIcs, dobrarLinhaIcs, gerarIcs, mensagemWhatsapp, linkWhatsapp, linkMapa,
+    CHAVE_LISTA, MAX_RESERVAS, DIAS_DE_HISTORICO, fimDaAula, lerListaDeReservas, adicionarReserva, separarReservas,
   };
 }

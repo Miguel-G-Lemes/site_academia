@@ -10,6 +10,8 @@
 .menu { order: 1; display: flex; justify-content: center; gap: clamp(1rem, 2vw, 2rem); margin: 0; padding: 0; list-style: none; }
 .menu a { padding: var(--esp-2) 0; color: var(--cor-texto-suave); font-size: .95rem; text-decoration: none; white-space: nowrap; transition: color var(--rapido); }
 .menu a:hover { color: var(--red-vivo); }               /* só a cor da letra muda */
+/* Meus bilhetes: contorno fino no menu do computador (nunca vermelho); no celular é um item da lista */
+@media (min-width: 1201px) { .menu .menu__bilhetes a { padding: var(--esp-2) var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); color: var(--cor-texto); } .menu .menu__bilhetes a:hover { border-color: var(--cor-texto-suave); } }
 
 /* Botões do canto direito: mesmo tamanho e menores, para caberem na barra */
 .topo__acoes { order: 3; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--esp-3); justify-self: end; }

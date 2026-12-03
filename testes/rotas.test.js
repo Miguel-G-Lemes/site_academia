@@ -14,6 +14,12 @@ test('página da reserva confirmada', () => {
   assert.equal(ehHome('/reserva-confirmada'), false);
 });
 
+test('página Meus bilhetes', () => {
+  assert.equal(PAGINAS.bilhetes, 'meus-bilhetes.html');
+  assert.equal(ehHome('/meus-bilhetes.html'), false);
+  assert.equal(ehHome('/meus-bilhetes'), false);
+});
+
 test('ehHome reconhece a home e as páginas internas', () => {
   assert.equal(ehHome('/'), true);
   assert.equal(ehHome('/projeto_academia/'), true);

@@ -39,7 +39,7 @@ As regras técnicas (tokens, arquivos, sem framework) estão no `CLAUDE.md`. Est
    - flutuando: página 404
    - cadeado: área do assinante bloqueada
    - espiando: listas vazias
-   - embarque: reserva confirmada (só em `reserva-confirmada.html`): uma mão levantada e o bilhete na outra
+   - embarque: reserva confirmada (só em `reserva-confirmada.html`): uma mão levantada e o bilhete na outra; em `meus-bilhetes.html` só o primeiro bilhete (a próxima aula) leva a pose
    Pose nova só entra para um momento de emoção (ex.: reserva confirmada, primeiro check-in, plano renovado) e deve ser registrada nesta lista e no comentário de `astronautas.js`. Nunca usar o astronauta só para preencher uma seção. O logo do topo é outro desenho (`#logo` em `icones.js`).
 
 ## Os dois temas

@@ -7,6 +7,7 @@ const PAGINAS = {
   aula: 'aula-experimental.html',
   sobre: 'nos-conheca.html',
   reserva: 'reserva-confirmada.html',
+  bilhetes: 'meus-bilhetes.html',
 };
 
 // Página própria de cada modalidade: id do banco (o mesmo de ?modalidade=) → arquivo
@@ -20,7 +21,7 @@ const PAGINAS_MODALIDADE = {
 };
 
 // Páginas que usam o layout público mas não são a home (os links das seções precisam do endereço completo)
-const PAGINAS_INTERNAS = /(nos-conheca|reserva-confirmada|assinar|assinante|404|modalidades|planos|aula-experimental|musculacao|aerobico|natacao|danca|pilates|hidroginastica)(\.html)?$/;
+const PAGINAS_INTERNAS = /(nos-conheca|reserva-confirmada|meus-bilhetes|assinar|assinante|404|modalidades|planos|aula-experimental|musculacao|aerobico|natacao|danca|pilates|hidroginastica)(\.html)?$/;
 const ehHome = (caminho) => !PAGINAS_INTERNAS.test(caminho);
 
 // Links antigos da home (ex.: index.html#agendar em mensagens já enviadas) e para onde vão agora

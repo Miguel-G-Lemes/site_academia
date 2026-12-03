@@ -25,7 +25,7 @@ test('reserva-confirmada.html: noindex, tema, scripts na ordem e sem Supabase', 
   assert.ok(html.includes('<meta name="robots" content="noindex">'));
   assert.ok(html.indexOf('<script src="js/tema.js">') > -1 && html.indexOf('<script src="js/tema.js">') < html.indexOf('</head>'));
   assert.ok(html.includes('data-pagina="reserva"'));
-  const ordem = ['js/utils.js', 'js/dados-site.js', 'js/astronautas.js', 'js/reserva-calculo.js', 'js/reserva.js']
+  const ordem = ['js/utils.js', 'js/dados-site.js', 'js/astronautas.js', 'js/reserva-calculo.js', 'js/bilhete.js', 'js/reserva.js']
     .map((s) => html.indexOf(`<script src="${s}">`));
   assert.ok(ordem.every((p, i) => p > -1 && (i === 0 || p > ordem[i - 1])), `ordem dos scripts: ${ordem}`);
   assert.ok(!/supabase/i.test(html));

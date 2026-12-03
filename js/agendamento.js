@@ -155,6 +155,7 @@ async function confirmarAgendamento(evento) {
     id: data.id, modality: data.modality, modalityId: modalidade.id, date: data.date,
     time: data.time, duration: data.duration, nome: campo('nome').value.trim(),
   };
+  try { adicionarReserva(localStorage, reserva); } catch (e) { /* a lista é um extra: sem localStorage o bilhete novo ainda abre */ }
   let guardou = false;
   try { guardou = guardarReserva(sessionStorage, reserva); } catch (e) { /* acessar o sessionStorage pode falhar no modo privado */ }
   if (guardou) {

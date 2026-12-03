@@ -17,6 +17,7 @@ function cabecalhoHtml(home, naHome) {
         <li><a href="nos-conheca.html">Nos conheça</a></li>
         <li><a href="${PAGINAS.aula}#duvidas">Dúvidas</a></li>
         <li><a href="${home}#contato">Contato</a></li>
+        <li class="menu__bilhetes"><a href="${PAGINAS.bilhetes}">Meus bilhetes</a></li>
       </ul>
     </div>`;
 }
