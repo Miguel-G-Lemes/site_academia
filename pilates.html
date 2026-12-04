@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pilates em {bairro} — Academia Marte</title>
+  <meta name="description" content="Pilates em {bairro} com aulas guiadas de respiração, controle e alongamento, em turmas com limite de vagas. Agende na Academia Marte.">
+  <link rel="canonical" href="https://academia-marte-site-projeto.web.app/pilates.html">
+  <meta property="og:title" content="Pilates em {bairro} — Academia Marte">
+  <meta property="og:description" content="Aulas guiadas de respiração, controle e alongamento. Agende sua aula experimental.">
+  <meta property="og:image" content="https://academia-marte-site-projeto.web.app/assets/pilates.jpg">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="pilates" data-modalidade="pilates">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo" class="mod mod--calmo" style="--luz: var(--luz-pilates)">
+    <section class="mod-abertura mod-abertura--esquerda" aria-labelledby="nome-modalidade">
+      <figure class="mod-abertura__foto">
+        <img src="assets/pilates.jpg" style="object-position: 40% 45%" alt="Aluna fazendo exercício de pilates na bola" fetchpriority="high">
+        <figcaption class="mod-abertura__legenda">Fig. 01 — Exercício na bola</figcaption>
+      </figure>
+      <span class="mod-cantos" aria-hidden="true"></span>
+      <div class="mod-abertura__texto">
+        <p class="mod-abertura__manchete">Devagar de propósito.</p>
+        <p class="mod-abertura__intro">Aulas guiadas de controle, respiração e alongamento, adaptadas ao seu nível. <span data-capacidade></span></p>
+        <a class="btn" href="aula-experimental.html?modalidade=pilates">Agendar aula de pilates</a>
+      </div>
+      <h1 class="mod-abertura__nome" id="nome-modalidade" style="--letras: 7">Pilates</h1>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-professor" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">01 / 04</span>
+          <h2 id="titulo-professor">Quem conduz a aula</h2>
+        </div>
+        <div class="mod-bloco__corpo mod-professor">
+          <div class="mod-professor__foto" aria-hidden="true"></div>
+          <p><span class="mod-preencher">nome do professor, formação (CREF ou certificação em pilates) e há quanto tempo dá aula na Marte</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--aberto" aria-labelledby="titulo-quem">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">02 / 04</span>
+          <h2 id="titulo-quem">Para quem é</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <p class="mod-texto">Para quem quer mais controle do corpo, respiração e mobilidade. Cada exercício é adaptado ao seu nível, em turmas com limite de vagas.</p>
+          <dl class="mod-fatos" data-preencher>
+            <div><dt>Aparelhos</dt><dd><span class="mod-preencher">quantos e quais</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--aberto" aria-labelledby="titulo-aula">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">03 / 04</span>
+          <h2 id="titulo-aula">Cinquenta minutos, sem pressa</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <ol class="mod-aula" aria-label="Aula de 50 minutos">
+            <li style="--min: 5"><span class="mod-aula__tempo">00–05</span><span class="mod-aula__fase">Respiração</span></li>
+            <li style="--min: 35" class="mod-aula__principal"><span class="mod-aula__tempo">05–40</span><span class="mod-aula__fase">Sequência guiada</span></li>
+            <li style="--min: 10"><span class="mod-aula__tempo">40–50</span><span class="mod-aula__fase">Alongamento</span></li>
+          </ol>
+          <p class="mod-nota">Modelo de aula, a confirmar com a academia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--aberto" aria-labelledby="titulo-horarios">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">04 / 04</span>
+          <h2 id="titulo-horarios">Horários das turmas</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <div id="grade" aria-live="polite">
+            <noscript><p class="mod-grade__aviso">Ative o JavaScript para ver a grade de horários.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-final mod-final--vermelho" aria-labelledby="titulo-final">
+      <div class="container mod-final__conteudo">
+        <div>
+          <h2 id="titulo-final">Experimente uma aula de pilates</h2>
+          <p>Escolha o dia e o horário. O pilates já vem marcado no formulário.</p>
+        </div>
+        <a class="btn btn--grande" href="aula-experimental.html?modalidade=pilates">Agendar aula de pilates</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/modalidade-grade-calculo.js"></script>
+  <script src="js/modalidade.js"></script>
+</body>
+</html>

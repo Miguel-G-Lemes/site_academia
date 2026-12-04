@@ -22,14 +22,14 @@
 
   const cartaoModalidade = (m) => `
     <li class="cartao-mod">
-      <a class="cartao-mod__foto" href="${PAGINAS.modalidades}#${m.id}" tabindex="-1" aria-hidden="true">
+      <a class="cartao-mod__foto" href="${PAGINAS_MODALIDADE[m.id]}" tabindex="-1" aria-hidden="true">
         <img src="assets/${m.arquivo}" style="object-position: ${m.posicao}" alt="" loading="lazy" onerror="this.remove()">
       </a>
       <div class="cartao-mod__corpo">
         <h3>${esc(MODALIDADES[m.id])}</h3>
         <p>${esc(m.resumo)}</p>
         <div class="cartao-mod__acoes">
-          <a class="btn btn--ghost btn--pequeno" href="${PAGINAS.modalidades}#${m.id}">Ver detalhes</a>
+          <a class="btn btn--ghost btn--pequeno" href="${PAGINAS_MODALIDADE[m.id]}">Ver detalhes</a>
           <a class="btn btn--pequeno" href="${PAGINAS.aula}?modalidade=${m.id}">Agendar aula</a>
         </div>
       </div>
@@ -57,6 +57,7 @@
           <div>
             <h2 id="titulo-home-mods">Seis modalidades no mesmo endereço</h2>
             <p class="secao__intro">Natação e hidroginástica têm aula de 45 minutos para criança e idoso e de 60 minutos para adulto.</p>
+            <a class="link-quiz" href="${PAGINAS.quiz}">Em dúvida? Responda 4 perguntas</a>
           </div>
           <a class="btn btn--ghost" href="${PAGINAS.modalidades}">Ver todas as modalidades</a>
         </div>

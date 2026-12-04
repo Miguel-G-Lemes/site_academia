@@ -1,0 +1,69 @@
+/* Quiz "Qual modalidade combina com você?": as 3 perguntas numa página só; o painel da sugestão é o momento vermelho. */
+.quiz__cabeca { max-width: var(--largura); margin: 0 auto; padding: var(--esp-8) var(--esp-5) var(--esp-5); }
+.quiz__cabeca h1 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .95; margin: var(--esp-3) 0 0; }
+.quiz__aviso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.quiz__sem-js { padding: var(--esp-8) var(--esp-5); }
+.quiz-mono { font-family: var(--fonte-mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cor-texto-suave); }
+
+.quiz-pagina { max-width: var(--largura); margin: 0 auto; padding: 0 var(--esp-5) var(--esp-8); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--esp-7); align-items: start; }
+
+/* Perguntas */
+.quiz-perguntas { display: grid; gap: var(--esp-6); }
+.quiz-pergunta { margin: 0; padding: var(--esp-3) 0 0; border: 0; border-top: 1px solid var(--cor-texto); min-width: 0; }
+.quiz-pergunta legend { padding: 0; width: 100%; display: grid; gap: var(--esp-1); margin-bottom: var(--esp-3); }
+.quiz-pergunta__titulo { font-family: var(--fonte-titulo); font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1; color: var(--cor-texto); }
+.quiz-opcoes { display: grid; }
+.quiz-opcao { position: relative; display: block; padding: var(--esp-3) var(--esp-4); border-top: 1px solid var(--cor-borda); cursor: pointer; font-size: var(--texto-base); font-weight: 500; line-height: 1.3; transition: background var(--rapido); }
+.quiz-opcao:last-child { border-bottom: 1px solid var(--cor-borda); }
+.quiz-opcao input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.quiz-opcao:hover { background: var(--cor-cartao-alto); }
+.quiz-opcao:has(input:checked) { background: var(--cor-cartao-alto); box-shadow: inset 3px 0 0 var(--cor-vermelho-vivo); }
+.quiz-opcao:has(input:focus-visible) { outline: 2px solid var(--cor-vermelho-vivo); outline-offset: -2px; }
+
+/* Painel da sugestão */
+.quiz-painel { position: relative; isolation: isolate; background: var(--cor-vermelho); color: #fff; overflow: hidden; border-radius: var(--raio-fino); padding: 7rem var(--esp-5) var(--esp-5); }
+/* Foto da modalidade ao fundo; o texto fica num cartão de vidro (vermelho translúcido + desfoque) por cima */
+.quiz-painel:not(.quiz-painel--vazio)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--foto) center / cover no-repeat; filter: var(--filtro-foto); }
+.quiz-painel--vazio { background: none; color: var(--cor-texto); border: 1px solid var(--cor-borda); padding: var(--esp-6); display: grid; gap: var(--esp-3); min-height: 12rem; align-content: center; }
+.quiz-painel--vazio p { margin: 0; font-size: var(--texto-grande); max-width: 28ch; }
+.quiz-painel__corpo { padding: var(--esp-6); background: rgba(150, 10, 20, .6); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .32); border-radius: var(--raio-fino); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 18px 40px -22px rgba(0, 0, 0, .6); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .quiz-painel__corpo { background: var(--cor-vermelho); } }
+.quiz-painel__legenda { display: block; margin-top: var(--esp-3); text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
+.quiz-painel .quiz-mono { color: #fff; opacity: .92; }
+.quiz-painel--vazio .quiz-mono { color: var(--cor-texto-suave); opacity: 1; }
+.quiz-painel h2 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.8rem, 4.4vw, 4rem); line-height: .9; margin: var(--esp-3) 0 var(--esp-4); overflow-wrap: anywhere; }
+.quiz-painel h2:focus { outline: none; }
+.quiz-painel__motivo { font-size: var(--texto-base); font-weight: 500; max-width: 38ch; margin: 0 0 var(--esp-3); }
+.quiz-painel__nota { font-size: var(--texto-pequeno); max-width: 38ch; margin: 0 0 var(--esp-4); padding-left: var(--esp-3); border-left: 2px solid rgba(255, 255, 255, .6); }
+.quiz-painel__horario { margin: 0 0 var(--esp-4); border-top: 1px solid rgba(255, 255, 255, .55); padding-top: var(--esp-3); max-width: 38ch; min-height: 2.6em; }
+.quiz-painel__cta { display: inline-block; background: #fff; color: #111; font-weight: 700; padding: var(--esp-3) var(--esp-5); border-radius: var(--raio-pequeno); text-decoration: none; }
+.quiz-painel__cta:hover { background: #111; color: #fff; }
+.quiz-painel__cta:focus-visible, .quiz-painel__links a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.quiz-painel__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); margin: 0 0 var(--esp-4); }
+.quiz-painel__refazer { font-family: var(--fonte-mono); font-size: var(--texto-pequeno); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: none; color: #fff; border: 2px solid #fff; border-radius: var(--raio-pequeno); padding: var(--esp-3) var(--esp-5); cursor: pointer; transition: background var(--rapido), color var(--rapido); }
+.quiz-painel__refazer:hover, .quiz-painel__refazer:focus-visible { background: #fff; color: var(--cor-vermelho-escuro); }
+.quiz-painel__refazer:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.quiz-painel__links { margin: var(--esp-4) 0 0; }
+.quiz-painel__links a { color: #fff; text-underline-offset: 4px; }
+
+/* Efeito: o painel vermelho se revela da esquerda para a direita na primeira sugestão; depois só o texto sobe de leve */
+@keyframes quiz-revela { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes quiz-sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.quiz-painel--entra { animation: quiz-revela .6s var(--curva) both; }
+.quiz-painel--entra h2, .quiz-painel--entra .quiz-painel__motivo, .quiz-painel--entra .quiz-painel__nota { animation: quiz-sobe .5s var(--curva) .3s both; }
+.quiz-painel--troca h2, .quiz-painel--troca .quiz-painel__motivo { animation: quiz-sobe .3s var(--curva) both; }
+
+@media (max-width: 860px) {
+  .quiz-pagina { grid-template-columns: 1fr; gap: var(--esp-6); }
+  .quiz-painel { position: static; }
+  .quiz__cabeca { padding-top: var(--esp-7); }
+  .quiz-painel { padding: 5rem var(--esp-3) var(--esp-3); }
+  .quiz-painel__corpo { padding: var(--esp-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-opcao { transition: none; }
+  .quiz-painel--entra, .quiz-painel--entra *, .quiz-painel--troca * { animation: none !important; }
+}
+
+/* O quiz já leva à aula experimental; a barra vermelha do celular brigaria com o painel vermelho */
+body[data-pagina="quiz"] .barra-mobile { display: none; }

@@ -11,7 +11,7 @@
 :where(a, summary, .btn-link) { transition: color var(--rapido); }
 
 @media (hover: hover) {
-  :where(a, summary):not(.btn, .btn *, .chip, .selo, .rodape__redes a, .whatsapp-flutuante, .marca, .menu-lateral__marca, .barra-topo__marca, .voltar):hover {
+  :where(a, summary):not(.btn, .btn *, .chip, .selo, .link-quiz, .rodape__redes a, .whatsapp-flutuante, .marca, .menu-lateral__marca, .barra-topo__marca, .voltar):hover {
     color: var(--texto-hover);
   }
 }

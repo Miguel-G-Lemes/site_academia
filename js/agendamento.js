@@ -6,8 +6,7 @@ const POUCAS_VAGAS = 2;                        // a partir daqui aparece o selo 
 const DIAS_PARA_AGENDAR = 60;                  // até quantos dias à frente dá para marcar (igual ao book_trial)
 let pedidoHorarios = 0;                        // descarta respostas antigas quando a pessoa troca de opção rápido
 
-// Telefone brasileiro com DDD: 10 ou 11 dígitos
-const telefoneValido = (texto) => /^d{10,11}$/.test(String(texto).replace(/D/g, ''));
+// Telefone: máscara e validação em js/telefone.js (formatarTelefone, telefoneValido)
 
 // Mensagem do banco em português; falha de rede vira texto claro
 function mensagemDeErro(error) {
@@ -151,6 +150,18 @@ async function confirmarAgendamento(evento) {
     return;
   }
 
+  // Guarda a reserva e abre a página do bilhete (nada pessoal vai na URL). Sem sessionStorage, mantém a mensagem na tela.
+  const reserva = {
+    id: data.id, modality: data.modality, modalityId: modalidade.id, date: data.date,
+    time: data.time, duration: data.duration, nome: campo('nome').value.trim(),
+  };
+  try { adicionarReserva(localStorage, reserva); } catch (e) { /* a lista é um extra: sem localStorage o bilhete novo ainda abre */ }
+  let guardou = false;
+  try { guardou = guardarReserva(sessionStorage, reserva); } catch (e) { /* acessar o sessionStorage pode falhar no modo privado */ }
+  if (guardou) {
+    location.href = PAGINAS.reserva;
+    return;
+  }
   mostrarRetorno(
     `Aula confirmada: ${data.modality}, ${formatarData(data.date)} às ${data.time.slice(0, 5)} (${data.duration} min). Chegue 10 minutos antes.`,
     'ok'
@@ -185,7 +196,7 @@ function preencherComDadosDaConta() {
   if (!dados) return;
   campo('nome').value = dados.nome;
   campo('email').value = dados.email;
-  if (dados.telefone) campo('telefone').value = dados.telefone;
+  if (dados.telefone) campo('telefone').value = formatarTelefone(dados.telefone);
   (dados.telefone ? campo('observacoes') : campo('telefone')).focus();
 }
 
@@ -201,6 +212,8 @@ function iniciarAgendamento() {
   });
   campo('formulario').addEventListener('submit', confirmarAgendamento);
   campo('preencher-dados').addEventListener('click', preencherComDadosDaConta);
+  // Telefone: só números, com a máscara (11) 91234-5678 e no máximo 11 dígitos
+  campo('telefone').addEventListener('input', (e) => { e.target.value = formatarTelefone(e.target.value); });
   prepararPreenchimento();
   atualizarPassos();
   carregarModalidades();

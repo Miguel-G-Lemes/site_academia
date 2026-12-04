@@ -5,7 +5,8 @@
 .experimental:not(:has(.secao__cabeca)) { grid-template-columns: minmax(0, 860px); }
 .passos { display: grid; gap: var(--esp-4); }
 .passo { min-width: 0; margin: 0; padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-fundo); transition: opacity var(--rapido), border-color var(--rapido); }
-.passo:disabled { opacity: .45; }
+/* Passo desativado fica apagado, menos a mensagem de retorno (a confirmação aparece com o passo já desativado) */
+.passo:disabled > :not(.retorno) { opacity: .45; }
 .passo--ativo { border-color: rgba(255, 59, 68, .55); }
 .passo legend { float: left; display: flex; align-items: center; gap: var(--esp-3); width: 100%; margin-bottom: var(--esp-4); padding: 0; font: 400 1.7rem/1 var(--fonte-titulo); letter-spacing: .02em; }
 .passo__numero { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cor-vermelho); color: #fff; font: 600 .875rem var(--fonte-texto); }
@@ -22,3 +23,4 @@
 }
 @media (max-width: 640px) { .campos-2 { grid-template-columns: minmax(0, 1fr); } }
 .horarios > .aviso, .horarios > .retorno { grid-column: 1 / -1; }
+

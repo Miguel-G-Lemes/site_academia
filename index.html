@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fontes sem travar a página: o texto aparece na fonte do sistema e troca quando a fonte chega -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <!-- Só o CSS que a home usa, em arquivos lado a lado (baixam em paralelo). Seção nova na home: adicione aqui e em css/site.css. -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -67,19 +67,19 @@
       <figure class="hero__fundo">
         <img src="assets/hero.jpg" alt="" fetchpriority="high" onerror="this.remove()">
       </figure>
+      <div class="agora" id="agora" aria-label="Situação da academia agora">
+        <div class="container agora__faixa">
+          <p class="agora__status"><span class="agora__ponto" aria-hidden="true"></span><span data-status>HORÁRIO DE FUNCIONAMENTO</span></p>
+          <p class="agora__local"><span data-endereco></span><a data-como-chegar target="_blank" rel="noopener">Como chegar →</a></p>
+          <a class="agora__whats" data-whatsapp target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+        </div>
+      </div>
       <div class="container hero__texto">
         <h1>Musculação, piscina e pilates no seu bairro.</h1>
         <p class="hero__intro">Seis modalidades no mesmo endereço, turmas com limite de vagas e professor por perto em cada treino. Faça uma aula experimental antes de decidir.</p>
         <div class="hero__acoes">
-          <a class="btn btn--grande" href="aula-experimental.html">Agendar aula experimental</a>
+          <a class="btn btn--grande duplica-barra" href="aula-experimental.html">Agendar aula experimental</a>
           <a class="btn btn--grande btn--ghost" href="planos.html">Ver planos e valores</a>
-        </div>
-      </div>
-      <div class="agora" id="agora">
-        <div class="container agora__faixa">
-          <p class="agora__item agora__status"><span class="agora__ponto" aria-hidden="true"></span><span data-status>Horário de funcionamento</span></p>
-          <p class="agora__item"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-endereco></span> <a data-como-chegar target="_blank" rel="noopener">Como chegar</a></p>
-          <a class="agora__item agora__whats" data-whatsapp target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a>
         </div>
       </div>
     </section>

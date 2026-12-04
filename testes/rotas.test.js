@@ -1,11 +1,23 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { PAGINAS, ehHome, destinoDoHashAntigo, modalidadeDaUrl, menorValorMensal, perguntasDaPagina } = require('../js/rotas.js');
+const { PAGINAS, PAGINAS_MODALIDADE, ehHome, destinoDoHashAntigo, modalidadeDaUrl, menorValorMensal, perguntasDaPagina } = require('../js/rotas.js');
 
 test('PAGINAS aponta para os arquivos das páginas', () => {
   assert.equal(PAGINAS.aula, 'aula-experimental.html');
   assert.equal(PAGINAS.planos, 'planos.html');
   assert.equal(PAGINAS.modalidades, 'modalidades.html');
+});
+
+test('página da reserva confirmada', () => {
+  assert.equal(PAGINAS.reserva, 'reserva-confirmada.html');
+  assert.equal(ehHome('/reserva-confirmada.html'), false);
+  assert.equal(ehHome('/reserva-confirmada'), false);
+});
+
+test('página Meus bilhetes', () => {
+  assert.equal(PAGINAS.bilhetes, 'meus-bilhetes.html');
+  assert.equal(ehHome('/meus-bilhetes.html'), false);
+  assert.equal(ehHome('/meus-bilhetes'), false);
 });
 
 test('ehHome reconhece a home e as páginas internas', () => {
@@ -51,4 +63,24 @@ test('perguntasDaPagina filtra pela página', () => {
   const lista = [{ pergunta: 'a', paginas: ['aula'] }, { pergunta: 'b', paginas: ['aula', 'planos'] }, { pergunta: 'c' }];
   assert.deepEqual(perguntasDaPagina(lista, 'planos').map((p) => p.pergunta), ['b']);
   assert.deepEqual(perguntasDaPagina(lista, 'aula').map((p) => p.pergunta), ['a', 'b']);
+});
+
+test('PAGINAS_MODALIDADE liga cada modalidade ao seu arquivo', () => {
+  assert.equal(PAGINAS_MODALIDADE.natacao, 'natacao.html');
+  assert.equal(PAGINAS_MODALIDADE.hidro, 'hidroginastica.html');
+  assert.deepEqual(Object.keys(PAGINAS_MODALIDADE).sort(), ['aerobico', 'danca', 'hidro', 'musculacao', 'natacao', 'pilates']);
+});
+
+test('ehHome trata as páginas de modalidade como internas', () => {
+  assert.equal(ehHome('/natacao.html'), false);
+  assert.equal(ehHome('/hidroginastica'), false);
+  assert.equal(ehHome('/projeto_academia/pilates.html'), false);
+  assert.equal(ehHome('/musculacao'), false);
+  assert.equal(ehHome('/'), true);
+});
+
+test('página do quiz de modalidade', () => {
+  assert.equal(PAGINAS.quiz, 'quiz.html');
+  assert.equal(ehHome('/quiz.html'), false);
+  assert.equal(ehHome('/projeto_academia/quiz'), false);
 });

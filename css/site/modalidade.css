@@ -1,0 +1,198 @@
+/* Páginas de modalidade (natacao.html, musculacao.html...): esqueleto comum.
+   Cada página escolhe a luz da foto (--luz), o lado em que o nome é cortado e a ordem dos blocos.
+   Direção de arte: DESIGN.md (réguas finas, raio 0 a 4px, um momento vermelho por página). */
+
+.mod { --luz: var(--luz-natacao); }
+.mod-mono { font-family: var(--fonte-mono); }
+
+/* ---------- Abertura: foto que sangra + nome gigante cortado pela borda ---------- */
+.mod-abertura { position: relative; isolation: isolate; overflow: hidden; background: #000; color: var(--cor-texto); }
+.mod-abertura__foto { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.mod-abertura__foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--filtro-foto); }
+/* A luz é uma tinta chapada sobre a foto (sem gradiente, sem halo) */
+.mod-abertura__foto::after { content: ''; position: absolute; inset: 0; background: var(--luz); mix-blend-mode: color; opacity: .55; pointer-events: none; }
+.mod-abertura__legenda {
+  position: absolute; z-index: 2; padding: var(--esp-2) var(--esp-3); background: #000; color: var(--cor-texto-suave);
+  font: 400 .72rem/1.3 var(--fonte-mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.mod-abertura__texto { position: relative; z-index: 2; display: grid; justify-items: start; gap: var(--esp-4); background: #000; }
+.mod-abertura__manchete { margin: 0; font: 400 clamp(2.2rem, 4vw, 3.4rem)/1 var(--fonte-titulo); letter-spacing: .01em; text-wrap: balance; }
+.mod-abertura__intro { max-width: 46ch; margin: 0; color: var(--cor-texto-suave); }
+.mod-abertura__nome { position: absolute; z-index: 1; margin: 0; color: #fff; font: 400 clamp(7rem, 29vw, 30rem)/.78 var(--fonte-titulo); letter-spacing: -.01em; white-space: nowrap; pointer-events: none; }
+
+/* Marcas de canto no quadro da foto (painel de missão) */
+.mod-cantos { position: absolute; z-index: 2; inset: var(--esp-5); pointer-events: none; --c: rgba(255, 255, 255, .7);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 22px 1px no-repeat, linear-gradient(var(--c), var(--c)) top left / 1px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 22px 1px no-repeat, linear-gradient(var(--c), var(--c)) top right / 1px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 22px 1px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 22px 1px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 1px 22px no-repeat;
+}
+
+/* Variante "baixo" (natação, hidroginástica): foto inteira, texto num recorte preto no alto, nome cortado pela borda de baixo */
+.mod-abertura--baixo { min-height: min(92svh, 900px); }
+.mod-abertura--baixo .mod-abertura__texto { width: min(540px, 100%); margin-left: max(var(--esp-5), calc((100vw - var(--largura)) / 2 + var(--esp-5))); padding: var(--esp-8) var(--esp-6) var(--esp-6) 0; }
+.mod-abertura--baixo .mod-abertura__nome { bottom: -.17em; left: 50%; transform: translateX(-50%); font-size: min(29vw, 30rem, calc(104vw / (var(--letras, 7) * .4))); }
+.mod-abertura--baixo .mod-abertura__legenda { top: var(--esp-6); right: var(--esp-6); }
+
+/* Hidroginástica: o recorte de texto vai para a direita */
+.mod-abertura--texto-direita .mod-abertura__texto { margin-left: auto; margin-right: max(var(--esp-5), calc((100vw - var(--largura)) / 2 + var(--esp-5))); padding: var(--esp-8) 0 var(--esp-6) var(--esp-6); }
+.mod-abertura--texto-direita .mod-abertura__legenda { right: auto; left: var(--esp-6); }
+
+/* Variante "esquerda" (musculação, pilates): coluna preta à esquerda, foto à direita, nome cortado pela borda esquerda */
+.mod-abertura--esquerda { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(90svh, 860px); }
+.mod-abertura--esquerda .mod-abertura__foto { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
+.mod-abertura--esquerda .mod-abertura__texto { grid-column: 1; grid-row: 1; align-content: start; padding: var(--esp-8) var(--esp-6) 0 max(var(--esp-5), calc((100vw - var(--largura)) / 2 + var(--esp-5))); }
+.mod-abertura--esquerda .mod-abertura__nome { bottom: -.06em; left: -.09em; font-size: clamp(6rem, 21vw, 22rem); }
+.mod-abertura--esquerda .mod-abertura__legenda { top: var(--esp-6); right: var(--esp-6); }
+.mod-abertura--esquerda .mod-abertura__texto, .mod-abertura--direita .mod-abertura__texto { background: none; }
+.mod-abertura--esquerda .mod-cantos { left: calc(5 / 12 * 100% + var(--esp-5)); }
+
+/* Variante "direita" (aeróbico, dança): espelho da "esquerda" */
+.mod-abertura--direita { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(90svh, 860px); }
+.mod-abertura--direita .mod-abertura__foto { position: relative; inset: auto; grid-column: 1; grid-row: 1; }
+.mod-abertura--direita .mod-abertura__texto { grid-column: 2; grid-row: 1; align-content: start; padding: var(--esp-8) max(var(--esp-5), calc((100vw - var(--largura)) / 2 + var(--esp-5))) 0 var(--esp-6); }
+.mod-abertura--direita .mod-abertura__nome { bottom: -.06em; right: -.09em; font-size: clamp(6rem, 21vw, 22rem); }
+.mod-abertura--direita .mod-abertura__legenda { top: var(--esp-6); left: var(--esp-6); }
+.mod-abertura--direita .mod-cantos { right: calc(5 / 12 * 100% + var(--esp-5)); }
+
+/* ---------- Blocos ---------- */
+.mod-bloco { padding: var(--esp-8) 0; }
+.mod-bloco--aberto { padding: var(--esp-9) 0; }
+.mod-bloco--denso { padding: var(--esp-7) 0; }
+.mod-bloco__grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--esp-6) var(--esp-7); padding-top: var(--esp-5); border-top: 1px solid var(--cor-borda); }
+.mod-bloco__numero { display: block; margin-bottom: var(--esp-3); color: var(--cor-texto-suave); font: 400 .78rem/1 var(--fonte-mono); letter-spacing: .12em; }
+.mod-bloco h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: .95; text-wrap: balance; }
+.mod-bloco__corpo { display: grid; gap: var(--esp-5); align-content: start; min-width: 0; }
+.mod-texto { max-width: 62ch; margin: 0; font-size: var(--texto-grande); }
+.mod-nota { margin: 0; color: var(--cor-texto-suave); font: 400 .78rem/1.5 var(--fonte-mono); letter-spacing: .06em; }
+
+/* ---------- Faixa etária (natação, hidroginástica) ---------- */
+.mod-faixas { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-fino); }
+.mod-faixas legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mod-faixas label { position: relative; padding: var(--esp-3) var(--esp-4); font: 500 .85rem/1.2 var(--fonte-mono); letter-spacing: .04em; cursor: pointer; transition: background var(--rapido), color var(--rapido); }
+.mod-faixas label + label { border-left: 1px solid var(--cor-borda); }
+.mod-faixas input { position: absolute; opacity: 0; }
+.mod-faixas label:has(input:checked) { background: var(--cor-texto); color: var(--cor-fundo); }
+.mod-faixas label:has(input:focus-visible) { outline: 2px solid var(--cor-vermelho-vivo); outline-offset: 2px; }
+
+/* Momento vermelho da natação: as duas durações em tamanho de manchete */
+.mod-duracoes { display: flex; flex-wrap: wrap; align-items: end; gap: var(--esp-3) var(--esp-6); margin: 0; }
+.mod-duracoes div { display: grid; max-width: 10rem; }
+.mod-duracoes dd { order: -1; margin: 0; color: var(--cor-vermelho-vivo); font: 400 clamp(6rem, 15vw, 12rem)/.8 var(--fonte-titulo); }
+.mod-duracoes dt { color: var(--cor-texto-suave); font: 400 .78rem/1.4 var(--fonte-mono); letter-spacing: .08em; }
+.mod-duracoes__barra { align-self: stretch; width: 1px; background: var(--cor-borda); }
+
+/* ---------- Grade de horários: tabela de estação ---------- */
+.mod-grade { width: 100%; border-collapse: collapse; font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; }
+.mod-grade th, .mod-grade td { padding: var(--esp-3) var(--esp-2); border-bottom: 1px solid var(--cor-borda); text-align: center; }
+.mod-grade thead th { color: var(--cor-texto-suave); font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.mod-grade tbody th { text-align: left; white-space: nowrap; }
+.mod-grade__hora { font-size: 1.25rem; font-weight: 500; }
+.mod-grade__duracao { margin-left: var(--esp-2); color: var(--cor-texto-suave); font-size: .75rem; }
+.mod-grade__tem { display: inline-block; width: 10px; height: 10px; background: var(--cor-texto); }
+.mod-grade__nao { color: var(--cor-borda); }
+.mod-grade .mod-grade__hoje { background: var(--cor-cartao); }
+.mod-grade thead .mod-grade__hoje { color: var(--cor-vermelho-vivo); }
+.mod-grade thead .mod-grade__hoje::after { content: ' · hoje'; text-transform: none; letter-spacing: .04em; }
+
+.mod-grade-lista { display: none; margin: 0; padding: 0; list-style: none; font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; }
+.mod-grade-lista li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--esp-3); padding: var(--esp-3) 0; border-bottom: 1px solid var(--cor-borda); }
+.mod-grade-lista__dia { color: var(--cor-texto-suave); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.mod-grade-lista__horas { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); font-size: 1.05rem; }
+.mod-grade-lista__horas small { color: var(--cor-texto-suave); font-size: .72rem; }
+.mod-grade-lista .mod-grade__hoje .mod-grade-lista__dia { color: var(--cor-vermelho-vivo); }
+
+.mod-grade__aviso { margin: 0; padding: var(--esp-5) 0; border-top: 1px solid var(--cor-borda); border-bottom: 1px solid var(--cor-borda); color: var(--cor-texto-suave); }
+.mod-grade__aviso a { color: var(--cor-texto); }
+.mod-vazio { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--esp-5); align-items: center; }
+.mod-vazio .astronauta { width: 120px; height: auto; }
+
+/* ---------- Como é uma aula: linha do tempo proporcional aos minutos ---------- */
+.mod-aula { display: flex; margin: 0; padding: 0; list-style: none; }
+.mod-aula li { flex: var(--min) 1 0; display: grid; align-content: start; gap: var(--esp-2); min-width: 7.5rem; padding: var(--esp-4) var(--esp-3) 0 0; border-top: 1px solid var(--cor-texto); }
+.mod-aula li + li { padding-left: var(--esp-3); border-left: 1px solid var(--cor-borda); }
+.mod-aula__tempo { color: var(--cor-texto-suave); font: 400 .78rem/1 var(--fonte-mono); letter-spacing: .06em; }
+.mod-aula__fase { font-weight: 600; }
+/* Natação e hidro: a linha é a corda da raia */
+.mod-aula--raia li { border-top: 3px dotted var(--cor-texto); }
+/* Musculação: blocos de peso diferente */
+.mod-aula--blocos { gap: 4px; }
+.mod-aula--blocos li { min-height: 140px; padding: var(--esp-4); border: 0; background: var(--cor-cartao); }
+.mod-aula--blocos li + li { border: 0; }
+.mod-aula--blocos li.mod-aula__principal { background: var(--cor-cartao-alto); }
+.mod-aula--blocos .mod-aula__principal .mod-aula__fase { font: 400 2rem/1 var(--fonte-titulo); }
+
+/* Aeróbico: a série principal são intervalos, desenhados em vermelho (momento vermelho da página) */
+.mod-intervalos { display: block; height: 34px; margin-top: var(--esp-2); background: repeating-linear-gradient(90deg, var(--cor-vermelho) 0 18px, transparent 18px 30px); }
+.mod-aula--intervalos .mod-aula__principal .mod-aula__fase { font: 400 2rem/1 var(--fonte-titulo); }
+
+/* Pilates: página calma, mais respiro e nome menor */
+.mod--calmo .mod-abertura--esquerda .mod-abertura__nome { font-size: clamp(5rem, 15vw, 15rem); }
+.mod--calmo .mod-bloco--aberto { padding: calc(var(--esp-9) + var(--esp-6)) 0; }
+.mod--calmo .mod-abertura__manchete { font-size: clamp(2.8rem, 5.4vw, 4.6rem); }
+
+/* ---------- Fatos próprios e espaços "A PREENCHER" ---------- */
+.mod-fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--cor-borda); }
+.mod-fatos div { padding: var(--esp-4) var(--esp-4) var(--esp-4) 0; border-bottom: 1px solid var(--cor-borda); }
+.mod-fatos dt { color: var(--cor-texto-suave); font: 400 .75rem/1.4 var(--fonte-mono); letter-spacing: .1em; text-transform: uppercase; }
+.mod-fatos dd { margin: var(--esp-2) 0 0; font: 400 2.4rem/1 var(--fonte-titulo); }
+.mod-preencher { display: inline-block; padding: var(--esp-2) var(--esp-3); border: 1px dashed var(--cor-texto-suave); border-radius: var(--raio-fino); color: var(--cor-texto-suave); font: 400 .78rem/1.4 var(--fonte-mono); letter-spacing: .06em; }
+.mod-preencher::before { content: 'A PREENCHER · '; color: var(--cor-aviso); }
+.mod-raias { display: grid; gap: 14px; padding: var(--esp-4) 0; }
+.mod-raias span { height: 0; border-top: 3px dotted var(--luz); }
+
+/* Musculação: o que a ficha faz na Área do aluno */
+.mod-app { margin: 0; padding: 0; list-style: none; counter-reset: app; }
+.mod-app li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--esp-3); padding: var(--esp-3) 0; border-bottom: 1px solid var(--cor-borda); counter-increment: app; }
+.mod-app li::before { content: counter(app, decimal-leading-zero); color: var(--cor-texto-suave); font: 400 .85rem/1.6 var(--fonte-mono); }
+
+/* ---------- Professor ---------- */
+.mod-professor { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--esp-5); align-items: start; }
+.mod-professor__foto { display: grid; place-items: center; aspect-ratio: 3 / 4; border: 1px dashed var(--cor-texto-suave); border-radius: var(--raio-fino); color: var(--cor-texto-suave); font: 400 .72rem/1 var(--fonte-mono); letter-spacing: .1em; }
+.mod-professor__foto::before { content: 'foto'; }
+
+/* ---------- Final: aula experimental ---------- */
+.mod-final { padding: var(--esp-8) 0; border-top: 1px solid var(--cor-borda); }
+.mod-final__conteudo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--esp-5); }
+.mod-final h2 { max-width: 16ch; font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: .92; }
+.mod-final p { max-width: 44ch; margin: var(--esp-3) 0 0; color: var(--cor-texto-suave); }
+/* Momento vermelho de algumas páginas: faixa final em vermelho cheio */
+.mod-final--vermelho { border: 0; background: var(--cor-vermelho); color: #fff; }
+.mod-final--vermelho p { color: rgba(255, 255, 255, .86); }
+.mod-final--vermelho .btn { border-color: #fff; background: #fff; color: #000; }
+.mod-final--vermelho .btn:hover { border-color: #000; background: #000; color: #fff; box-shadow: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+  .mod-abertura--baixo, .mod-abertura--esquerda, .mod-abertura--direita { display: flex; flex-direction: column; min-height: 0; }
+  .mod-abertura .mod-abertura__foto { position: relative; inset: auto; order: -1; height: 62svh; min-height: 340px; }
+  .mod-abertura .mod-abertura__texto { width: 100%; margin: 0; padding: var(--esp-6) var(--esp-5) var(--esp-7); }
+  .mod-abertura .mod-abertura__nome { top: calc(62svh - .62em); bottom: auto; font-size: min(calc(104vw / (var(--letras, 7) * .4)), 12rem); }
+  .mod-abertura--baixo .mod-abertura__nome { left: 50%; }
+  .mod-abertura .mod-abertura__legenda { top: var(--esp-4); bottom: auto; }
+  .mod-abertura--baixo .mod-abertura__legenda, .mod-abertura--esquerda .mod-abertura__legenda { right: var(--esp-4); left: auto; }
+  .mod-abertura--direita .mod-abertura__legenda { left: var(--esp-4); }
+  .mod-cantos { display: none; }
+  .mod-abertura .mod-abertura__texto { padding-top: calc(var(--esp-7) + 2rem); }
+  /* Um botão vermelho por vez: a barra fixa do celular é o vermelho; o da abertura fica contornado */
+  .mod-abertura .btn { border-color: rgba(255, 255, 255, .55); background: transparent; }
+
+  .mod-bloco__grade { grid-template-columns: minmax(0, 1fr); }
+  .mod-faixas { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .mod-duracoes { flex-wrap: nowrap; gap: var(--esp-5); }
+  .mod-duracoes dd { font-size: clamp(5rem, 24vw, 7rem); }
+  .mod-grade { display: none; }
+  .mod-grade-lista { display: block; }
+  .mod-aula { flex-direction: column; }
+  .mod-aula li, .mod-aula li + li { flex: none; padding: var(--esp-3) 0 var(--esp-3) var(--esp-4); border-top: 0; border-left: 1px solid var(--cor-texto); }
+  .mod-aula--raia li, .mod-aula--raia li + li { border-left: 3px dotted var(--cor-texto); }
+  .mod-aula--blocos li, .mod-aula--blocos li + li { min-height: 0; padding: var(--esp-4); border: 0; }
+  .mod-professor { grid-template-columns: 96px minmax(0, 1fr); }
+  .mod-vazio { grid-template-columns: 80px minmax(0, 1fr); }
+  .mod-vazio .astronauta { width: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mod-faixas label { transition: none; }
+}

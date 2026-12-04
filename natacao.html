@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Natação em {bairro} — Academia Marte</title>
+  <meta name="description" content="Natação em {bairro} para criança, adulto e idoso: aulas de 45 ou 60 min em turmas com limite de vagas. Agende a aula experimental na Academia Marte.">
+  <link rel="canonical" href="https://academia-marte-site-projeto.web.app/natacao.html">
+  <meta property="og:title" content="Natação em {bairro} — Academia Marte">
+  <meta property="og:description" content="Natação para criança, adulto e idoso, com turmas separadas por idade. Agende sua aula experimental.">
+  <meta property="og:image" content="https://academia-marte-site-projeto.web.app/assets/natacao.jpg">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tema.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/hover.css">
+</head>
+<body class="site" data-pagina="natacao" data-modalidade="natacao" data-faixa-etaria>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo"></header>
+
+  <main id="conteudo" class="mod" style="--luz: var(--luz-natacao)">
+    <section class="mod-abertura mod-abertura--baixo" aria-labelledby="nome-modalidade">
+      <figure class="mod-abertura__foto">
+        <img src="assets/natacao.jpg" style="object-position: 35% 45%" alt="Crianças em aula de natação com a professora" fetchpriority="high">
+        <figcaption class="mod-abertura__legenda">Fig. 01 — Crianças em aula de natação</figcaption>
+      </figure>
+      <span class="mod-cantos" aria-hidden="true"></span>
+      <div class="mod-abertura__texto">
+        <p class="mod-abertura__manchete">Uma turma para cada idade.</p>
+        <p class="mod-abertura__intro">Natação para criança, adulto e idoso, em turmas separadas por idade e com limite de vagas. <span data-capacidade></span></p>
+        <a class="btn" href="aula-experimental.html?modalidade=natacao">Agendar aula de natação</a>
+      </div>
+      <h1 class="mod-abertura__nome" id="nome-modalidade" style="--letras: 7">Natação</h1>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-faixa">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">01 / 05</span>
+          <h2 id="titulo-faixa">A idade decide o tempo na água</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <dl class="mod-duracoes">
+            <div><dt>minutos · criança e idoso</dt><dd>45</dd></div>
+            <span class="mod-duracoes__barra" aria-hidden="true"></span>
+            <div><dt>minutos · adulto</dt><dd>60</dd></div>
+          </dl>
+          <p class="mod-texto">Criança, adulto e idoso têm turmas separadas. Criança e idoso nadam 45 minutos; adulto, 60. Escolha a faixa abaixo e a grade mostra só os horários que valem para você.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-horarios">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">02 / 05</span>
+          <h2 id="titulo-horarios">Horários das turmas</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <div data-faixas></div>
+          <div id="grade" aria-live="polite">
+            <noscript><p class="mod-grade__aviso">Ative o JavaScript para ver a grade de horários.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-aula">
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">03 / 05</span>
+          <h2 id="titulo-aula">Como é uma aula</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <ol class="mod-aula mod-aula--raia" data-aula-duracao="60" aria-label="Aula de adulto, 60 minutos">
+            <li style="--min: 10"><span class="mod-aula__tempo">00–10</span><span class="mod-aula__fase">Aquecimento</span></li>
+            <li style="--min: 40"><span class="mod-aula__tempo">10–50</span><span class="mod-aula__fase">Técnica e séries</span></li>
+            <li style="--min: 10"><span class="mod-aula__tempo">50–60</span><span class="mod-aula__fase">Solto e alongamento</span></li>
+          </ol>
+          <ol class="mod-aula mod-aula--raia" data-aula-duracao="45" aria-label="Aula de criança e idoso, 45 minutos" hidden>
+            <li style="--min: 8"><span class="mod-aula__tempo">00–08</span><span class="mod-aula__fase">Aquecimento</span></li>
+            <li style="--min: 30"><span class="mod-aula__tempo">08–38</span><span class="mod-aula__fase">Técnica e séries</span></li>
+            <li style="--min: 7"><span class="mod-aula__tempo">38–45</span><span class="mod-aula__fase">Solto e alongamento</span></li>
+          </ol>
+          <p class="mod-nota">Modelo de aula, a confirmar com a academia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco mod-bloco--denso" aria-labelledby="titulo-piscina" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">04 / 05</span>
+          <h2 id="titulo-piscina">A piscina</h2>
+        </div>
+        <div class="mod-bloco__corpo">
+          <dl class="mod-fatos">
+            <div><dt>Temperatura da água</dt><dd><span class="mod-preencher">em graus, medida pela academia</span></dd></div>
+            <div><dt>Raias</dt><dd><span class="mod-preencher">número de raias e comprimento da piscina</span></dd></div>
+          </dl>
+          <div class="mod-raias" data-raias="" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-bloco" aria-labelledby="titulo-professor" data-preencher>
+      <div class="container mod-bloco__grade">
+        <div>
+          <span class="mod-bloco__numero">05 / 05</span>
+          <h2 id="titulo-professor">Quem dá a aula</h2>
+        </div>
+        <div class="mod-bloco__corpo mod-professor">
+          <div class="mod-professor__foto" aria-hidden="true"></div>
+          <p><span class="mod-preencher">nome do professor, formação (CREF) e há quanto tempo dá aula de natação na Marte</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-final" aria-labelledby="titulo-final">
+      <div class="container mod-final__conteudo">
+        <div>
+          <h2 id="titulo-final">Faça uma aula de natação antes de decidir</h2>
+          <p>Escolha o dia e a faixa etária. A natação já vem marcada no formulário.</p>
+        </div>
+        <a class="btn btn--grande" href="aula-experimental.html?modalidade=natacao">Agendar aula de natação</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/astronautas.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/confirmar.js"></script>
+  <script src="js/dados-site.js"></script>
+  <script src="js/rotas.js"></script>
+  <script src="js/layout/icones.js"></script>
+  <script src="js/layout/cabecalho.js"></script>
+  <script src="js/layout/rodape.js"></script>
+  <script src="js/layout/flutuantes.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/modalidade-grade-calculo.js"></script>
+  <script src="js/modalidade.js"></script>
+</body>
+</html>

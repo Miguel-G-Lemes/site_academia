@@ -23,6 +23,10 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 | `index.html` (vitrine) | público | hero, resumos (`js/home/resumos.js`), contato, JSON-LD (`js/home/dados-estruturados.js`); links antigos `#agendar` etc. redirecionam (`js/home/links-antigos.js`) |
 | `aula-experimental.html`, `modalidades.html`, `planos.html` | público | `js/agendamento.js` (aceita `?modalidade=`), `js/modalidades.js` (âncora `#id` abre a modalidade), cartões de planos; perguntas por página (`paginas` em `PERGUNTAS`) |
 | `nos-conheca.html` (com "Como é treinar" em `#estrutura`), `404.html` | público | layout comum |
+| `musculacao.html`, `aerobico.html`, `natacao.html`, `danca.html`, `pilates.html`, `hidroginastica.html` | público | uma página por modalidade (SEO local); texto e ordem dos blocos no HTML; `js/modalidade.js` lê a grade de `class_slots` e monta faixa etária (natação e hidro), limite da turma, JSON-LD e esconde os blocos `data-preencher`; regras puras em `js/modalidade-grade-calculo.js`; CSS em `css/site/modalidade.css`; arquivos em `PAGINAS_MODALIDADE` (`rotas.js`) |
+| `reserva-confirmada.html` | quem acabou de reservar a aula experimental | `js/reserva.js` monta o bilhete (código, astronauta `embarque`, o que levar, como chegar, .ics, WhatsApp) com o que `js/agendamento.js` guarda no `sessionStorage`; regras em `js/reserva-calculo.js`; `noindex`, fora do sitemap; `OQUE_LEVAR` e `CONTATO.referencia` em `dados-site.js` são provisórios |
+| `meus-bilhetes.html` | quem já reservou aula experimental neste aparelho | botão "Meus bilhetes" no menu do cabeçalho (`js/layout/cabecalho.js`); `js/meus-bilhetes.js` lista as reservas do `localStorage` (`marte.reservas`, até 10, aulas passadas por 30 dias); sem reserva mostra o estado vazio de `js/bilhete.js`; o desenho do bilhete é compartilhado com `reserva-confirmada.html` (`js/bilhete.js`); `noindex`, fora do sitemap |
+| `quiz.html` | público (em dúvida) | `js/quiz.js` (as 4 perguntas numa página só (radios, todas obrigatórias) e painel de sugestão que muda sozinho, com aviso de que é só uma sugestão) + `js/quiz-calculo.js` (pontos, desempate por aula mais cedo, frase do motivo, testado em `testes/quiz.test.js`); resultado chama `available_slots` (faixa adulto, 7 dias) e leva a `aula-experimental.html?modalidade=`; não grava resposta; links "Em dúvida?" na home e em `modalidades.html`; barra vermelha do celular escondida; `docs/mockups/quiz.html` mostra o layout atual (estado vazio e com sugestão), design em `docs/superpowers/specs/` |
 | `assinar.html` | público | `js/assinatura.js` — **pagamento SIMULADO**, cria o aluno e o plano |
 | `aluno.html` | qualquer pessoa com conta | `js/aluno.js` — cria conta, vê o próprio plano |
 | `assinante.html` | aluno com plano ativo | `js/assinante/*`: acesso, presença (check-in/out), tempo, timer, exercícios, ficha de treino, avaliação |
@@ -38,6 +42,7 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 - Storage: bucket privado `exercicios` (50 MB). Realtime ligado em `trial_bookings` (avisos de reserva no painel).
 
 ## Decisões de produto e marca
+- **Direção de arte: `DESIGN.md` (raiz) é a base de toda mudança visual.** Ler antes de mexer em qualquer tela e passar a "Revisão antes de entregar". Itens listados lá como "ainda tem destes padrões" devem ser corrigidos ao tocar na tela.
 - Marca: Academia Marte, logo de astronauta, visual escuro premium (preto, grafite e vermelho), fontes Bebas Neue (títulos) e Inter (texto).
 - Cabeçalho fixo, controlado por `--topo-posicao` em `css/tokens.css`.
 - Tema claro opcional: botão sol/lua no topo (`js/tema.js` no `<head>` de toda página pública, cores em `css/site/tema.css`). Escuro é o padrão; topo, hero, faixa de diferenciais e rodapé ficam escuros nos dois temas. Página pública nova precisa carregar `js/tema.js`.
@@ -56,7 +61,9 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 - Home redesenhada (nov/2026): faixa "aberta agora", modalidades em lista com foto, "Como é treinar na Marte", depoimentos e números só aparecem quando reais.
 - Home vitrine (nov/2026): agenda rápida sob o hero, modalidades em cartões (foto + "Ver detalhes" e "Agendar aula"), faixa de diferenciais, área do aluno e chamada de planos (~5.300 px no celular, era 10.134); aula experimental, modalidades e planos em páginas próprias; sitemap.xml e robots.txt.
 - Tela Alunos do painel: filtro por várias modalidades: mostra só quem faz todas as marcadas ao mesmo tempo, regras em `js/admin/alunos-filtro.js`; considera todos os planos em vigor do aluno.
-- Testes: `node --test testes/*.test.js` (relatórios, rotas e filtro de alunos).
+- Lista "Meus bilhetes" (dez/2026): reservas guardadas no aparelho (`js/agendamento.js` grava com `adicionarReserva`), sem banco; só a próxima aula leva o astronauta `embarque` e o botão vermelho.
+- Celular (dez/2026): topo de uma linha (55 px: logo "MARTE", conta, menu); menu em tela cheia só com texto em Bebas (foco preso, Esc fecha, resto da página `inert`); barra de baixo com "Aula experimental" (único vermelho) + WhatsApp escuro, some ao rolar para baixo (`ligarBarraRolagem` em `js/layout/flutuantes.js`). O WhatsApp flutuante só existe na tela larga (>860 px).
+- Testes: `node --test testes/*.test.js` (relatórios, rotas, filtro de alunos, grade e HTML das páginas de modalidade, reserva e .ics, pose do astronauta). Node instalado em `C:/Program Files/nodejs`.
 
 ## Pendências (situação em nov/2026, ao migrar de conta)
 - **Testar o banco de verdade**: o último erro de SQL foi corrigido, mas o `schema.sql` ainda precisa ser rodado de novo no Supabase e o fluxo todo testado.
@@ -67,5 +74,6 @@ Detalhes de estrutura e configuração estão no `README.md`; este arquivo guard
 - Falta tela no painel para cadastrar horários (hoje é direto no Supabase / `horarios_exemplo.sql`).
 - Faltam telas de justificativa de faltas, perfil individual do aluno e edição de aluno/plano.
 - Bug relatado de sobreposição no bloco "Aula experimental": não reproduzido; pedir print ao usuário se voltar.
+- Páginas de modalidade: trocar `{bairro}` no `<title>` e na descrição das seis páginas; preencher professor, temperatura da água, raias, aparelhos e estilos (blocos `data-preencher`) e depois pôr `PREENCHER_VISIVEL = false` em `dados-site.js`; confirmar com a academia a "linha do tempo" de cada aula (marcada como modelo).
 - `sitemap.xml` e `robots.txt` usam `https://SEU-DOMINIO`; o JSON-LD da home usa o endereço de exemplo de `dados-site.js`. Trocar ao publicar.
 - Confirmação de reserva por e-mail, domínio e publicação em hospedagem ainda não feitos.

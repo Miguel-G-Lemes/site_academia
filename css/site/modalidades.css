@@ -16,9 +16,7 @@
 .mod-detalhe .foto { aspect-ratio: 4 / 3; }
 .mod-detalhe__texto { display: grid; justify-items: start; gap: var(--esp-4); padding-top: var(--esp-5); }
 .mod-detalhe__texto p { max-width: 52ch; margin: 0; font-size: var(--texto-grande); }
-.mod-detalhe__texto ul { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; color: var(--cor-texto-suave); }
-.mod-detalhe__texto li { display: flex; gap: var(--esp-3); }
-.mod-detalhe__texto li svg { flex: none; width: 18px; height: 18px; margin-top: 4px; color: var(--cor-vermelho-vivo); }
+.mod-detalhe__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
 .mods__palco .mod-detalhe:not([hidden]) { animation: mod-trocar .35s var(--curva); }
 @keyframes mod-trocar { from { opacity: .4; } }
 
@@ -31,3 +29,12 @@
   .mod-detalhe--celular:not([hidden]) { display: block; padding-bottom: var(--esp-5); }
   .mod-detalhe--celular .foto { aspect-ratio: 16 / 9; }
 }
+
+/* Botão do quiz "Em dúvida?": contorno de 1px com seta; vermelho só na borda e na seta ao passar o mouse (um botão vermelho cheio por tela) */
+.link-quiz { display: inline-flex; align-items: center; gap: var(--esp-3); margin-top: var(--esp-4); padding: var(--esp-3) var(--esp-5); border: 2px solid var(--cor-vermelho-vivo); border-radius: var(--raio-pequeno); color: var(--cor-texto); font-family: var(--fonte-mono); font-size: var(--texto-base); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.link-quiz::after { content: '→'; font-family: var(--fonte-texto); letter-spacing: 0; font-size: 1.25rem; color: var(--cor-vermelho-vivo); transition: transform var(--rapido) var(--curva); }
+/* Hover, foco e clique: fundo vermelho cheio e texto branco já no estado final (sem transição, para o texto nunca ficar apagado no meio) */
+.link-quiz:hover, .link-quiz:focus-visible, .link-quiz:active { border-color: var(--cor-vermelho-vivo); background: var(--cor-vermelho-vivo); color: #fff; }
+.link-quiz:hover::after, .link-quiz:focus-visible::after, .link-quiz:active::after { color: #fff; }
+.link-quiz:hover::after { transform: translateX(4px); }
+.link-quiz:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: 3px; }

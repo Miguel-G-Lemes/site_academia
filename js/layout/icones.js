@@ -40,6 +40,7 @@ const SPRITE_ICONES = `
     ${simbolo('i-sol', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')}
     ${simbolo('i-lua', '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>')}
     ${simbolo('i-menu', '<path d="M3 6h18M3 12h18M3 18h18"/>')}
+    ${simbolo('i-fechar', '<path d="M5 5l14 14M19 5L5 19"/>')}
     ${simbolo('i-instagram', '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5h.01"/>')}
     ${simbolo('i-facebook', '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>')}
     ${simbolo('i-whatsapp', '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 8.5c.4 2.2 2.3 4.1 4.5 4.5l1.2-1.3-1.8-1-.9.7a3.2 3.2 0 0 1-1.6-1.6l.7-.9-1-1.8z"/>')}

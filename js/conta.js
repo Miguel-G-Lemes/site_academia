@@ -62,7 +62,7 @@ function montarAluno(acoes, user, nomeCompleto, assinante) {
   let nomeAtual = nomeCompleto;
   acoes.innerHTML = `
     <div class="conta">
-      <button class="conta__botao" type="button" aria-haspopup="menu" aria-expanded="false">
+      <button class="conta__botao" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Conta de ${esc(primeiroNome(nomeAtual))}">
         ${iconeSvg('i-user')}<span>${esc(primeiroNome(nomeAtual))}</span>${iconeSvg('i-chevron')}
       </button>
       <ul class="conta__menu" role="menu" hidden>
@@ -90,6 +90,7 @@ function montarAluno(acoes, user, nomeCompleto, assinante) {
       return abrirConfiguracoes(user, nomeAtual, (novo) => {
         nomeAtual = novo;
         botao.querySelector('span').textContent = primeiroNome(novo);
+        botao.setAttribute('aria-label', `Conta de ${primeiroNome(novo)}`);
       });
     }
     if (acao === 'sair' && (await confirmarSaida())) {
@@ -103,7 +104,7 @@ function montarAluno(acoes, user, nomeCompleto, assinante) {
 function montarEquipe(acoes) {
   acoes.innerHTML = `
     <a class="btn btn--aluno" href="admin.html">${iconeSvg('i-dashboard')}<span>Painel da equipe</span></a>
-    <a class="btn" href="aula-experimental.html">Aula experimental</a>`;
+    <a class="btn duplica-barra" href="aula-experimental.html">Aula experimental</a>`;
 }
 
 (async function iniciarConta() {

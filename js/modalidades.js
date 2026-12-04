@@ -1,4 +1,4 @@
-/* Seção Modalidades: lista com os nomes grandes à esquerda e o detalhe (foto, texto, benefícios) ao lado.
+/* Seção Modalidades: lista com os nomes grandes à esquerda e o detalhe (foto, texto, link para a página da modalidade) ao lado.
    Passar o mouse, focar ou tocar em um nome troca o detalhe. No celular, o detalhe abre embaixo do nome.
    Depende de utils.js (MODALIDADES, esc). */
 const CATALOGO = [
@@ -6,37 +6,31 @@ const CATALOGO = [
     id: 'musculacao', arquivo: 'musculacao.png', posicao: '50% 30%', alt: 'Aluna fazendo agachamento na sala de musculação',
     resumo: 'Força e massa magra, com ficha revisada pelo instrutor.',
     texto: 'Salão com máquinas e pesos livres. O instrutor monta a sua ficha e acompanha a execução.',
-    beneficios: ['Ganho de força e massa magra', 'Ficha individual, revisada periodicamente', 'Aparelhos para iniciantes e avançados'],
   },
   {
     id: 'aerobico', arquivo: 'aerobico.png', posicao: '55% 40%', alt: 'Alunos treinando nas esteiras',
     resumo: 'Esteira, bicicleta e transport no seu ritmo.',
     texto: 'Esteiras, bicicletas e transports para treinar coração e pulmão, do leve ao intenso.',
-    beneficios: ['Mais fôlego e disposição', 'Apoio ao controle de peso', 'Treinos de baixa a alta intensidade'],
   },
   {
     id: 'natacao', arquivo: 'natacao.jpg', posicao: '35% 45%', alt: 'Crianças em aula de natação com a professora',
     resumo: 'Turmas por idade, de criança a idoso.',
     texto: 'Aulas em turmas por faixa etária. Crianças e idosos: até 45 minutos. Adultos: 1 hora.',
-    beneficios: ['Exercício completo e de baixo impacto', 'Respiração e postura melhores', 'Turmas com limite de vagas'],
   },
   {
     id: 'pilates', arquivo: 'pilates.jpg', posicao: '40% 45%', alt: 'Aluna fazendo exercício de pilates na bola',
     resumo: 'Postura, mobilidade e controle do corpo.',
     texto: 'Aulas guiadas de controle, respiração e alongamento, adaptadas ao seu nível.',
-    beneficios: ['Mais mobilidade e consciência corporal', 'Abdômen e lombar mais fortes', 'Alívio das tensões do dia a dia'],
   },
   {
     id: 'danca', arquivo: 'danca.png', posicao: '60% 35%', alt: 'Turma dançando em aula coletiva',
     resumo: 'Aula coletiva com coreografias fáceis de seguir.',
     texto: 'Coreografias leves em turma. Não precisa saber dançar para começar.',
-    beneficios: ['Coordenação e ritmo', 'Gasto calórico sem perceber', 'Turma acolhedora, sem pré-requisito'],
   },
   {
     id: 'hidro', arquivo: 'hidro.png', posicao: '50% 55%', alt: 'Alunos em aula de hidroginástica',
     resumo: 'Exercício na água, leve para as articulações.',
     texto: 'Exercícios na piscina. 45 minutos para crianças e idosos e 1 hora para adultos.',
-    beneficios: ['Proteção para as articulações', 'Resistência e tonificação', 'Boa para todas as idades'],
   },
 ];
 
@@ -50,8 +44,10 @@ function detalheHtml(m) {
     ${fotoHtml(m)}
     <div class="mod-detalhe__texto">
       <p>${esc(m.texto)}</p>
-      <ul>${m.beneficios.map((b) => `<li>${icone('i-check')}${esc(b)}</li>`).join('')}</ul>
-      <a class="btn" href="${PAGINAS.aula}?modalidade=${m.id}">Agendar aula de ${esc(MODALIDADES[m.id].toLowerCase())}</a>
+      <div class="mod-detalhe__acoes">
+        <a class="btn" href="${PAGINAS.aula}?modalidade=${m.id}">Agendar aula de ${esc(MODALIDADES[m.id].toLowerCase())}</a>
+        <a class="btn btn--ghost" href="${PAGINAS_MODALIDADE[m.id]}">Página de ${esc(MODALIDADES[m.id].toLowerCase())}</a>
+      </div>
     </div>`;
 }
 

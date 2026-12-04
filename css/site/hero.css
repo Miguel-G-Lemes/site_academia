@@ -1,5 +1,5 @@
 /* Hero: foto em tela cheia, título grande embaixo à esquerda e a faixa "aberta agora" no rodapé da foto */
-.hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: min(92svh, 880px); overflow: hidden; border-bottom: 1px solid var(--cor-borda); background: linear-gradient(135deg, #000, var(--cor-vermelho-escuro)); }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr; min-height: min(92svh, 880px); overflow: hidden; border-bottom: 1px solid var(--cor-borda); background: linear-gradient(135deg, #000, var(--cor-vermelho-escuro)); }
 .hero__fundo { position: absolute; inset: 0; z-index: -2; margin: 0; }
 .hero__fundo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; filter: var(--filtro-foto); }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 45%, rgba(0, 0, 0, .1) 100%), linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, transparent 45%); }
@@ -12,25 +12,37 @@
 /* O único movimento de entrada do site: o título sobe por trás de uma máscara, o resto aparece logo depois */
 .hero h1 { animation: hero-titulo .9s var(--curva) both; }
 .hero__intro, .hero__acoes { animation: hero-aparecer .6s .35s var(--curva) both; }
-@keyframes hero-titulo { from { clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+@keyframes hero-titulo { from { clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { clip-path: inset(-25% 0 -10% 0); transform: none; } }
 @keyframes hero-aparecer { from { opacity: 0; } }
 
-/* Faixa de informações práticas sobre a foto */
-.agora { border-top: 1px solid rgba(255, 255, 255, .12); background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.agora__faixa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3) var(--esp-7); padding-block: var(--esp-4); }
-.agora__item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin: 0; color: var(--cor-texto-suave); font-size: .95rem; }
-.agora__item svg { flex: none; width: 18px; height: 18px; color: var(--cor-texto); }
-.agora__item a { color: var(--cor-texto); font-weight: 600; text-underline-offset: 4px; }
-.agora__status { color: var(--cor-texto); font-weight: 600; }
-.agora__ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--cor-texto-suave); }
-.agora--aberta .agora__ponto { background: var(--cor-ok); box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
-.agora__whats { margin-left: auto; color: var(--cor-texto); font-weight: 600; text-decoration: none; }
-.agora__whats:hover { color: var(--cor-vermelho-vivo); }
+/* Painel de status: régua fina, fundo chapado, números e horários em mono */
+.agora { position: relative; z-index: 3; border-bottom: 1px solid rgba(255, 255, 255, .16); background: rgba(0, 0, 0, .78); font-family: var(--fonte-mono); font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.agora__faixa { display: flex; align-items: center; gap: var(--esp-3) var(--esp-6); padding-block: var(--esp-3); }
+.agora__status, .agora__local { display: flex; align-items: center; flex-wrap: wrap; gap: var(--esp-2); margin: 0; }
+.agora__status { color: var(--cor-texto); font-weight: 700; }
+.agora__local { color: var(--cor-texto-suave); }
+.agora a { color: var(--cor-texto); text-underline-offset: 4px; }
+.agora__local a { margin-left: var(--esp-2); font-weight: 700; }
+.agora__whats { display: inline-flex; align-items: center; gap: var(--esp-2); margin-left: auto; text-decoration: none; }
+.agora__whats svg { flex: none; width: 16px; height: 16px; }
+.agora__whats:hover, .agora__local a:hover { color: var(--cor-vermelho-vivo); }
+.agora__ponto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--cor-texto-suave); }
+/* Vermelho de "agora": o ponto só pulsa com a academia aberta */
+.agora--aberta .agora__ponto { background: var(--cor-vermelho-vivo); animation: agora-pulso 1.8s ease-out infinite; }
+@keyframes agora-pulso { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 68, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 59, 68, 0); } }
 
 @media (max-width: 860px) {
   .hero { min-height: 0; }
   .hero__texto { padding-block: var(--esp-9) var(--esp-6); }
   .hero::before { background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .92) 70%); }
-  .agora__faixa { flex-direction: column; align-items: flex-start; gap: var(--esp-3); }
-  .agora__whats { margin-left: 0; }
+  .agora__faixa { display: grid; gap: var(--esp-2); }
+  .agora { font-size: .72rem; }
+  .agora__faixa { grid-template-columns: minmax(0, 1fr); }
+  .agora__local { flex-wrap: nowrap; justify-content: space-between; }
+  .agora__local span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agora__local a { flex: none; white-space: nowrap; }
+  .agora__whats { display: none; }   /* o botão flutuante do WhatsApp já está na tela */
+}
+@media (prefers-reduced-motion: reduce) {
+  .agora--aberta .agora__ponto { animation: none; }
 }

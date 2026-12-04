@@ -1,10 +1,22 @@
-/* Botão flutuante do WhatsApp e barra fixa "Aula experimental" no celular */
-.whatsapp-flutuante { position: fixed; right: var(--esp-5); bottom: var(--esp-5); z-index: 60; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--cor-vermelho); color: #fff; box-shadow: var(--sombra), var(--brilho); transition: transform var(--rapido), background var(--rapido); }
-.whatsapp-flutuante:hover { background: var(--red-dark); transform: scale(1.06); }
-.whatsapp-flutuante svg { width: 30px; height: 30px; }
+/* Barra de comando do celular (Aula experimental + WhatsApp) e botão do WhatsApp onde não há barra */
+.whatsapp-flutuante { position: fixed; right: var(--esp-5); bottom: var(--esp-5); z-index: 60; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-cartao-alto); color: #fff; transition: border-color var(--rapido), background var(--rapido); }
+.whatsapp-flutuante:hover { border-color: var(--cor-texto-suave); background: var(--cor-cartao-alto); }
+.whatsapp-flutuante svg { width: 28px; height: 28px; }
 .barra-mobile { display: none; }
 @media (max-width: 860px) {
-  body.com-barra-mobile { padding-bottom: 84px; }
-  .barra-mobile { position: fixed; right: 0; bottom: 0; left: 0; z-index: 55; display: block; padding: var(--esp-3) var(--esp-4) calc(var(--esp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--cor-borda); background: rgba(0, 0, 0, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  body.com-barra-mobile .whatsapp-flutuante { bottom: calc(84px + var(--esp-3)); width: 56px; height: 56px; }
+  body.com-barra-mobile { padding-bottom: 84px; }                       /* a barra nunca cobre o rodapé */
+  /* Um botão vermelho por vez (DESIGN.md): o da barra. Saem os que repetem a ação dela (topo, hero da home) e o WhatsApp redondo */
+  body.com-barra-mobile .duplica-barra { display: none; }
+  .whatsapp-flutuante { display: none; }                                /* nunca cobre conteúdo no celular: onde não há barra (reserva, 404, assinatura) o contato fica no rodapé */
+  /* O botão "Ver horários" da agenda rápida da home vira contorno: o vermelho fica só na barra */
+  body.com-barra-mobile .agenda-rapida .btn { border-color: rgba(255, 255, 255, .55); background: transparent; }
+  body.com-barra-mobile .agenda-rapida .btn:hover { border-color: #fff; background: rgba(255, 255, 255, .1); box-shadow: none; }
+  .barra-mobile { position: fixed; right: 0; bottom: 0; left: 0; z-index: 55; display: grid; grid-template-columns: 1fr 56px; gap: var(--esp-2); padding: var(--esp-3) var(--esp-4) calc(var(--esp-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--cor-borda); background: var(--cor-fundo); transition: transform .25s var(--curva); }
+  .barra-mobile .btn { min-height: 56px; font-size: 1rem; }
+  .barra-mobile__zap { display: grid; place-items: center; min-height: 56px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); background: var(--cor-cartao-alto); color: #fff; }
+  .barra-mobile__zap:hover { border-color: var(--cor-texto-suave); }
+  .barra-mobile__zap svg { width: 26px; height: 26px; }
+  .barra-mobile--oculta { transform: translateY(100%); }
+  body.menu-aberto .barra-mobile { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .barra-mobile { transition: none; } }
