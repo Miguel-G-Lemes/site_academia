@@ -31,7 +31,7 @@
 .quiz-painel__legenda { display: block; margin-top: var(--esp-3); text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
 .quiz-painel .quiz-mono { color: #fff; opacity: .92; }
 .quiz-painel--vazio .quiz-mono { color: var(--cor-texto-suave); opacity: 1; }
-.quiz-painel h2 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(3.4rem, 8vw, 5.6rem); line-height: .86; margin: var(--esp-3) 0 var(--esp-4); }
+.quiz-painel h2 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.8rem, 4.4vw, 4rem); line-height: .9; margin: var(--esp-3) 0 var(--esp-4); overflow-wrap: anywhere; }
 .quiz-painel h2:focus { outline: none; }
 .quiz-painel__motivo { font-size: var(--texto-base); font-weight: 500; max-width: 38ch; margin: 0 0 var(--esp-3); }
 .quiz-painel__nota { font-size: var(--texto-pequeno); max-width: 38ch; margin: 0 0 var(--esp-4); padding-left: var(--esp-3); border-left: 2px solid rgba(255, 255, 255, .6); }
